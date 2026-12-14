@@ -243,6 +243,22 @@ def run_flow():
                 fail.append(c)
     if codes and len(fail) > len(codes) * 0.3:
         raise RuntimeError(f"수급: {len(fail)}/{len(codes)}종목 실패 — 결과를 바꾸지 않음")
+    # 거래대금 (정렬용): 네이버 시가총액 목록의 그날 누적 거래대금 — 코스피·코스닥 전 종목
+    try:
+        amt = {}
+        for mk in ("KOSPI", "KOSDAQ"):
+            for page in range(1, 80):
+                d = m.get(f"https://m.stock.naver.com/api/stocks/marketValue/{mk}?page={page}&pageSize=100").json()
+                st = d.get("stocks") or []
+                for x in st:
+                    amt[x["itemCode"]] = round(m.num(x.get("accumulatedTradingValue")) / 100, 1)   # 백만원 → 억원
+                if len(st) < 100:
+                    break
+        if len(amt) < 1000:
+            raise RuntimeError(f"거래대금 목록이 너무 적음 ({len(amt)})")
+        save("my_amount.json", {"meta": {"lastUpdated": now(), "unit": "억원", "count": len(amt)}, "data": amt})
+    except Exception as e:
+        print(f"::warning::거래대금 목록 실패 — 예전 것 유지: {e}", flush=True)
     save("my_flow.json", {"meta": {"lastUpdated": now(), "count": len(out), "fails": len(fail),
                                    "note": "원, 추정치 = 그날 순매수 수량 × 그날 종가. f=외국인 o=기관 d=실제 더한 날 수"},
                           "data": out})

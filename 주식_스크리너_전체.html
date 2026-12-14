@@ -2845,6 +2845,7 @@
             myMa: { meta: { lastUpdated: null, totalCount: 0 }, data: [] },
             mySwing: { meta: { lastUpdated: null, totalCount: 0 }, data: [] },
             myFlow: { meta: {}, data: {} },
+            myAmount: { meta: {}, data: {} },
             financialData: { meta: {}, data: {} }  // PER/PBR 조회용 재무데이터
         };
 
@@ -2881,7 +2882,8 @@
             myCandle: 'my_candle.json',
             myMa: 'my_ma.json',
             mySwing: 'my_swing.json',
-            myFlow: 'my_flow.json'
+            myFlow: 'my_flow.json',
+            myAmount: 'my_amount.json'
             // financialData는 레이지 로딩 (상세 페이지 방문 시)
         };
 
@@ -6110,7 +6112,11 @@
             const st = _mySort[pid], on = st && st.key === 'flow';
             const end = (DATA.myFlow.meta || {}).lastUpdated;
             const anyEnd = Object.values(DATA.myFlow.data || {})[0];
-            return `<div class="my-btns"><span style="align-self:center;font-size:13px;color:#4E5968">수급 정렬:</span>` +
+            const at = st && st.key === 'amt';
+            const amtDay = ((DATA.myAmount || {}).meta || {}).lastUpdated;
+            return `<div class="my-btns"><button class="${at ? 'on' : ''}" onclick="mySortBy('${pid}','amt')">거래대금순${at ? (st.dir === 'asc' ? ' ↑' : ' ↓') : ''}</button>` +
+                `<span style="align-self:center;font-size:12px;color:#8B95A1">${amtDay ? amtDay.slice(5, 10).replace('-', '/') + ' 기준' : ''}</span><span style="width:14px"></span>` +
+                `<span style="align-self:center;font-size:13px;color:#4E5968">수급 정렬:</span>` +
                 Object.entries(MY_FLOW_WHO).map(([k, l]) => `<button class="${on && _myFlow.who === k ? 'on' : ''}" onclick="myFlowSet('${pid}','who','${k}')">${l}</button>`).join('') +
                 '<span style="width:8px"></span>' +
                 [5, 10, 20].map(n => `<button class="${on && _myFlow.days === n ? 'on' : ''}" onclick="myFlowSet('${pid}','days',${n})">${n}일</button>`).join('') +
@@ -6157,8 +6163,11 @@
             { label: '종목명', key: 'name', html: myName },
             { label: '현재가', key: 'price', align: 'text-right', html: myPrice },
             { label: '등락률', key: 'change_rate', align: 'text-right', html: myChg },
-            { label: '시가총액', key: 'market_cap', align: 'text-right', html: myCap }
+            { label: '시가총액', key: 'market_cap', align: 'text-right', html: myCap },
+            { label: '거래대금', key: 'amt', align: 'text-right', val: s => myAmt(s.ticker), html: s => myAmt(s.ticker) != null ? formatMarketCap(Math.round(myAmt(s.ticker))) : '-' }
         ];
+        // 거래대금(억원): GitHub가 장 마감 후 네이버 목록에서 받아 둔 그날 누적 거래대금
+        const myAmt = t => { const v = (DATA.myAmount && DATA.myAmount.data || {})[t]; return v == null ? null : v; };
 
         let _myOverlapMin = 2;
         function renderMyOverlap() {
@@ -6197,7 +6206,6 @@
                 <p class="my-note">거래대금 상위 ${m.checked || 300}종목 검사 · 자료 받은 시각 ${m.collected || '-'}${m.errors ? ` · 자료 못 받은 종목 ${m.errors}개` : ''}</p>`;
             myTable('my-candle', [
                 ...MY_BASE,
-                { label: '거래대금', key: 'amount', align: 'text-right', html: s => formatMarketCap(Math.round(s.amount)) },
                 { label: '패턴', key: 'match', val: s => s.match[0].patterns.length, html: s => s.match.map(x => x.patterns.map(p => `<span class="my-chip mine">${p}</span>`).join(' ')).join(' ') },
                 { label: '다른 스캐너', key: 'o', val: s => (myAllMap()[s.ticker] || { labels: [] }).labels.length, html: s => myChips(s.ticker, '반전캔들') }
             ], DATA.myCandle.data || []);
