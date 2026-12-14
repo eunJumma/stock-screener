@@ -3985,7 +3985,7 @@
             const tfs = _mcMode === 'tri' ? ['d', 'w', 'm'] : [_mcMode];
             container.innerHTML = `<div class="mc-grid ${_mcMode === 'tri' ? 'tri' : ''}">` + tfs.map(tf =>
                 `<div class="mc-box"><div class="mc-title">${MC_TF[tf]}</div><div class="mc-chart" id="mc-${tf}"><div class="mc-ohlc" id="mc-ohlc-${tf}"></div></div>` +
-                '<div class="mc-legend">' + MC_MA.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('') +
+                '<div class="mc-legend">' + (_mcFocusId === 'my-swing' ? [] : MC_MA).map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('') +
                 `<span><i class="vol" style="background:linear-gradient(90deg,${MC_VUP} 50%,${MC_VDN} 50%)"></i>거래량</span></div></div>`).join('') + '</div>';
             document.querySelectorAll('#modal-hits .modal-hit').forEach(b => b.classList.toggle('on', b.dataset.hit === _mcFocusId));
             if (_mcFocusId) {
@@ -4050,7 +4050,7 @@
                     chart.addSeries(LC.LineSeries, { color, lineWidth: w, lineStyle: m === 0.8 ? 2 : 0, priceLineVisible: false, lastValueVisible: true, title, crosshairMarkerVisible: false })
                         .setData(bars.map((b, i) => z[i] == null ? null : { time: times[i], value: z[i] * m }).filter(Boolean));
             }
-            for (const [n, color] of MC_MA) {
+            for (const [n, color] of (sp && sp.swing ? [] : MC_MA)) {      // 스윙존 보기에서는 이평선 안 그림
                 if (bars.length < n) continue;
                 const pts = []; let sum = 0;
                 for (let i = 0; i < bars.length; i++) {
