@@ -1,11 +1,26 @@
 {
   "meta": {
-    "updated_at": "2026-12-14T17:09:11.034191",
-    "total_count": 9,
+    "updated_at": "2026-12-14T18:10:22.170430",
+    "total_count": 11,
     "treasury_rate": 3.4,
     "data_type": "TTM (FnGuide)"
   },
   "data": [
+    {
+      "ticker": "000660",
+      "name": "SK하이닉스",
+      "current_price": 1187000,
+      "market_cap": 8389705.0,
+      "per": 19.76,
+      "pbr": 6.78,
+      "revenue_growth_3y": 29.61,
+      "op_margin_avg": 20.92,
+      "op_growth_5y": 39.65,
+      "eps_growth_5y": 45.4,
+      "net_income_growth_5y": 45.37,
+      "net_income_ttm": 1892900.0,
+      "data_year": "TTM"
+    },
     {
       "ticker": "214450",
       "name": "파마리서치",
@@ -34,6 +49,21 @@
       "eps_growth_5y": 33.19,
       "net_income_growth_5y": 35.27,
       "net_income_ttm": 611.0,
+      "data_year": "TTM"
+    },
+    {
+      "ticker": "005690",
+      "name": "파미셀",
+      "current_price": 9160,
+      "market_cap": 5496.0,
+      "per": 13.3,
+      "pbr": 4.33,
+      "revenue_growth_3y": 23.74,
+      "op_margin_avg": 13.92,
+      "op_growth_5y": 44.35,
+      "eps_growth_5y": 43.57,
+      "net_income_growth_5y": 43.5,
+      "net_income_ttm": 460.0,
       "data_year": "TTM"
     },
     {

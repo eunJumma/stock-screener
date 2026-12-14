@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "updated_at": "2026-12-14T18:43:54.695396",
+    "total_count": 4,
+    "conditions": {
+      "ma60w_gap": "0.0% ~ 10.0%",
+      "min_op_margin": "10.0%",
+      "min_op_growth": "10.0%"
+    }
+  },
+  "data": [
+    {
+      "ticker": "207940",
+      "name": "삼성바이오로직스",
+      "current_price": 1514000,
+      "ma60w": 1473565,
+      "ma60w_gap": 2.74,
+      "op_margin": 43.6,
+      "op_growth_3y": 28.1,
+      "market_cap": 737155,
+      "sector": "기타",
+      "updated_at": "2026-12-14T18:39:19.975555"
+    },
+    {
+      "ticker": "161390",
+      "name": "한국타이어앤테크놀로지",
+      "current_price": 62100,
+      "ma60w": 59480,
+      "ma60w_gap": 4.4,
+      "op_margin": 10.1,
+      "op_growth_3y": 37.7,
+      "market_cap": 77174,
+      "sector": "기타",
+      "updated_at": "2026-12-14T18:41:03.155879"
+    },
+    {
+      "ticker": "004800",
+      "name": "효성",
+      "current_price": 144300,
+      "ma60w": 140822,
+      "ma60w_gap": 2.47,
+      "op_margin": 22.5,
+      "op_growth_3y": 82.3,
+      "market_cap": 24558,
+      "sector": "기타",
+      "updated_at": "2026-12-14T18:42:39.872730"
+    },
+    {
+      "ticker": "012630",
+      "name": "HDC",
+      "current_price": 22200,
+      "ma60w": 21935,
+      "ma60w_gap": 1.2,
+      "op_margin": 14.0,
+      "op_growth_3y": 60.0,
+      "market_cap": 12561,
+      "sector": "기타",
+      "updated_at": "2026-12-14T18:43:51.959936"
+    }
+  ]
+}
