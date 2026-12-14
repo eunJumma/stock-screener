@@ -306,11 +306,21 @@ jobs:
 
       - name: 🌐 GitHub Pages 배포
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: ⏳ 잠깐 기다렸다가 배포 한 번 더 (GitHub가 방금 올린 파일을 못 찾는 경우가 있음)
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - name: 🌐 GitHub Pages 배포 (다시 시도)
+        id: deployment2
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
       - name: ✅ 배포 완료
         run: |
           echo "=========================================="
           echo "🎉 배포 완료!"
-          echo "URL: ${{ steps.deployment.outputs.page_url }}"
+          echo "URL: ${{ steps.deployment.outputs.page_url || steps.deployment2.outputs.page_url }}"
           echo "=========================================="
