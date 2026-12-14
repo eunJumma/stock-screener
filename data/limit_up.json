@@ -1,9 +1,9 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-14T15:49:11.499785",
+    "lastUpdated": "2026-12-14T21:25:55.999145",
     "marketDate": "2026-12-14",
     "totalCount": 1,
-    "screened_from": 1295
+    "screened_from": 1299
   },
   "data": [
     {
@@ -13,11 +13,11 @@
       "prev_close": 55100,
       "limit_price": 71630,
       "change_rate": 32.12,
-      "volume": 6213126,
+      "volume": 6216277,
       "volume_ratio": 0.2,
       "market_cap": 7716.0,
       "per": null,
-      "pbr": null,
+      "pbr": 59.42,
       "ma150": null,
       "above_ma150": false
     }

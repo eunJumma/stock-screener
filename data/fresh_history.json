@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "lastUpdated": "2026-12-14T21:26:16+09:00",
+    "source": "fresh_history",
+    "totalCount": 7,
+    "dateCount": 1,
+    "latestDate": "2026-12-14"
+  },
+  "data": [
+    {
+      "date": "2026-12-14",
+      "ticker": "051630",
+      "name": "진양화학",
+      "price": 6600,
+      "change_rate": 19.78,
+      "source": "52주 신고가",
+      "resistance": 5920,
+      "market_cap": 1399,
+      "first_seen_at": "2026-12-14T21:26:16+09:00",
+      "last_seen_at": "2026-12-14T21:26:16+09:00"
+    },
+    {
+      "date": "2026-12-14",
+      "ticker": "000700",
+      "name": "유수홀딩스",
+      "price": 8190,
+      "change_rate": 26.0,
+      "source": "52주 신고가",
+      "resistance": 7200,
+      "market_cap": 2133,
+      "first_seen_at": "2026-12-14T21:26:16+09:00",
+      "last_seen_at": "2026-12-14T21:26:16+09:00"
+    },
+    {
+      "date": "2026-12-14",
+      "ticker": "052460",
+      "name": "아이크래프트",
+      "price": 8810,
+      "change_rate": 6.79,
+      "source": "52주 신고가",
+      "resistance": 8610,
+      "market_cap": 1199,
+      "first_seen_at": "2026-12-14T21:26:16+09:00",
+      "last_seen_at": "2026-12-14T21:26:16+09:00"
+    },
+    {
+      "date": "2026-12-14",
+      "ticker": "236200",
+      "name": "슈프리마",
+      "price": 70000,
+      "change_rate": 9.03,
+      "source": "52주 신고가",
+      "resistance": 66900,
+      "market_cap": 4882,
+      "first_seen_at": "2026-12-14T21:26:16+09:00",
+      "last_seen_at": "2026-12-14T21:26:16+09:00"
+    },
+    {
+      "date": "2026-12-14",
+      "ticker": "041520",
+      "name": "이엘씨",
+      "price": 14080,
+      "change_rate": 6.02,
+      "source": "52주 신고가",
+      "resistance": 13900,
+      "market_cap": 1716,
+      "first_seen_at": "2026-12-14T21:26:16+09:00",
+      "last_seen_at": "2026-12-14T21:26:16+09:00"
+    },
+    {
+      "date": "2026-12-14",
+      "ticker": "041460",
+      "name": "한국전자인증",
+      "price": 6150,
+      "change_rate": 29.47,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 1133,
+      "first_seen_at": "2026-12-14T21:26:16+09:00",
+      "last_seen_at": "2026-12-14T21:26:16+09:00"
+    },
+    {
+      "date": "2026-12-14",
+      "ticker": "411080",
+      "name": "샌즈랩",
+      "price": 10060,
+      "change_rate": 29.31,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 1536,
+      "first_seen_at": "2026-12-14T21:26:16+09:00",
+      "last_seen_at": "2026-12-14T21:26:16+09:00"
+    }
+  ]
+}
