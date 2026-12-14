@@ -1766,6 +1766,13 @@
         .mc-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
         .mc-legend i.vol { width: 12px; height: 10px; border-radius: 2px; }
         .mc-msg { padding: 40px 0; text-align: center; color: #8B95A1; font-size: 14px; }
+
+        .mc-hitrow { display: flex; gap: 4px; align-items: stretch; margin-bottom: 6px; }
+        .mc-hitrow .modal-hit { flex: 1; margin: 0; }
+        .mc-hitrow .modal-hit.on { border-color: #191F28; box-shadow: inset 0 0 0 1px #191F28; font-weight: 700; }
+        .mc-golist { border: 1px solid #E5E8EB; background: #fff; border-radius: 10px; padding: 0 8px; font-size: 12px; color: #4E5968; cursor: pointer; }
+        .mc-focusnote { font-size: 13px; color: #191F28; background: #FFF8E1; border: 1px solid #FFE08A; border-radius: 8px; padding: 6px 10px; margin: 0 0 8px; line-height: 1.6; }
+        .mc-focusnote b { color: #B25E00; }
 </style>
 </head>
 <body>
@@ -3765,8 +3772,11 @@
                     if (!info) info = item;
                 }
             }));
+            _mcHits = hits.map(h => h.id);
             document.getElementById('modal-hits').innerHTML = hits.length
-                ? hits.map(h => `<button type="button" class="modal-hit" onclick="closeModal();showPage('${h.id}')">${escapeHtml(h.title)}<span aria-hidden="true">›</span></button>`).join('')
+                ? '<p style="font-size:12px;color:#8B95A1;margin:0 0 6px">누르면 그 스캐너 기준 차트로 바뀌어요</p>' +
+                  hits.map(h => `<div class="mc-hitrow"><button type="button" class="modal-hit" data-hit="${h.id}" onclick="mcFocus('${h.id}')">${escapeHtml(h.title)}<span aria-hidden="true">›</span></button>` +
+                    `<button type="button" class="mc-golist" title="${escapeHtml(h.title)} 목록으로" onclick="closeModal();showPage('${h.id}')">목록</button></div>`).join('')
                 : '<p style="font-size:14px;color:var(--color-text-muted)">현재 스크리너 결과에 없는 종목입니다.</p>';
             const row = (label, val) => val == null || val === '' ? '' : `<dt>${label}</dt><dd>${val}</dd>`;
             const it = info || {};
@@ -3866,10 +3876,86 @@
         const MC_TF = { d: '일봉', w: '주봉', m: '월봉' };
         const MC_VIEW = { d: 120, w: 104, m: 60 };
         let _mcCharts = [], _mcMode = (() => { try { return localStorage.getItem('mcMode') || 'tri'; } catch (e) { return 'tri'; } })();
-        let _mcBars = null, _mcStock = null;
+        let _mcBars = null, _mcStock = null, _mcHits = [], _mcFocusId = null;
+        const MC_PAT_N = { 'A형': 2, 'B형': 3, 'C형': 4, 'D형': 5, 'E형 잉태': 2, 'F형 장대양봉': 1, '장악형': 2, '샛별형': 3, '상승기아형': 3, '관통형': 2,
+            '망치형': 1, '역망치형': 1, '역망치+위': 2, '역망치+꼬리 안': 2, '집게바닥': 2, '적삼병': 3, '삼선전환': 4 };
+        const mcKeyOf = (tf, d) => {               // 날짜 → 그 봉의 열쇠 (일봉=그날, 주봉=그 주 월요일, 월봉=그 달)
+            d = String(d).replace(/-/g, '').slice(0, 8);
+            if (tf === 'm') return d.slice(0, 6);
+            if (tf === 'w') { const t = Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8)); const k = (new Date(t).getUTCDay() + 6) % 7;
+                return new Date(t - k * 864e5).toISOString().slice(0, 10).replace(/-/g, ''); }
+            return d;
+        };
+        const MC_TFNAME = { '일봉': 'd', '주봉': 'w', '월봉': 'm' };
+        // 스캐너마다 차트에 보여줄 것: tf(봉), lines(가로선), marks(칠할 날짜 [tf,날짜]), swing(스윙존 선), note(설명)
+        function mcFocusSpec(id, t) {
+            const keyOf = id.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
+            const it = ((DATA[keyOf] || {}).data || []).find(x => x.ticker === t) || {};
+            const won = v => v == null ? '-' : formatNumber(Math.round(v));
+            const L = (price, title, color) => price ? [{ price: +price, title, color }] : [];
+            const sp = { tf: 'd', lines: [], marks: [], swing: false, note: '' };
+            if (id === 'my-analyzer') {
+                const g = (it.signals || [])[0] || {};
+                sp.tf = /^w/.test(g.type) ? 'w' : /^m/.test(g.type) ? 'm' : 'd';
+                if (g.zone_hi) sp.lines.push({ price: g.zone_hi, title: (g.zone_name || '구간') + ' 위', color: '#E02F2B' });
+                if (g.zone_lo) sp.lines.push({ price: g.zone_lo, title: (g.zone_name || '구간') + ' 아래', color: '#1F5FD6' });
+                if (g.stop && g.stop !== g.zone_lo) sp.lines.push({ price: g.stop, title: '손절(기준봉 저점)', color: '#6B7684' });
+                if (g.ref_date) sp.marks.push([sp.tf, g.ref_date]);
+                sp.note = (it.signals || []).map(x => `<b>${x.label}</b> ${x.info || ''}`).join('<br>') + '<br>노란 칸 = 기준 캔들(기준봉·전저점)';
+            } else if (id === 'my-candle') {
+                const m = (it.match || [])[0] || { tf: '주봉', patterns: [], dates: [] };
+                sp.tf = MC_TFNAME[m.tf] || 'w';
+                const n = Math.max(1, ...m.patterns.map(p => MC_PAT_N[p] || 1));
+                for (const d of m.dates) sp.marks.push([sp.tf, d, n]);
+                sp.note = `<b>${m.tf} ${m.patterns.join(', ')}</b> · 노란 칸 = 패턴 캔들 (기본 조건: 0봉 전·하락 10봉 15%)`;
+            } else if (id === 'my-ma') {
+                sp.tf = 'm';
+                sp.note = `<b>월봉 이평선 ${(it.used || []).join('·')}</b> 모두 위${it.is_new ? ` · ★새로 (지난달엔 ${(it.below_prev || []).join('·')} 아래)` : ''} · 가장 높은 선 대비 +${it.gap}%`;
+            } else if (id === 'my-swing') {
+                sp.swing = true;
+                sp.note = `<b>스윙존</b> = (120거래일 최고가+최저가)÷2 · 하늘색 선 = ×1.30 · 현재 ${it.status || ''} · 터치 후 ${it.stage || ''} · 다음 ${it.next || '-'}`;
+            } else if (id === 'box-range') {
+                sp.lines = [...L(it.box_high, '박스 상단', '#E02F2B'), ...L(it.box_low, '박스 하단', '#1F5FD6')];
+                sp.note = `<b>박스권 ${it.days || ''}일</b> · 폭 ${it.range_percent || '-'}% · 상단 ${won(it.box_high)} / 하단 ${won(it.box_low)}`;
+            } else if (id === 'box-breakout' || id === 'box-breakout-simple') {
+                const lv = it.breakout_price || it.resistance;
+                sp.lines = L(lv, id === 'box-breakout' ? '돌파 가격' : '저항선', '#E02F2B');
+                if (it.breakout_date) sp.marks.push(['d', it.breakout_date]);
+                sp.note = `<b>박스권 돌파</b> ${it.breakout_date || ''} · ${won(lv)} · 노란 칸 = 돌파한 날`;
+            } else if (id === 'new-high-52w' || id === 'near-high-52w') {
+                sp.lines = L(it.high_52w, '52주 고가', '#E02F2B');
+                const d = it.breakout_date || it.high_52w_date; if (d) sp.marks.push(['d', d]);
+                sp.note = `<b>52주 고가 ${won(it.high_52w)}</b>${d ? ` · 노란 칸 = ${it.breakout_date ? '돌파한 날' : '52주 고가를 찍은 날'}` : ''}`;
+            } else if (id === 'volume-dry-up') {
+                if (it.explosion_date) sp.marks.push(['d', it.explosion_date]);
+                sp.note = `<b>거래량 급감</b> · 노란 칸 = 급등한 날 (${it.explosion_date || '-'}, +${it.explosion_change_rate || '-'}%)`;
+            } else if (id === 'bottom-breakout') {
+                if (it.signal_date) sp.marks.push(['d', it.signal_date]);
+                sp.lines = L(it.ma150, '150일선', '#6B7684');
+                sp.note = `<b>바닥 탈출 ${it.grade || ''}등급</b> · 노란 칸 = 신호일 (${it.signal_date || '-'})`;
+            } else if (id === 'fallen-rebound') {
+                sp.lines = [...L(it.prev_low, '이전 저점', '#1F5FD6'), ...L(it.recent_low, '최근 저점', '#06B6D4')];
+                sp.note = `<b>낙폭과대</b> 52주 고가 대비 -${it.drop_percent || '-'}%`;
+            } else if (id === 'ma-convergence') {
+                sp.tf = 'w';
+                sp.note = '<b>이평선 수렴</b> (주봉)';
+            } else {
+                sp.note = '이 스크리너는 차트에 따로 그릴 값이 없어 일봉만 보여요';
+            }
+            return sp;
+        }
+        function mcFocus(id) {
+            _mcFocusId = _mcFocusId === id ? null : id;           // 같은 버튼을 한 번 더 누르면 해제
+            if (_mcFocusId) _mcMode = mcFocusSpec(_mcFocusId, _mcStock.ticker).tf;
+            mcRender();
+        }
         function mcClear() { _mcCharts.forEach(c => { try { c.remove(); } catch (e) {} }); _mcCharts = []; }
         async function myStockCharts(container, stock, chartDataResult) {
             _mcStock = stock; _mcBars = null; mcClear();
+            const cur = (location.hash || '').slice(1);
+            _mcFocusId = _mcHits.includes(cur) ? cur : null;      // 스캐너 화면에서 열면 그 스캐너 기준 차트
+            if (_mcFocusId) _mcMode = mcFocusSpec(_mcFocusId, stock.ticker).tf;
+            else { try { _mcMode = localStorage.getItem('mcMode') || 'tri'; } catch (e) { _mcMode = 'tri'; } }
             const base = _resolvedDataPath || './data/';
             try {
                 const res = await fetch(base + 'bars/' + stock.ticker + '.json');
@@ -3901,6 +3987,12 @@
                 `<div class="mc-box"><div class="mc-title">${MC_TF[tf]}</div><div class="mc-chart" id="mc-${tf}"><div class="mc-ohlc" id="mc-ohlc-${tf}"></div></div>` +
                 '<div class="mc-legend">' + MC_MA.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('') +
                 `<span><i class="vol" style="background:linear-gradient(90deg,${MC_VUP} 50%,${MC_VDN} 50%)"></i>거래량</span></div></div>`).join('') + '</div>';
+            document.querySelectorAll('#modal-hits .modal-hit').forEach(b => b.classList.toggle('on', b.dataset.hit === _mcFocusId));
+            if (_mcFocusId) {
+                const sp = mcFocusSpec(_mcFocusId, _mcStock.ticker);
+                const title = (document.querySelector(`#modal-hits [data-hit="${_mcFocusId}"]`) || {}).textContent || '';
+                container.insertAdjacentHTML('afterbegin', `<div class="mc-focusnote">[${title.replace('›', '').trim()}] ${sp.note} <a href="#" onclick="mcFocus('${_mcFocusId}');return false" style="margin-left:6px;font-size:12px">표시 끄기</a></div>`);
+            }
             const h = _mcMode === 'tri' ? 380 : 520;
             for (const tf of tfs) mcDraw(tf, h);
         }
@@ -3926,12 +4018,38 @@
                 timeScale: { borderColor: '#E5E8EB', timeVisible: false, rightOffset: 3 }
             });
             _mcCharts.push(chart);
+            const sp = _mcFocusId ? mcFocusSpec(_mcFocusId, _mcStock.ticker) : null;
+            let band = null;
+            if (sp && sp.marks.length) {                     // 노란 칸 (캔들보다 먼저 = 뒤에 깔림)
+                band = chart.addSeries(LC.HistogramSeries, { priceScaleId: 'mcband', priceLineVisible: false, lastValueVisible: false, base: 0 });
+                chart.priceScale('mcband').applyOptions({ scaleMargins: { top: 0, bottom: 0 }, visible: false });
+            }
             const candle = chart.addSeries(LC.CandlestickSeries, {
                 upColor: MC_UP, downColor: MC_DN, borderUpColor: MC_UP, borderDownColor: MC_DN, wickUpColor: MC_UP, wickDownColor: MC_DN,
                 priceLineColor: MC_DN, priceLineStyle: 2
             });
             const times = bars.map(b => mcDate(b[0]));
             candle.setData(bars.map((b, i) => ({ time: times[i], open: b[1], high: b[2], low: b[3], close: b[4] })));
+            if (band) {
+                const on = new Set();
+                for (const [mtf, d, n] of sp.marks) {
+                    const key = mcKeyOf(tf, d);
+                    let at = bars.findIndex(b => mcKeyOf(tf, b[0]) === key);
+                    if (at < 0) continue;
+                    const cnt = mtf === tf ? (n || 1) : 1;           // 같은 봉이면 패턴 캔들 수만큼 앞으로
+                    for (let j = Math.max(0, at - cnt + 1); j <= at; j++) on.add(j);
+                }
+                band.setData(bars.map((b, i) => ({ time: times[i], value: on.has(i) ? 1 : 0, color: on.has(i) ? 'rgba(255,214,0,0.35)' : 'rgba(0,0,0,0)' })));
+            }
+            if (sp) for (const ln of sp.lines) candle.createPriceLine({ price: ln.price, color: ln.color, lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: ln.title });
+            if (sp && sp.swing && tf === 'd' && bars.length > 120) {   // swing_scan.py 와 같은 공식
+                const lv = [[1.30, '#29B6F6', '하늘색 선', 2], [1.09, '#E02F2B', '+7% 익절', 1], [1.02, '#FF6FA8', '+2%', 1], [1.00, '#111111', '스윙존', 1], [0.90, '#FF6FA8', '-10%', 1], [0.80, '#FF6FA8', '2차타점', 1]];
+                const z = bars.map((b, i) => { if (i < 119) return null; let hh = -Infinity, ll = Infinity;
+                    for (let j = i - 119; j <= i; j++) { hh = Math.max(hh, bars[j][2]); ll = Math.min(ll, bars[j][3]); } return (hh + ll) / 2; });
+                for (const [m, color, title, w] of lv)
+                    chart.addSeries(LC.LineSeries, { color, lineWidth: w, lineStyle: m === 0.8 ? 2 : 0, priceLineVisible: false, lastValueVisible: true, title, crosshairMarkerVisible: false })
+                        .setData(bars.map((b, i) => z[i] == null ? null : { time: times[i], value: z[i] * m }).filter(Boolean));
+            }
             for (const [n, color] of MC_MA) {
                 if (bars.length < n) continue;
                 const pts = []; let sum = 0;
