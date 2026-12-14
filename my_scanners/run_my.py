@@ -209,7 +209,47 @@ def run_swing():
     print(f"  하늘색 선 터치 {sum(x['hit'] for x in out)}종목 (검색 가능 {len(out)})", flush=True)
 
 
-JOBS = {"analyzer": run_analyzer, "candle": run_candle, "ma": run_ma, "swing": run_swing}
+# ───────────────────────── 5. 수급 (정렬용) ─────────────────────────
+def run_flow():
+    """내 스캐너 결과 종목 + 반전 캔들 300종목의 최근 5·10·20거래일 외국인·기관 순매수금액 합계.
+    ma_scan.py 의 flow_sum 을 그대로 씀 (= 그날 순매수 수량 × 그날 종가, 추정치)"""
+    m = load("ma_scan")
+    codes = set()
+    for f in ("my_analyzer.json", "my_candle.json", "my_ma.json", "my_swing.json"):
+        try:
+            with open(os.path.join(DATA, f), encoding="utf-8") as fp:
+                codes |= {r["ticker"] for r in json.load(fp).get("data") or []}
+        except Exception:
+            pass
+    try:
+        with open(os.path.join(DATA, "my_candle_bars.json"), encoding="utf-8") as fp:
+            codes |= {s["코드"] for s in json.load(fp).get("종목") or [] if not s.get("오류")}
+    except Exception:
+        pass
+    print(f"[수급] {len(codes)}종목 외국인·기관 순매수 받는 중", flush=True)
+    out, fail = {}, []
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(c):
+        try:
+            return c, m.flow_sum(c), None
+        except Exception as e:
+            return c, None, str(e)
+    with ThreadPoolExecutor(6) as ex:
+        for c, d, e in ex.map(one, sorted(codes)):
+            if d:
+                out[c] = d
+            else:
+                fail.append(c)
+    if codes and len(fail) > len(codes) * 0.3:
+        raise RuntimeError(f"수급: {len(fail)}/{len(codes)}종목 실패 — 결과를 바꾸지 않음")
+    save("my_flow.json", {"meta": {"lastUpdated": now(), "count": len(out), "fails": len(fail),
+                                   "note": "원, 추정치 = 그날 순매수 수량 × 그날 종가. f=외국인 o=기관 d=실제 더한 날 수"},
+                          "data": out})
+    print(f"  수급 {len(out)}종목 (실패 {len(fail)})", flush=True)
+
+
+JOBS = {"analyzer": run_analyzer, "candle": run_candle, "ma": run_ma, "swing": run_swing, "flow": run_flow}
 
 if __name__ == "__main__":
     pick = [a for a in sys.argv[1:] if a in JOBS] or list(JOBS)

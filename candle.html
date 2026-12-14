@@ -243,7 +243,7 @@ svg{display:block;width:100%;height:150px;margin:10px 0 4px}
       <div style="display:flex;gap:6px"><div class="seg" id="fw"><button data-v="sum">외국인+기관</button><button data-v="f">외국인</button><button data-v="o">기관</button></div>
       <div class="seg" id="fd"><button data-v="5">5일</button><button data-v="10">10일</button><button data-v="20">20일</button></div></div></div>
     <div class="f"><label>정렬 (한 번 더 누르면 ↓내림·↑오름 바뀜)</label>
-      <div class="seg" id="sort"><button data-v="amt" data-l="거래대금순" class="on">거래대금순 ↓</button><button data-v="cap" data-l="시가총액순">시가총액순</button><button data-v="chg" data-l="등락률순">등락률순</button></div></div>
+      <div class="seg" id="sort"><button data-v="amt" data-l="거래대금순" class="on">거래대금순 ↓</button><button data-v="cap" data-l="시가총액순">시가총액순</button><button data-v="chg" data-l="등락률순">등락률순</button><button data-v="flow" data-l="수급순" title="외국인·기관 순매수금액 합계(추정)가 큰 순">수급순</button></div></div>
     </div>
   </div>
 </div>
@@ -282,16 +282,19 @@ function 수급값(s){
   return S.fw==="f" ? d["외"+S.fd] : S.fw==="o" ? d["기"+S.fd] : d["외"+S.fd] + d["기"+S.fd];
 }
 async function 수급받기(코드들){
+  // 웹 화면: 서버 대신 GitHub가 장 마감 후 받아 둔 data/my_flow.json (ma_scan의 flow_sum과 같은 계산)
   if (수급받는중 || !코드들.length) return;
   수급받는중 = true;
   try {
-    for (let k = 0; k < 코드들.length; k += 40) {
-      수급진행 = `수급 받는 중 ${k}/${코드들.length}`; $("flowinfo") && ($("flowinfo").textContent = 수급진행);
-      const d = await (await fetch("/api/flowsum?codes=" + 코드들.slice(k, k+40).join(","))).json();
-      const 지금 = Date.now();
-      for (const [c, v] of Object.entries(d)) 수급합[c] = {...v, 시각: 지금};
+    수급진행 = "수급 자료 불러오는 중"; $("flowinfo") && ($("flowinfo").textContent = 수급진행);
+    const d = (await (await fetch("data/my_flow.json?t=" + Date.now())).json()).data || {};
+    const 지금 = Date.now();
+    for (const c of 코드들) {
+      const v = d[c];
+      수급합[c] = v ? {외5:v.f5, 기5:v.o5, 외10:v.f10, 기10:v.o10, 외20:v.f20, 기20:v.o20, 끝:v.end, 시각:지금} : {오류:"자료 없음", 시각:지금};
     }
-    수급진행 = "";
+    const 끝 = Object.values(d)[0];
+    수급진행 = 끝 && 끝.end ? `수급 ${끝.end.slice(4,6)}/${끝.end.slice(6)}까지 (장 마감 후 받아 둔 자료)` : "";
   } catch(e) { 수급진행 = "수급을 못 받았어요: " + e.message; }
   수급받는중 = false;
   render();
@@ -303,7 +306,7 @@ const 정렬비교 = (a, b) => { const x = 정렬값(a), y = 정렬값(b);
   return (y - x) * (S.dir==="asc" ? -1 : 1); };
 let 테마필터 = "", 검색 = "";
 try { Object.assign(S, JSON.parse(localStorage.getItem("candleScanWeb") || "{}")); } catch(e) {}
-if (S.sort==="flow") S.sort = "amt";
+
 const $ = id => document.getElementById(id);
 // 조건을 바꾸면 '새로 걸림' 표시는 비교 기준이 달라지므로 지움
 function save(){ 새로기준 = null; try{ localStorage.setItem("candleScanWeb", JSON.stringify(S)); }catch(e){} }

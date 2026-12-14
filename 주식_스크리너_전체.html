@@ -2832,6 +2832,7 @@
             myCandle: { meta: { lastUpdated: null, totalCount: 0 }, data: [] },
             myMa: { meta: { lastUpdated: null, totalCount: 0 }, data: [] },
             mySwing: { meta: { lastUpdated: null, totalCount: 0 }, data: [] },
+            myFlow: { meta: {}, data: {} },
             financialData: { meta: {}, data: {} }  // PER/PBR 조회용 재무데이터
         };
 
@@ -2867,7 +2868,8 @@
             myAnalyzer: 'my_analyzer.json',
             myCandle: 'my_candle.json',
             myMa: 'my_ma.json',
-            mySwing: 'my_swing.json'
+            mySwing: 'my_swing.json',
+            myFlow: 'my_flow.json'
             // financialData는 레이지 로딩 (상세 페이지 방문 시)
         };
 
@@ -6016,7 +6018,44 @@
                 .map(l => `<span class="my-chip${mine.has(l) ? ' mine' : ''}">${l}</span>`).join('') + '</div>';
         }
         const _mySort = {};
+        // ── 수급 정렬 (외국인·기관 순매수금액 합계, 추정) — GitHub가 장 마감 후 my_flow.json 으로 받아 둠 ──
+        const _myFlow = { who: 'sum', days: 5 };
+        const MY_FLOW_WHO = { sum: '외국인+기관', f: '외국인', o: '기관' };
+        function myFlowVal(t) {
+            const d = (DATA.myFlow && DATA.myFlow.data || {})[t];
+            if (!d) return null;
+            const f = d['f' + _myFlow.days], o = d['o' + _myFlow.days];
+            if (f == null || o == null) return null;
+            return _myFlow.who === 'f' ? f : _myFlow.who === 'o' ? o : f + o;
+        }
+        function myFlowHtml(t) {
+            const v = myFlowVal(t);
+            if (v == null) return '<span style="color:#8B95A1">-</span>';
+            const e = Math.round(v / 1e8);
+            return `<span class="${getColor(v)}">${e > 0 ? '+' : ''}${formatNumber(e)}억</span>`;
+        }
+        function myFlowSet(pid, k, v) {
+            const st = _mySort[pid];
+            const again = st && st.key === 'flow' && _myFlow[k] === v;
+            _myFlow[k] = v;
+            _mySort[pid] = { key: 'flow', dir: again && st.dir === 'desc' ? 'asc' : 'desc' };
+            mySortBy(pid, null);
+        }
+        function myFlowBar(pid) {
+            const st = _mySort[pid], on = st && st.key === 'flow';
+            const end = (DATA.myFlow.meta || {}).lastUpdated;
+            const anyEnd = Object.values(DATA.myFlow.data || {})[0];
+            return `<div class="my-btns"><span style="align-self:center;font-size:13px;color:#4E5968">수급 정렬:</span>` +
+                Object.entries(MY_FLOW_WHO).map(([k, l]) => `<button class="${on && _myFlow.who === k ? 'on' : ''}" onclick="myFlowSet('${pid}','who','${k}')">${l}</button>`).join('') +
+                '<span style="width:8px"></span>' +
+                [5, 10, 20].map(n => `<button class="${on && _myFlow.days === n ? 'on' : ''}" onclick="myFlowSet('${pid}','days',${n})">${n}일</button>`).join('') +
+                `<span style="align-self:center;font-size:12px;color:#8B95A1">순매수금액 합계 · 수량×종가 추정 · ${anyEnd && anyEnd.end ? anyEnd.end.slice(4,6) + '/' + anyEnd.end.slice(6) + '까지' : '자료 없음'}${on ? ' · 한 번 더 누르면 오름/내림' : ''}</span></div>`;
+        }
         function myTable(pid, cols, rows) {
+            cols = cols.concat([{ label: `수급 ${MY_FLOW_WHO[_myFlow.who]} ${_myFlow.days}일`, key: 'flow', align: 'text-right', val: s => myFlowVal(s.ticker), html: s => myFlowHtml(s.ticker) }]);
+            let bar = document.getElementById(pid + '-flowbar');
+            if (!bar) { bar = document.createElement('div'); bar.id = pid + '-flowbar'; document.getElementById(pid + '-extra').after(bar); }
+            bar.innerHTML = myFlowBar(pid);
             const st = _mySort[pid];
             if (st) {
                 const c = cols.find(c => c.key === st.key);
@@ -6036,7 +6075,7 @@
         }
         function mySortBy(pid, key) {
             const st = _mySort[pid];
-            _mySort[pid] = st && st.key === key ? { key, dir: st.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: 'desc' };
+            if (key) _mySort[pid] = st && st.key === key ? { key, dir: st.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: 'desc' };
             ({ 'my-overlap': renderMyOverlap, 'my-analyzer': renderMyAnalyzer, 'my-candle': renderMyCandle, 'my-ma': renderMyMa, 'my-swing': renderMySwing })[pid]();
         }
         function myMeta(pid, key) {
