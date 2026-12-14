@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "lastUpdated": "2026-12-14T15:49:29.186980",
+    "marketDate": "2026-12-14",
+    "totalCount": 1,
+    "screened_from": 1295
+  },
+  "data": [
+    {
+      "ticker": "033780",
+      "name": "KT&G",
+      "current_price": 167000,
+      "volume": 264399,
+      "ma10w": 180620,
+      "ma20w": 178265,
+      "ma60w": 167566,
+      "ma20d": 174800,
+      "ma60d": 180393,
+      "ma120d": 177996,
+      "gap_20_60": 3.1,
+      "gap_20_120": 1.8,
+      "gap_60_120": 1.35,
+      "gap_price_20": 4.46,
+      "weeks_since_high": 10,
+      "market_cap": 173363,
+      "updated_at": "2026-12-14T15:49:19.191925"
+    }
+  ]
+}

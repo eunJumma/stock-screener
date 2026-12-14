@@ -1,0 +1,48 @@
+[종목 스크리너 (1번 fivetop + 내 스캐너) 설정 방법]
+
+■ 무엇이 들어 있나
+  - 1번 스크리너 21개 (fivetop/stock-screener-kr, MIT 라이선스) — 시세는 네이버로 바꿈 (KRX 키 필요 없음)
+  - 내 스캐너 4개 (my_scanners 폴더): 종목분석기(server.py) · 반전 캔들(candle_scan) · 월봉 이평 돌파(ma_scan) · 스윙존(swing_scan)
+    → 판정은 원래 파일의 함수를 그대로 불러 씀. 반전 캔들 판정만 화면(html) 안에 있어서
+      카톡용으로 파이썬에 옮겼고(candle_logic.py), 원래 화면과 결과가 같은지 확인함
+  - 결과 화면: https://(내 GitHub 아이디).github.io/(저장소 이름)/
+      · 홈 맨 위 '내 스캐너' 묶음 / '겹친 종목 모아보기'
+      · 반전 캔들은 '조건 바꿔 보기'를 누르면 원래 반전 캔들 화면(candle.html)이 열림
+
+■ 1. GitHub 저장소 만들기
+  - GitHub → New repository → 이름 예: stock-screener → Public(공개) → Create
+    (무료 계정은 공개 저장소에서만 결과 화면 주소(GitHub Pages)가 생김)
+
+■ 2. 카톡 Secret 등록 (us-kr-link-alert 저장소에 넣은 것과 같은 값)
+  저장소 → Settings → Secrets and variables → Actions → New repository secret
+    KAKAO_REST_KEY        카카오 REST API 키
+    KAKAO_REFRESH_TOKEN   리프레시 토큰 (my_scanners/kakao_token.py로 발급)
+    KAKAO_CLIENT_SECRET   (카카오 앱에서 Client Secret을 켠 경우만)
+    GH_PAT                (선택) 토큰 자동 갱신용 GitHub 토큰 — 이 저장소만, Secrets: Read and write
+
+■ 3. GitHub Pages 켜기
+  저장소 → Settings → Pages → Build and deployment → Source: "GitHub Actions"
+
+■ 4. 처음 한 번 실행
+  저장소 → Actions → "Daily Quant Screeners" → Run workflow   (가치·퀀트·대가 8개, 20~40분)
+  저장소 → Actions → "Daily Data Update & Deploy" → Run workflow   (내 스캐너 + 기술적 스크리너 + 카톡 + 배포)
+    ※ 처음에는 종목분석기의 실적 검사(약 2,700종목)가 오래 걸려요. 그 뒤 7일 동안은 저장본을 씀
+
+■ 자동 실행 일정
+  - 평일 15:45 → 내 스캐너 + 기술적 스크리너 → 카톡 (장 마감 후) → 화면 갱신
+  - 평일 20:00 → 가치·퀀트·대가 스크리너 → 화면 갱신
+  - 평일 08:10 → 카톡 (전날 마감 기준 결과를 다시 보냄)
+  GitHub 예약 실행은 몇 분~수십 분 늦게 시작되거나 빠질 수 있어요.
+  정확한 시각이 필요하면 미국장 연동 알림처럼 cron-job.org에서 workflow_dispatch로 실행하면 돼요.
+
+■ 카톡에 오는 내용 (걸린 종목 전부)
+  ① 종목분석기 눌림목  ② 반전 캔들 (기본 조건: 주봉·0봉 전·하락 10봉 15%·17패턴·시총 3,000억 초과)
+  ③ 월봉 이평 돌파 (★ = 새로 올라선 종목)  ④ 스윙존 하늘색 선 터치
+  ⑤ 1번 스크리너 '오늘 새로 걸린 종목'  ⑥ 3곳 이상 겹친 종목
+  카톡 한 개에 200자까지라 여러 개로 나뉘어 와요 (보통 15~20개).
+
+■ 알아 둘 것
+  - '업종별 4단계' 스크리너는 KRX 계정(KRX_ID/KRX_PW Secret)이 있어야 해서 지금은 '수집 점검 중'으로 보여요.
+  - 반전 캔들 웹 화면에는 📊 펀더멘탈 서버가 없어서, 종목을 누르면 네이버 3분할 차트가 열려요.
+    기관·외국인 막대와 '수급순' 정렬도 PC 서버가 필요해서 웹 화면에서는 뺐어요.
+  - 반전 캔들 조건을 웹 화면에서 바꿔도 카톡 조건은 그대로예요 (my_scanners/run_my.py 의 CANDLE_DEFAULT).

@@ -1,0 +1,1076 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>반전 캔들 스캐너</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0d1015; --card:#161a21; --ink:#e9edf2; --ink2:#a9b2be; --sub:#6c7683; --line:#252b35; --soft:#1e232c; --elev:#2a313c;
+  --up:#ff5a66; --dn:#4d9dff; --hl:rgba(46,230,166,.11); --acc:#e9edf2; --accent:#2ee6a6; --accent-ink:#06261b;
+  --r:14px; --sh:0 1px 0 rgba(255,255,255,.03) inset,0 6px 20px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 500px at 15% -10%,rgba(46,230,166,.07),transparent 60%),radial-gradient(900px 400px at 100% 0,rgba(77,157,255,.06),transparent 60%) var(--bg);background-attachment:fixed;color:var(--ink);font:14px/1.5 "Malgun Gothic","맑은 고딕",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+.wrap{max-width:1680px;margin:0 auto;padding:0 24px 48px}
+
+/* 머리 */
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px 0 18px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#1f2a36,#121820);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.logo svg{width:24px;height:24px;margin:0}
+h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.3px}
+.sub{color:var(--sub);font-size:13px;margin-top:2px}
+
+/* 설정 패널 */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px 20px;display:grid;gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end}
+.r3 .sbox input{width:260px}
+.r1{gap:14px 14px}.r1 .seg button{padding:6px 9px}.r1 input[type=number]{width:92px}.r1 #rn{width:64px}.r1 .go{padding:9px 16px}
+.row + .row{padding-top:16px;border-top:1px solid var(--line)}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:12px;font-weight:600;color:var(--ink2)}
+input[type=number]{width:88px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font-variant-numeric:tabular-nums;transition:border-color .15s,background .15s}
+input[type=number]:focus{outline:none;border-color:var(--accent);background:var(--card)}
+.seg{display:inline-flex;flex-wrap:wrap;max-width:100%;background:var(--soft);border-radius:11px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:6px 13px;border-radius:8px;cursor:pointer;color:var(--ink2);font-weight:600;font-size:13.5px;white-space:nowrap;transition:background .15s,color .15s}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--elev);color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+.go{background:var(--accent);color:var(--accent-ink);box-shadow:0 4px 16px rgba(46,230,166,.25);border:0;border-radius:10px;padding:9px 20px;font-weight:700;cursor:pointer;transition:transform .1s,opacity .15s}
+.go:hover{opacity:.9}.go:active{transform:scale(.98)}
+.go:disabled{cursor:wait}
+/* 받는 중: 주황색으로 바뀌고 은은하게 숨 쉬듯 밝아졌다 어두워짐, 점 세 개가 차례로 깜빡임 */
+.go.loading{background:#ffb84d;color:#3a2200;box-shadow:0 4px 16px rgba(255,184,77,.35);animation:goPulse 1.4s ease-in-out infinite}
+@keyframes goPulse{50%{background:#ffcf80;box-shadow:0 4px 22px rgba(255,184,77,.55)}}
+.go .dots i{font-style:normal;display:inline-block;animation:goDot 1.2s infinite;opacity:.15}
+.go .dots i:nth-child(2){animation-delay:.2s}.go .dots i:nth-child(3){animation-delay:.4s}
+@keyframes goDot{0%,60%,100%{opacity:.15}30%{opacity:1}}
+
+.now{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:7px 12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.now:hover{border-color:var(--accent)}.now:disabled{opacity:.5;cursor:wait}
+#autoinfo{font-size:12.5px;color:var(--sub);min-height:18px}
+#autoinfo b{color:#ffc46b;font-weight:700}
+.card .tnew{background:#fff1d6;color:#b25e00;animation:newBlink 1.2s ease-in-out 3}
+@keyframes newBlink{50%{background:#ffb84d;color:#3a2200}}
+
+/* 세부 조건 묶음 */
+.groups{display:flex;flex-wrap:wrap;gap:10px}
+.grp{display:flex;align-items:flex-end;gap:12px;background:var(--soft);border-radius:12px;padding:10px 12px}
+.grp .gt{align-self:center;font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px}
+.grp input[type=number]{background:var(--card);width:76px}
+.g-a .gt{background:rgba(255,90,102,.15);color:#ff8a93}.g-b .gt{background:rgba(77,157,255,.15);color:#80b8ff}.g-c .gt{background:rgba(46,230,166,.14);color:#5fe6b8}.g-d .gt{background:rgba(255,255,255,.07);color:var(--ink2)}.g-e .gt{background:rgba(255,184,77,.15);color:#ffc46b}.g-f .gt{background:rgba(200,120,255,.16);color:#d6a6ff}.g-g .gt{background:rgba(255,120,200,.16);color:#ff9bd2}.g-h .gt{background:rgba(120,220,255,.16);color:#8fdcff}.g-i .gt{background:rgba(180,230,90,.16);color:#c4ec7a}#pat{flex-wrap:wrap}
+.card .tma{background:#f1e4ff;color:#7a2fc2}
+
+/* 상태·조건 설명 */
+.info{display:flex;flex-direction:column;gap:8px;margin:18px 2px 0}
+#prog{display:none;height:6px;background:var(--soft);border-radius:999px;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2ee6a6,#4d9dff);border-radius:999px;transition:width .4s}
+#status{color:var(--ink2);font-size:13px;min-height:20px;display:flex;align-items:center;gap:8px}
+#status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);flex:none}
+.rule{font-size:12.5px;color:var(--sub);line-height:1.8}
+.rule b{color:var(--ink2)}
+
+/* 검색 */
+.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#tf_bar:not(:empty){margin-top:14px}
+.sbox{position:relative}
+.sbox::before{content:"";position:absolute;left:14px;top:50%;width:14px;height:14px;transform:translateY(-50%);background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b95a1' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E")}
+.sbox input{width:min(320px,calc(100vw - 88px));padding:8px 12px 8px 36px;font-size:14px!important;border:1px solid var(--line);border-radius:12px;font-size:15px;background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.sbox input:focus{outline:none;border-color:var(--accent)}
+#tf_bar .on{display:inline-flex;gap:8px;align-items:center;background:rgba(46,230,166,.14);color:#7ff0c8;border:1px solid rgba(46,230,166,.35);border-radius:999px;padding:6px 6px 6px 14px;font-size:13px;font-weight:600}
+#tf_bar button{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:50%;width:22px;height:22px;cursor:pointer;line-height:22px;padding:0}
+#tf_bar button:hover{background:rgba(255,255,255,.3)}
+
+/* 종목 카드 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;padding:18px 0 8px}
+/* 한 줄 미니 차트 수를 정했을 때 (Ctrl+휠) */
+.grid.cols{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+.grid.cols .card{min-width:0}
+
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px 16px 10px;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;border:1px solid var(--line)}
+.cbox{position:relative}
+.xw{position:relative;cursor:crosshair}
+.xw>i{position:absolute;pointer-events:none;display:none;z-index:2}
+.xw .xv{top:0;bottom:0;width:1px;margin-left:-0.5px;background:#ff2d2d}
+.xw .xh{left:0;right:0;height:1px;margin-top:-0.5px;background:#ff2d2d}
+.xw .xl{position:absolute;top:-18px;display:none;z-index:3;background:#ff2d2d;color:#fff;font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;white-space:nowrap;pointer-events:none}
+.xw.on>i,.xw.on .xl{display:block}
+.mal{position:absolute;left:0;top:-2px;font-size:10.5px;color:var(--sub);display:flex;gap:4px;align-items:center;background:rgba(255,255,255,.8);padding:0 4px;border-radius:4px;z-index:1}
+.mal i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-left:4px}
+/* 종목 카드는 이전처럼 하얀색 (바탕만 다크) */
+.card{--card:#fff;--ink:#191f28;--ink2:#4e5968;--sub:#8b95a1;--line:#e5e8eb;--soft:#f2f4f6;--elev:#e5e8eb;--up:#f04452;--dn:#3182f6;--hl:rgba(230,255,0,.55);
+  color:var(--ink);background:#fff;border-color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2),0 6px 20px rgba(0,0,0,.25)}
+.card .fl .fr span,.card .fl .fr em{background:rgba(255,255,255,.85)}
+.card .tag{margin-left:4px;vertical-align:2px}
+.card .tak{background:#ffe4e6;color:#c81e2b}.card .tbk{background:#e1ecff;color:#1f5fd6}.card .tck{background:#dcf5e3;color:#18794e}.card .tdk{background:#fff1d6;color:#b25e00}.card .tek{background:#fde4f2;color:#b0207a}.card .tfk{background:#dff4fb;color:#0b6f8f}.card .tcp{background:#eef7d9;color:#4d6b12}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.4);border-color:rgba(46,230,166,.45)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.nm{font-weight:800;font-size:16.5px;color:var(--ink);letter-spacing:-.2px}
+.mk{font-size:12px;color:var(--sub);white-space:nowrap;margin-left:4px}
+.qt{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin-top:6px;font-size:12.5px;color:var(--sub)}
+.qt .px{flex-basis:100%;font-size:19px;font-weight:800;color:var(--ink);letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.qt .px.up{color:var(--up)}.qt .px.dn{color:var(--dn)}
+.qt .px b{font-size:13.5px;font-weight:700;margin-left:6px}
+.ct{display:inline-block;font-size:11.5px;color:var(--ink2);background:var(--soft);border-radius:6px;padding:2px 8px;margin-top:8px}
+svg{display:block;width:100%;height:150px;margin:10px 0 4px}
+.fl{margin:2px 0 4px}
+.fl .fr{position:relative;border-top:1px solid var(--line)}
+.fl .fr span{position:absolute;left:0;top:1px;font-size:10.5px;font-weight:700;color:var(--ink2);background:rgba(22,26,33,.85);padding:0 4px;border-radius:3px;pointer-events:none}
+.fl .fr em{position:absolute;right:0;top:1px;font-size:10.5px;font-style:normal;color:var(--sub);background:rgba(22,26,33,.85);padding:0 4px;border-radius:3px;pointer-events:none}
+.fl svg{height:36px;margin:0}
+.fl .wait{font-size:11px;color:var(--sub);padding:6px 0;border-top:1px solid var(--line)}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:5px;background:var(--soft);color:var(--sub);margin:0 2px}
+.ta{background:rgba(255,90,102,.15);color:#ff8a93}.tb{background:rgba(77,157,255,.15);color:#80b8ff}.tc{background:rgba(46,230,166,.14);color:#5fe6b8}.te{background:rgba(255,184,77,.15);color:#ffc46b}
+.empty{padding:48px 0;color:var(--sub);text-align:center;grid-column:1/-1}
+
+/* 테마별 */
+.tlist{padding:18px 0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px}
+.tg{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px 10px}
+.tg h3{margin:0 0 10px;font-size:15.5px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline;gap:10px;cursor:pointer}
+.tg h3:hover{color:var(--accent)}
+.tg{border:1px solid var(--line)}
+.tg h3 small{color:var(--sub);font-weight:500;font-size:12px;white-space:nowrap}
+.sc{display:inline-flex;gap:6px;align-items:baseline;margin:0 6px 6px 0;padding:5px 10px;background:var(--soft);border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;transition:background .15s}
+.sc:hover{background:var(--elev)}
+.sc i{font-style:normal;font-size:12px;font-weight:600}
+#miss{margin:8px 0 0}
+#miss .mt{font-size:13px;color:var(--sub);margin:10px 0 8px}
+
+/* 차트 창 (크기는 그대로) */
+.mo{position:fixed;inset:0;background:rgba(5,7,10,.7);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:10;padding:8px}
+.mo.on{display:flex}
+.mbox{background:#12161c;border:1px solid var(--line);border-radius:18px;padding:22px 14px 26px;width:100%;max-height:100%;overflow:auto;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;padding:0 4px}
+.mhead .t{font-size:24px;font-weight:800}.mhead .t span{font-size:16px;color:#9aa4b2;font-weight:500;margin-left:8px}
+.mhead .t .mq{font-size:18px;color:#cfd5de;margin-left:14px}.mq .u{color:#ff6b78}.mq .d{color:#6aa5ff}
+.mhead a{color:#fff;background:#03c75a;border-radius:9px;padding:8px 14px;text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap}
+.mx{background:rgba(255,255,255,.1);border:0;color:#fff;font-size:24px;cursor:pointer;line-height:1;width:38px;height:38px;border-radius:10px;vertical-align:middle;margin-left:6px}
+.mx:hover{background:rgba(255,255,255,.2)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pane{background:#fff;border-radius:12px;padding:8px 6px 10px}
+.pane b{display:block;color:#191f28;font-size:17px;margin:2px 0 6px 6px}
+.pane img{width:100%;height:auto;aspect-ratio:700/335;object-fit:fill;display:block}
+.cw{position:relative;cursor:crosshair;touch-action:none}
+.cw i{position:absolute;pointer-events:none;display:none;border:0 dashed rgba(25,31,40,.75)}
+.cw .vx{top:0;bottom:0;width:0;border-left-width:1px}
+.cw .hx{left:0;right:0;height:0;border-top-width:1px}
+.cw.on i{display:block}
+#fundwarn{background:rgba(255,170,60,.1);color:#ffc078;border:1px solid rgba(255,170,60,.3);border-radius:10px;padding:9px 14px;font-size:13px;font-weight:600}
+#fundf{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:20;display:none;background:transparent}
+@media (max-width:1100px){.tri{grid-template-columns:1fr}.pane img{max-width:900px;margin:0 auto}}
+@media (max-width:600px){.wrap{padding:0 12px 32px}.grid,.tlist{grid-template-columns:1fr}.grp{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M6 5v14M12 3v18M18 7v10" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><rect x="4.2" y="9" width="3.6" height="6" rx="1" fill="#3182f6"/><rect x="10.2" y="6" width="3.6" height="9" rx="1" fill="#3182f6"/><rect x="16.2" y="8.5" width="3.6" height="7" rx="1" fill="#f04452"/></svg></div>
+    <div>
+      <h1>반전 캔들 스캐너</h1>
+    </div>
+  </div>
+</header>
+
+<div class="panel">
+  <div class="row r1">
+    <div class="f"><label>검사 종목 (거래대금 상위)</label><input id="n" type="number" min="10" max="1000" step="50" value="300"></div>
+    <div class="f"><label>시총 이하 제외 (억)</label><input id="mc" type="number" min="0" step="500" value="3000"></div>
+    <div class="f"><label>&nbsp;</label><button class="go" id="go">데이터 받기</button></div>
+    <div class="f"><label>자동 새로고침 (장중)</label>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div class="seg" id="auto"><button data-v="0">끔</button><button data-v="1">1분</button><button data-v="3">3분</button><button data-v="5">5분</button></div>
+        <button class="now" id="now" title="거래대금 순위·시세를 지금 다시 받기">↻ 지금</button></div></div>
+    <div style="display:flex;gap:14px;align-items:flex-end">      <!-- '봉 종류'·'검사할 캔들'·'최근 몇 봉 안'은 항상 같은 줄에 붙어 다니게 -->
+    <div class="f"><label>봉 종류</label>
+      <div class="seg" id="tf"><button data-v="일봉">일봉</button><button data-v="주봉" class="on">주봉</button><button data-v="월봉">월봉</button><button data-v="겹침1" title="일봉·주봉·월봉 중 하나라도 걸리면 (1개 이상)">하나라도</button><button data-v="겹침2" title="일봉·주봉·월봉 중 2개 이상에서 겹침">2개 이상</button><button data-v="겹침3" title="일봉·주봉·월봉 3개 모두 겹침">3개 모두</button></div></div>
+    <div class="f"><label>검사할 캔들</label>
+      <div class="seg" id="which"><button data-v="now" class="on" title="맨 마지막 캔들 (장중이면 진행 중인 캔들)">0봉 전</button><button data-v="done" title="그 바로 앞의 완성된 캔들">1봉 전</button><button data-v="recent">최근 N봉</button></div></div>
+    <div class="f"><label>최근 몇 봉 안</label><input id="rn" type="number" step="1" min="1" max="30" value="5"></div>
+    </div>
+    <div class="f"><label>패턴</label>
+      <div class="seg" id="pat"></div></div>
+  </div>
+  <div class="row">
+    <div class="groups">
+      <div class="grp g-d"><span class="gt">하락</span>
+        <div class="f"><label>최근 몇 봉 고점</label><input id="look" type="number" step="1" min="2" value="10"></div>
+        <div class="f"><label>대비 몇 % 이상 하락</label><input id="drop" type="number" step="1" min="0" value="15"></div></div>
+      <div class="grp g-a"><span class="gt">A형</span>
+        <div class="f"><label>시가 ≈ 전 종가 (±%)</label><input id="tol" type="number" step="0.5" min="0" value="2"></div></div>
+      <div class="grp g-b"><span class="gt">B형</span>
+        <div class="f"><label>2봉 전 시가 아래로 (%)</label><input id="near" type="number" step="0.5" min="0" value="2"></div>
+        <div class="f"><label>위로 최대 (%)</label><input id="up" type="number" step="1" min="0" value="5"></div></div>
+      <div class="grp g-c"><span class="gt">C형</span>
+        <div class="f"><label>3봉 전 시가 아래로 (%)</label><input id="near3" type="number" step="0.5" min="0" value="2"></div>
+        <div class="f"><label>위로 최대 (%)</label><input id="up3" type="number" step="1" min="0" value="5"></div></div>
+      <div class="grp g-e"><span class="gt">D형</span>
+        <div class="f"><label>4봉 전 시가 아래로 (%)</label><input id="near4" type="number" step="0.5" min="0" value="2"></div>
+        <div class="f"><label>위로 최대 (%)</label><input id="up4" type="number" step="1" min="0" value="5"></div></div>
+      <div class="grp g-g" title="상승 잉태형: 하락 중 → 전 캔들이 큰 음봉(몸통이 최근 20봉 평균 몸통의 몇 배 이상) → 이번 캔들이 양봉이고 몸통이 전 음봉 몸통 안에 들어감 (이번 시가 ≥ 전 종가, 이번 종가 ≤ 전 시가)"><span class="gt">E형 잉태</span>
+        <div class="f"><label>전 음봉 몸통 ≥ 평균 몇 배</label><input id="ebig" type="number" step="0.5" min="0" value="1"></div></div>
+      <div class="grp g-h" title="하락 후 장대양봉: 하락 중 → 이번 캔들이 양봉이고 몸통이 최근 20봉 평균 몸통의 몇 배 이상. 거래량 배수를 0보다 크게 하면 이번 거래량이 최근 20봉 평균의 그 배수 이상일 때만"><span class="gt">F형 장대양봉</span>
+        <div class="f"><label>몸통 ≥ 평균 몇 배</label><input id="fbig" type="number" step="0.5" min="0" value="2"></div>
+        <div class="f"><label>거래량 ≥ 평균 몇 배 (0=안 봄)</label><input id="fvol" type="number" step="0.5" min="0" value="0"></div></div>
+      <div class="grp g-i" title="장악·샛별·상승기아·관통·망치·역망치·역망치+위·역망치+꼬리 안·집게바닥·적삼병·삼선전환에 쓰는 값. 긴 음봉 = 몸통이 최근 20봉 평균 몸통 × 이 배수 이상"><span class="gt">캔들 패턴</span>
+        <div class="f"><label>긴 음봉 ≥ 평균 몸통 몇 배</label><input id="long" type="number" step="0.5" min="0" value="1"></div>
+        <div class="f"><label>망치·역망치 꼬리 ≥ 몸통 몇 배</label><input id="tail" type="number" step="0.5" min="0" value="2"></div>
+        <div class="f" title="망치형은 윗꼬리, 역망치형은 아래꼬리(반대 꼬리)가 얼마나 짧아야 하는지. 몸통은 보지 않음 (시가·종가가 거의 같은 캔들도 맞게). 길이 % = 반대 꼬리 ≤ 캔들 길이(고가−저가)의 몇 % / 꼬리 비율 = 반대 꼬리 ≤ 긴 꼬리의 몇 % / 둘 다 = 두 조건 모두 만족"><label>반대 꼬리 기준</label><div class="seg" id="otm"><button data-v="0">길이 %</button><button data-v="1">꼬리 비율</button><button data-v="2">둘 다</button></div></div>
+        <div class="f" title="반대 꼬리 ≤ 캔들 길이(고가−저가)의 몇 %"><label>반대 꼬리 ≤ 길이 몇 %</label><input id="otp" type="number" step="5" min="0" max="100" value="25"></div>
+        <div class="f" title="반대 꼬리 ≤ 긴 꼬리(망치형은 아래꼬리, 역망치형은 윗꼬리)의 몇 %"><label>반대 꼬리 ≤ 긴 꼬리 몇 %</label><input id="otr" type="number" step="5" min="0" max="100" value="33"></div>
+        <div class="f" title="역망치+위 (1봉 전 역망치는 양봉만): 이번 캔들이 1봉 전 역망치 몸통 위에 있는지 볼 때 기준. 몸통 = 이번 시가·종가 중 낮은 값이 1봉 전 몸통 윗변 이상 / 저가 = 이번 아래꼬리 끝까지 1봉 전 몸통 윗변 이상"><label>역망치+위 기준</label><div class="seg" id="ihup"><button data-v="0">몸통</button><button data-v="1">저가</button></div></div>
+        <div class="f" title="역망치+꼬리 안 (1봉 전 역망치는 양봉만): 이번 캔들의 무엇이 1봉 전 역망치의 윗꼬리 구간(몸통 윗변 ~ 고가) 안에 있어야 하는지. 종가 = 이번 종가만 / 몸통 = 이번 시가·종가 둘 다 / 캔들 전체 = 이번 고가·저가까지 모두"><label>꼬리 안 기준</label><div class="seg" id="ihin"><button data-v="0">종가</button><button data-v="1">몸통</button><button data-v="2">캔들 전체</button></div></div>
+        <div class="f"><label>집게 저점 차이 (±%)</label><input id="tw" type="number" step="0.5" min="0" value="1"></div>
+        <div class="f" title="정석: 샛별형·관통형·상승기아형에 갭(빈 공간)이 꼭 있어야 함. 완화: 샛별형·관통형은 갭을 안 보고, 상승기아형은 몸통끼리만 안 겹치면 됨. 주봉·월봉은 시가가 전 종가와 거의 같아 갭이 잘 안 생겨요"><label>갭 조건</label><div class="seg" id="gap"><button data-v="0">완화</button><button data-v="1">정석</button></div></div></div>
+      <div class="grp g-f" title="신호 캔들에서 이평선을 아래→위로 넘어섬: 이번 시가 또는 전 캔들 종가가 이평선 아래, 이번 종가가 이평선 위 (5·10·20·60·120). 일봉·주봉·월봉 중 하나라도 신호 캔들 기간에 돌파하면 통과"><span class="gt">이평 돌파</span>
+        <div class="f"><label>모든 패턴에 추가</label><div class="seg" id="ma"><button data-v="0">끔</button><button data-v="1">켬</button></div></div>
+        <div class="f"><label>몇 개 이상 돌파</label><input id="man" type="number" step="1" min="1" max="5" value="2"></div></div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="r3" style="display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end">      <!-- 캔들 패턴 아래: 검색·보기·미니 차트·수급·정렬 한 줄 -->
+    <div class="f"><label>검색</label><div class="sbox"><input id="q" type="search" lang="ko" placeholder="종목명 또는 코드 검색" autocomplete="off"></div></div>
+    <div class="f"><label>보기</label>
+      <div class="seg" id="view"><button data-v="stock" class="on">종목별</button><button data-v="theme">테마별</button></div></div>
+    <div class="f" title="카드 미니 차트를 어떤 봉으로 볼지 한 번에 바꿈. 검사 봉대로 = 예전처럼 검사한 봉(겹침 보기는 일봉)"><label>미니 차트</label>
+      <div class="seg" id="mini"><button data-v="auto">검사 봉대로</button><button data-v="일봉">일봉</button><button data-v="주봉">주봉</button><button data-v="월봉">월봉</button></div></div>
+    <div class="f" id="flowopt" style="display:none"><label>수급 (순매수금액 합계)</label>
+      <div style="display:flex;gap:6px"><div class="seg" id="fw"><button data-v="sum">외국인+기관</button><button data-v="f">외국인</button><button data-v="o">기관</button></div>
+      <div class="seg" id="fd"><button data-v="5">5일</button><button data-v="10">10일</button><button data-v="20">20일</button></div></div></div>
+    <div class="f"><label>정렬 (한 번 더 누르면 ↓내림·↑오름 바뀜)</label>
+      <div class="seg" id="sort"><button data-v="amt" data-l="거래대금순" class="on">거래대금순 ↓</button><button data-v="cap" data-l="시가총액순">시가총액순</button><button data-v="chg" data-l="등락률순">등락률순</button><button data-v="flow" data-l="수급순" title="외국인·기관 순매수금액 합계(추정)가 큰 순">수급순</button></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="info">
+  <div id="prog"><i></i></div>
+  <div id="status">‘데이터 받기’를 누르세요. 300종목 기준 3분쯤 걸릴 수 있어요.</div>
+  <div id="autoinfo"></div>
+</div>
+<div class="tools">
+  <div id="tf_bar"></div>
+</div>
+<div class="grid" id="grid"></div>
+<div class="tlist" id="tlist" style="display:none"></div>
+<div id="miss"></div>
+</div>
+
+<div class="mo" id="mo" onclick="if(event.target===this)closeModal()">
+  <div class="mbox">
+    <div class="mhead"><div class="t" id="mt"></div>
+      <div><a id="ml" target="_blank">네이버 증권에서 보기</a> <button class="mx" onclick="closeModal()">×</button></div></div>
+    <div class="tri" id="tri"></div>
+  </div>
+</div>
+
+<script>
+let DATA = null;
+const S = {tf:"주봉", which:"now", tol:2, look:10, drop:15, n:300, near:2, up:5, near3:2, up3:5, near4:2, up4:5, ebig:1, fbig:2, fvol:0, long:1, tail:2, otm:0, otp:25, otr:33, tw:1, gap:0, ihup:0, ihin:1, rn:5, mc:3000, pats:[], view:"stock", sort:"amt", dir:"desc", auto:3, ma:0, man:2, fw:"sum", fd:5, mini:"auto"};
+// 정렬 기준 값: 거래대금 / 시가총액 / 등락률
+// ── 수급순: 서버에서 종목마다 최근 5·10·20거래일 외국인·기관 순매수금액 합계를 받아 둠 (10분 지나면 다시 받음) ──
+const 수급합 = {};                      // 코드 → {외5, 기5, 외10, …, 시각}
+let 수급받는중 = false, 수급진행 = "";
+const 수급이름 = () => ({sum:"외국인+기관", f:"외국인", o:"기관"}[S.fw] || "외국인+기관") + " " + S.fd + "일";
+function 수급값(s){
+  const d = 수급합[s["코드"]]; if (!d || d["오류"] || d["외"+S.fd] == null) return null;
+  return S.fw==="f" ? d["외"+S.fd] : S.fw==="o" ? d["기"+S.fd] : d["외"+S.fd] + d["기"+S.fd];
+}
+async function 수급받기(코드들){
+  if (수급받는중 || !코드들.length) return;
+  수급받는중 = true;
+  try {
+    for (let k = 0; k < 코드들.length; k += 40) {
+      수급진행 = `수급 받는 중 ${k}/${코드들.length}`; $("flowinfo") && ($("flowinfo").textContent = 수급진행);
+      const d = await (await fetch("/api/flowsum?codes=" + 코드들.slice(k, k+40).join(","))).json();
+      const 지금 = Date.now();
+      for (const [c, v] of Object.entries(d)) 수급합[c] = {...v, 시각: 지금};
+    }
+    수급진행 = "";
+  } catch(e) { 수급진행 = "수급을 못 받았어요: " + e.message; }
+  수급받는중 = false;
+  render();
+}
+const 정렬값 = s => S.sort==="cap" ? s["시가총액"] : S.sort==="chg" ? s["등락률"] : S.sort==="flow" ? 수급값(s) : s["거래대금"];
+// 두 종목 비교: 내림차순(desc)이면 큰 값이 위, 오름차순(asc)이면 작은 값이 위
+const 정렬비교 = (a, b) => { const x = 정렬값(a), y = 정렬값(b);
+  if (x == null || y == null) return (x == null) - (y == null);      // 수급을 아직 못 받은 종목은 맨 뒤
+  return (y - x) * (S.dir==="asc" ? -1 : 1); };
+let 테마필터 = "", 검색 = "";
+try { Object.assign(S, JSON.parse(localStorage.getItem("candleScan") || "{}")); } catch(e) {}
+const $ = id => document.getElementById(id);
+// 조건을 바꾸면 '새로 걸림' 표시는 비교 기준이 달라지므로 지움
+function save(){ 새로기준 = null; try{ localStorage.setItem("candleScan", JSON.stringify(S)); }catch(e){} }
+
+// ── 실시간 새로고침 ──
+// 데이터를 한 번 받은 뒤, 정한 간격마다 거래대금 순위·현재가를 다시 받아 화면을 새로 그림
+// (끝난 뒤부터 간격을 세므로 새로고침이 겹치지 않음)
+let 새로중 = false, 자동타이머 = null, 다음시각 = 0, 마지막새로 = "", 새로글 = "";
+let 새로기준 = null, 마지막걸림 = new Set();     // 직전 화면에 걸려 있던 종목 → 새로 걸린 종목에 '새로' 표시
+function 장중(){
+  const d = new Date(), 요일 = d.getDay(), 분 = d.getHours()*60 + d.getMinutes();
+  return 요일 >= 1 && 요일 <= 5 && 분 >= 8*60+55 && 분 <= 15*60+40;   // 평일 08:55~15:40 (공휴일은 구분 못 함)
+}
+function 예약(){
+  clearTimeout(자동타이머); 다음시각 = 0;
+  if (S.auto > 0 && DATA) { 다음시각 = Date.now() + S.auto*60000; 자동타이머 = setTimeout(()=>새로고침(true), S.auto*60000); }
+  자동표시();
+}
+async function 새로고침(자동){
+  if (!DATA || 새로중 || $("go").disabled) return 예약();
+  if (자동 && !장중()) { 새로글 = "장 시간이 아니라 자동 새로고침은 쉬는 중 (‘↻ 지금’은 언제든 돼요)"; return 예약(); }
+  새로중 = true; $("now").disabled = true; 새로글 = ""; 자동표시();
+  const 처음 = Date.now();
+  try {
+    const d = await (await fetch("/api/refresh?n="+S.n)).json();
+    if (d["바쁨"]) 새로글 = "다른 받기가 진행 중이라 이번 새로고침은 건너뜀";
+    else if (d["오류"]) throw new Error(d["오류"]);
+    else {
+      새로기준 = 마지막걸림;
+      DATA = d; render();
+      const 통 = d["새로고침"] || {};
+      마지막새로 = d["시각"].slice(11);
+      새로글 = `${Math.round((Date.now()-처음)/1000)}초 걸림 · 시세 고친 종목 ${통["고침"]||0} · 순위에 새로 들어와 받은 종목 ${통["새로받음"]||0}`;
+    }
+  } catch(e) { 새로글 = "새로고침 실패: " + e.message; }
+  새로중 = false; $("now").disabled = false;
+  예약();
+}
+function 자동표시(){
+  const el = $("autoinfo"); if (!el) return;
+  if (!DATA) { el.textContent = ""; return; }
+  let 글 = 새로중 ? "<b>새로고침 중…</b>" : "";
+  if (!새로중 && 다음시각) { const 남 = Math.max(0, Math.round((다음시각-Date.now())/1000));
+    글 = `자동 새로고침 ${S.auto}분마다 · 다음 <b>${Math.floor(남/60)}:${String(남%60).padStart(2,"0")}</b> 후`; }
+  else if (!새로중) 글 = "자동 새로고침 꺼짐";
+  if (마지막새로) 글 += ` · 마지막 새로고침 ${마지막새로}`;
+  if (새로글) 글 += ` · ${새로글}`;
+  el.innerHTML = 글;
+}
+setInterval(자동표시, 1000);
+
+function initUI(){
+  $("n").value=S.n; $("tol").value=S.tol; $("look").value=S.look; $("drop").value=S.drop; $("near").value=S.near; $("up").value=S.up; $("near3").value=S.near3; $("up3").value=S.up3; $("near4").value=S.near4; $("up4").value=S.up4; $("ebig").value=S.ebig; $("fbig").value=S.fbig; $("fvol").value=S.fvol; $("long").value=S.long; $("tail").value=S.tail; $("otp").value=S.otp; $("otr").value=S.otr; $("tw").value=S.tw; $("rn").value=S.rn; $("mc").value=S.mc;
+  // 패턴은 여러 개 고를 수 있음: A~F형을 누를 때마다 켜고 끔, '전체'는 모두 풀기
+  if (!Array.isArray(S.pats)) S.pats = (S.pat && S.pat !== "all") ? [S.pat] : [];
+  S.pats = S.pats.filter(v=>패턴목록.some(p=>p.k===v));
+  $("pat").innerHTML = `<button data-v="all">전체</button>` + 패턴목록.map(p=>`<button data-v="${p.k}">${p.t}</button>`).join("");
+  $("pat").querySelectorAll("button").forEach(b=>{
+    const v = b.dataset.v;
+    b.classList.toggle("on", v==="all" ? !S.pats.length : S.pats.includes(v));
+    b.onclick=()=>{
+      if (v==="all") S.pats = [];
+      else S.pats = S.pats.includes(v) ? S.pats.filter(x=>x!==v) : 패턴목록.map(p=>p.k).filter(k=>k===v || S.pats.includes(k));
+      if (S.pats.length === 패턴목록.length) S.pats = [];          // 다 고르면 '전체'와 같음
+      save(); initUI(); render();
+    };
+  });
+  // 정렬: 다른 기준을 누르면 내림차순으로 시작, 같은 기준을 한 번 더 누르면 오름↔내림 바뀜
+  $("sort").querySelectorAll("button").forEach(b=>{
+    const 켜짐 = b.dataset.v===S.sort;
+    b.classList.toggle("on", 켜짐);
+    b.textContent = b.dataset.l + (켜짐 ? (S.dir==="asc" ? " ↑" : " ↓") : "");
+    b.title = 켜짐 ? (S.dir==="asc" ? "오름차순 (작은 값부터) · 누르면 내림차순" : "내림차순 (큰 값부터) · 누르면 오름차순") : "";
+    b.onclick=()=>{
+      if (S.sort===b.dataset.v) S.dir = S.dir==="asc" ? "desc" : "asc";
+      else { S.sort = b.dataset.v; S.dir = "desc"; }
+      save(); initUI(); render();
+    };
+  });
+  $("flowopt").style.display = S.sort==="flow" ? "" : "none";
+  for (const g of ["fw","fd"]) $(g).querySelectorAll("button").forEach(b=>{
+    b.classList.toggle("on", String(S[g])===b.dataset.v);
+    b.onclick=()=>{ S[g] = g==="fd" ? +b.dataset.v : b.dataset.v; save(); initUI(); render(); };
+  });
+  for (const g of ["tf","which","view"]) {
+    $(g).querySelectorAll("button").forEach(b=>{
+      b.classList.toggle("on", b.dataset.v===S[g]);
+      b.onclick=()=>{ S[g]=b.dataset.v; save(); initUI(); render(); };
+    });
+  }
+  for (const k of ["tol","look","drop","n","near","up","near3","up3","near4","up4","ebig","fbig","fvol","long","tail","otp","otr","tw","rn","mc"]) $(k).oninput=()=>{ S[k]=+$(k).value; save(); if(k!=="n") render(); };
+  $("auto").querySelectorAll("button").forEach(b=>{
+    b.classList.toggle("on", +b.dataset.v === S.auto);
+    b.onclick=()=>{ S.auto = +b.dataset.v; try{ localStorage.setItem("candleScan", JSON.stringify(S)); }catch(e){} initUI(); 예약(); };
+  });
+  $("now").onclick = ()=>새로고침(false);
+  $("mini").querySelectorAll("button").forEach(b=>{
+    b.classList.toggle("on", b.dataset.v === S.mini);
+    b.onclick=()=>{ S.mini = b.dataset.v; try{ localStorage.setItem("candleScan", JSON.stringify(S)); }catch(e){} initUI(); render(); };
+  });
+  $("man").value = S.man;
+  $("man").oninput = ()=>{ S.man = Math.max(1, +$("man").value || 1); save(); render(); };
+  $("ihin").querySelectorAll("button").forEach(b=>{
+    b.classList.toggle("on", +b.dataset.v === +S.ihin);
+    b.onclick=()=>{ S.ihin = +b.dataset.v; save(); initUI(); render(); };
+  });
+  $("otm").querySelectorAll("button").forEach(b=>{
+    b.classList.toggle("on", +b.dataset.v === +S.otm);
+    b.onclick=()=>{ S.otm = +b.dataset.v; save(); initUI(); render(); };
+  });
+  $("ihup").querySelectorAll("button").forEach(b=>{
+    b.classList.toggle("on", +b.dataset.v === +S.ihup);
+    b.onclick=()=>{ S.ihup = +b.dataset.v; save(); initUI(); render(); };
+  });
+  $("gap").querySelectorAll("button").forEach(b=>{
+    b.classList.toggle("on", +b.dataset.v === +S.gap);
+    b.onclick=()=>{ S.gap = +b.dataset.v; save(); initUI(); render(); };
+  });
+  $("ma").querySelectorAll("button").forEach(b=>{
+    b.classList.toggle("on", +b.dataset.v === +S.ma);
+    b.onclick=()=>{ S.ma = +b.dataset.v; save(); initUI(); render(); };
+  });
+}
+
+$("go").onclick = async ()=>{
+  $("go").disabled = true; $("go").classList.add("loading");
+  $("go").innerHTML = '데이터 받는 중<span class="dots"><i>.</i><i>.</i><i>.</i></span>';
+  const 처음 = Date.now();
+  const 막대 = $("prog"); 막대.style.display = "block"; 막대.querySelector("i").style.width = "0%";
+  $("status").textContent = `데이터 받는 중… 거래대금 상위 ${S.n}종목`;
+  // 1초마다 서버에 진행 상황을 물어봄
+  const 보기 = async ()=>{
+    try {
+      const p = await (await fetch("/api/progress")).json();
+      const 경과 = Math.round((Date.now()-처음)/1000);
+      let 글 = `데이터 받는 중… ${p.단계 || ""}`;
+      if (p.전체) {
+        const 퍼 = Math.min(100, Math.round(p.완료/p.전체*100));
+        글 += ` ${p.완료}/${p.전체} (${퍼}%)`;
+        막대.querySelector("i").style.width = 퍼 + "%";
+        if (p.완료 > 3 && p.완료 < p.전체 && p.초 > 0) {
+          const 남음 = Math.round(p.초 / p.완료 * (p.전체 - p.완료));
+          글 += ` · 남은 시간 약 ${남음 >= 60 ? Math.floor(남음/60)+"분 " : ""}${남음%60}초`;
+        }
+      }
+      $("status").textContent = 글 + ` · ${경과}초 지남`;
+    } catch(e) {}
+  };
+  const 타이머 = setInterval(보기, 1000); 보기();
+  try{
+    const r = await fetch("/api/scan?n="+S.n);
+    const d = await r.json();
+    if (d["오류"]) throw new Error(d["오류"]);
+    clearInterval(타이머);
+    새로기준 = null; 마지막새로 = ""; 새로글 = "";
+    DATA = d; 미리보낸 = new Set(); render();
+  }catch(e){
+    clearInterval(타이머);
+    $("status").textContent = "실패: " + e.message;
+  }
+  막대.style.display = "none";
+  $("go").disabled = false; $("go").classList.remove("loading"); $("go").textContent = "데이터 받기";
+  예약();
+};
+
+// 캔들: [날짜, 시가, 고가, 저가, 종가, 거래량]
+// 최근 S.look개 캔들(end 위치까지)의 고점 대비, end 캔들 종가가 S.drop% 이상 떨어졌는지
+function falling(c, end){
+  if (end - S.look + 1 < 0) return false;
+  let hi = -Infinity;
+  for (let j=end-S.look+1; j<=end; j++) {
+    if (!(c[j][2] > 0)) return false;          // 거래정지 캔들이 섞이면 하락 판단 안 함
+    hi = Math.max(hi, c[j][2]);
+  }
+  return (c[end][4]/hi - 1)*100 <= -S.drop;
+}
+// 최근 N봉: 진행 중인 이번 캔들부터 N개 캔들을 하나씩 '이번 캔들'로 놓고 검사, 신호가 나온 캔들을 모두 모음
+function check(c, ma필요=true){
+  if (S.which !== "recent") return checkAt(c, S.which==="now" ? c.length-1 : c.length-2, ma필요);
+  const 신호 = [];
+  for (let i = c.length-1; i >= Math.max(2, c.length-S.rn); i--) { const r = checkAt(c, i, ma필요); if (r) 신호.push(r); }
+  if (!신호.length) return null;
+  return {...신호[0], 신호};            // 신호[0] = 가장 최근 신호
+}
+// 패턴 목록: k = 이름(저장·계산용), t = 카드에 붙는 글자, n = 미니 차트에서 칠할 캔들 수
+const 패턴목록 = [
+  {k:"A",t:"A형",n:2},{k:"B",t:"B형",n:3},{k:"C",t:"C형",n:4},{k:"D",t:"D형",n:5},{k:"E",t:"E형 잉태",n:2},{k:"F",t:"F형 장대양봉",n:1},
+  {k:"장악",t:"장악형",n:2},{k:"샛별",t:"샛별형",n:3},{k:"기아",t:"상승기아형",n:3},{k:"관통",t:"관통형",n:2},{k:"망치",t:"망치형",n:1},
+  {k:"역망치",t:"역망치형",n:1},{k:"역망치위",t:"역망치+위",n:2},{k:"역망치안",t:"역망치+꼬리 안",n:2},{k:"집게",t:"집게바닥",n:2},{k:"적삼병",t:"적삼병",n:3},{k:"삼선",t:"삼선전환",n:4}];
+function checkAt(c, i, ma필요=true){
+  if (i < 2) return null;
+  const q = c[i-2], p = c[i-1], k = c[i];
+  // 거래정지 등으로 시가·고가·저가가 0인 캔들이 끼어 있으면 검사하지 않음
+  if ([q,p,k].some(x=>!(x[1]>0 && x[2]>0 && x[3]>0 && x[4]>0))) return null;
+  const [, ko, , , kc] = k;
+  // A형: 전 음봉 → 이번 시가 ≈ 전 종가 → 이번 종가 > 전 시가
+  const A = p[4] < p[1]
+    && Math.abs((ko/p[4] - 1)*100) <= S.tol
+    && kc > p[1]
+    && falling(c, i-1);
+  // B형: 2봉 전 음봉 → (1봉 전은 무엇이든) → 이번 종가가 2봉 전 시가에 근접(아래 S.near% 이내)하거나 넘어섬
+  const B = q[4] < q[1]
+    && (kc/q[1] - 1)*100 >= -S.near
+    && (kc/q[1] - 1)*100 <= S.up
+    && falling(c, i-2);
+  // C형: 3봉 전 음봉 → (2봉·1봉 전은 무엇이든) → 이번 종가가 3봉 전 시가의 −S.near3% ~ +S.up3% 안
+  const z = i >= 3 ? c[i-3] : null;
+  const C = !!z && z[1]>0 && z[2]>0 && z[3]>0 && z[4]>0
+    && z[4] < z[1]
+    && (kc/z[1] - 1)*100 >= -S.near3
+    && (kc/z[1] - 1)*100 <= S.up3
+    && falling(c, i-3);
+  // D형: 4봉 전 음봉 → (3·2·1봉 전은 무엇이든) → 이번 종가가 4봉 전 시가의 −S.near4% ~ +S.up4% 안
+  const z4 = i >= 4 ? c[i-4] : null;
+  const D = !!z4 && !!z && z4[1]>0 && z4[2]>0 && z4[3]>0 && z4[4]>0 && z[1]>0 && z[2]>0 && z[3]>0 && z[4]>0
+    && z4[4] < z4[1]
+    && (kc/z4[1] - 1)*100 >= -S.near4
+    && (kc/z4[1] - 1)*100 <= S.up4
+    && falling(c, i-4);
+  // E·F형에 쓰는 최근 20봉 평균 몸통·거래량 (이번 캔들은 빼고, 거래정지 캔들도 뺌)
+  let 몸합 = 0, 량합 = 0, 개수 = 0;
+  for (let j = Math.max(0, i-20); j < i; j++) { const x = c[j]; if (x[1]>0 && x[4]>0) { 몸합 += Math.abs(x[4]-x[1]); 량합 += x[5]; 개수++; } }
+  const 평균몸통 = 개수 ? 몸합/개수 : 0, 평균량 = 개수 ? 량합/개수 : 0;
+  const 몸 = x => Math.abs(x[4]-x[1]), 양 = x => x[4] > x[1], 음 = x => x[4] < x[1];
+  const 폭 = x => x[2]-x[3], 위꼬리 = x => x[2]-Math.max(x[1],x[4]), 아래꼬리 = x => Math.min(x[1],x[4])-x[3];
+  const 도지 = x => 폭(x) > 0 && 몸(x) <= 폭(x)*0.1;                 // 몸통이 하루 폭의 10% 이하
+  const 긴음봉 = x => 음(x) && 몸(x) >= 평균몸통 * S.long;             // 몸통 ≥ 최근 20봉 평균 몸통 × S.long
+  const 몸위 = x => Math.max(x[1],x[4]), 몸아래 = x => Math.min(x[1],x[4]);
+  // 반대 꼬리가 충분히 짧은지 (몸통은 안 봄 → 시가·종가가 거의 같아도 맞게)
+  //   S.otm 0 = 반대 꼬리 ≤ 캔들 길이 × S.otp% / 1 = 반대 꼬리 ≤ 긴 꼬리 × S.otr% / 2 = 둘 다
+  const 짧음 = (반대, 긴, x) => {
+    const 길이기준 = 반대 <= 폭(x) * S.otp/100, 비율기준 = 반대 <= 긴 * S.otr/100;
+    return +S.otm === 1 ? 비율기준 : +S.otm === 2 ? (길이기준 && 비율기준) : 길이기준; };
+  // 망치 모양: 아래꼬리 ≥ 몸통 × S.tail, 아래꼬리가 캔들 길이의 절반 이상, 윗꼬리는 짧음
+  const 망치모양 = x => 폭(x) > 0 && 아래꼬리(x) >= 몸(x)*S.tail && 아래꼬리(x) >= 폭(x)*0.5 && 짧음(위꼬리(x), 아래꼬리(x), x);
+  // 역망치 모양: 윗꼬리 ≥ 몸통 × S.tail, 윗꼬리가 캔들 길이의 절반 이상, 아래꼬리는 짧음
+  const 역망치모양 = x => 폭(x) > 0 && 위꼬리(x) >= 몸(x)*S.tail && 위꼬리(x) >= 폭(x)*0.5 && 짧음(아래꼬리(x), 위꼬리(x), x);
+  // E형 (상승 잉태형): 하락 중 → 전 캔들 큰 음봉(몸통 ≥ 평균 몸통 × S.ebig) → 이번 캔들은 작은 양봉 또는 도지, 몸통이 전 음봉 몸통 안
+  const E = 개수 >= 10 && 음(p) && 몸(p) >= 평균몸통 * S.ebig
+    && (kc >= ko || 도지(k)) && 몸아래(k) >= p[4] && 몸위(k) <= p[1]
+    && falling(c, i-1);
+  // F형 (하락 후 장대양봉): 하락 중 → 이번 양봉, 몸통 ≥ 평균 몸통 × S.fbig (S.fvol > 0이면 거래량 ≥ 평균 거래량 × S.fvol 도)
+  const F = 개수 >= 10 && kc > ko && (kc - ko) >= 평균몸통 * S.fbig
+    && (!(S.fvol > 0) || k[5] >= 평균량 * S.fvol)
+    && falling(c, i-1);
+  // ── 캔들 패턴 (모두 '하락' 설정으로 하락 중인지 먼저 봄) ──
+  const 정석 = +S.gap === 1;           // 갭 조건: 정석(갭 필수) / 완화(주봉·월봉은 시가 ≈ 전 종가라 갭이 거의 안 생겨서 기본은 완화)
+  const zok = !!z && z[1]>0 && z[2]>0 && z[3]>0 && z[4]>0;
+  const 여유 = 개수 >= 10;
+  // 장악형: 전 캔들 긴 음봉 → 이번 양봉이 전 음봉 몸통을 완전히 덮음 (시가 ≤ 전 종가, 종가 ≥ 전 시가, 몸통이 더 큼)
+  const 장악 = 여유 && 긴음봉(p) && 양(k) && ko <= p[4] && kc >= p[1] && 몸(k) > 몸(p) && falling(c, i-1);
+  // 샛별형: 2봉 전 긴 음봉 → 1봉 전 작은 몸통(2봉 전 몸통의 30% 이하) → 이번 양봉이 2봉 전 음봉 몸통 절반 위로 마감
+  //   정석이면 1봉 전 몸통이 2봉 전 종가보다 아래로 갭을 두고 떨어져 있어야 함
+  const 샛별 = 여유 && 긴음봉(q) && 몸(p) <= 몸(q)*0.3 && (!정석 || 몸위(p) < q[4])
+    && 양(k) && kc >= (q[1]+q[4])/2 && falling(c, i-2);
+  // 상승기아형: 2봉 전 긴 음봉 → 아래로 갭을 두고 뜬 도지 → 위로 갭을 두고 뜬 양봉 (도지가 양옆 캔들과 안 겹침)
+  //   정석: 꼬리까지 안 겹침 / 완화: 몸통끼리만 안 겹치면 됨
+  const 기아 = 여유 && 긴음봉(q) && 도지(p) && 양(k) && falling(c, i-2)
+    && (정석 ? (p[2] < q[3] && k[3] > p[2]) : (몸위(p) < q[4] && ko > 몸위(p)));
+  // 관통형: 전 캔들 긴 음봉 → 이번 양봉이 전 음봉 몸통 절반 위로 마감, 전 시가는 못 넘음 (정석이면 이번 시가 < 전 종가)
+  const 관통 = 여유 && 긴음봉(p) && 양(k) && (!정석 || ko < p[4])
+    && kc > (p[1]+p[4])/2 && kc < p[1] && falling(c, i-1);
+  // 망치형 / 역망치형: 위 모양 + 하락 중
+  const 망치 = 망치모양(k) && falling(c, i-1);
+  const 역망치 = 역망치모양(k) && falling(c, i-1);
+  // 역망치 다음 위: 1봉 전이 양봉 역망치형(하락 중) → 이번 캔들이 1봉 전 몸통 위에 있음
+  //   S.ihup 0 = 이번 몸통 아랫변(시가·종가 중 낮은 값) ≥ 1봉 전 몸통 윗변 / 1 = 이번 저가(아래꼬리까지) ≥ 1봉 전 몸통 윗변
+  const 역망치위 = 양(p) && 역망치모양(p) && falling(c, i-2)
+    && (+S.ihup === 1 ? k[3] : 몸아래(k)) >= 몸위(p);
+  // 역망치 꼬리 안: 1봉 전 캔들이 양봉 역망치형(위와 같은 조건, 그 앞까지 하락 중) → 이번 캔들이 1봉 전 윗꼬리 구간(1봉 전 몸통 윗변 ~ 고가) 안
+  //   S.ihin: 0 = 이번 종가만 안 / 1 = 이번 몸통(시가·종가)이 안 / 2 = 이번 캔들 전체(고가·저가)가 안
+  const 꼬리아래 = 몸위(p), 꼬리위 = p[2];
+  const 꼬리안 = +S.ihin === 2 ? (k[3] >= 꼬리아래 && k[2] <= 꼬리위)
+              : +S.ihin === 1 ? (몸아래(k) >= 꼬리아래 && 몸위(k) <= 꼬리위)
+              : (kc >= 꼬리아래 && kc <= 꼬리위);
+  const 역망치안 = 양(p) && 역망치모양(p) && falling(c, i-2) && 꼬리안;
+  // 집게바닥형: 전 캔들과 이번 캔들의 저가가 ±S.tw% 안으로 같고, 그 저가가 최근 S.look봉 중 가장 낮음
+  let 최저 = Infinity;
+  for (let j = Math.max(0, i-S.look); j < i-1; j++) if (c[j][3] > 0) 최저 = Math.min(최저, c[j][3]);
+  const 집게 = Math.abs(k[3]/p[3]-1)*100 <= S.tw && Math.min(k[3], p[3]) <= 최저 && falling(c, i-1);
+  // 적삼병: 하락 뒤 양봉 3개 연속, 종가가 계속 오르고, 2·3번째 양봉의 시가는 앞 양봉 몸통 안에서 시작
+  const 적삼병 = zok && 양(q) && 양(p) && 양(k) && p[4] > q[4] && kc > p[4]
+    && p[1] >= q[1] && p[1] <= q[4] && ko >= p[1] && ko <= p[4] && falling(c, i-3);
+  // 삼선전환: 음봉 3개 연속(종가가 계속 내려감) → 이번 양봉 하나가 3개 몸통을 모두 덮음 (시가 ≤ 1봉 전 종가, 종가 ≥ 3봉 전 시가)
+  const 삼선 = zok && 음(z) && 음(q) && 음(p) && q[4] < z[4] && p[4] < q[4]
+    && 양(k) && ko <= p[4] && kc >= z[1] && falling(c, i-1);
+  // 고른 패턴 중 하나라도 맞으면 표시 (아무것도 안 고르면 = 전체)
+  const 맞은 = {A, B, C, D, E, F, 장악, 샛별, 기아, 관통, 망치, 역망치, 역망치위, 역망치안, 집게, 적삼병, 삼선},
+        고른 = S.pats && S.pats.length ? S.pats : 패턴목록.map(x=>x.k);
+  if (!고른.some(k=>맞은[k])) return null;
+  // 이평 돌파 (켰을 때만): 신호 캔들에서 이평선 S.man개 이상을 아래→위로 넘어서야 함
+  let 돌파 = [];
+  if (S.ma) { 돌파 = 이평돌파_아무봉(c, i); if (ma필요 && !돌파.length) return null; }
+  return {i, ...맞은, 돌파};
+}
+// i번째 캔들이 넘어선 이평선 목록 (예: [5, 20])
+// 넘어섬 = 이번 시가 또는 전 캔들 종가 중 낮은 쪽이 이평선 아래 + 이번 종가가 이평선 위
+// 이평선 값은 이번 캔들 종가까지 넣어 계산 (진행 중 캔들이면 지금 가격 기준)
+// ── 이평 돌파: 일봉·주봉·월봉 중 하나라도 ──
+// 신호 캔들 기간(그 날 / 그 주 / 그 달)과 겹치는 일봉·주봉·월봉 캔들을 모두 보고,
+// 어느 한 봉에서라도 이평선 S.man개 이상을 아래→위로 넘어섰으면 통과
+// 결과: [{tf:"주봉", ma:[5,20]}, ...]  (돌파한 봉마다 하나)
+let 현재종목 = null;
+let 이평화살표자료 = {};
+// 펀더멘탈 화면(iframe)이 차트를 그릴 때 물어봄: 이 종목·이 봉에서 화살표를 달 캔들
+// 날짜는 봉 단위 열쇠로 줌 (일봉 = 그날, 주봉 = 그 주 월요일, 월봉 = 그 달) → 펀더멘탈 차트 날짜와 맞춰 보기 쉬움
+window.이평화살표 = (code, tf) => ((이평화살표자료[code] || {})[tf] || []).map(x=>({key:봉키[tf](x.d), ma:x.ma}));
+const 주키 = d => { const t = Date.UTC(+d.slice(0,4), +d.slice(4,6)-1, +d.slice(6,8));
+  const 요 = (new Date(t).getUTCDay()+6)%7; return new Date(t - 요*864e5).toISOString().slice(0,10).replace(/-/g,""); };  // 그 주 월요일
+const 봉키 = {일봉: d=>d, 주봉: 주키, 월봉: d=>d.slice(0,6)};
+// 펀더멘탈 화면(3분할 비교·일봉·주봉·월봉)에 형광색으로 칠할 신호 캔들: 종목 → 봉 → [봉 단위 열쇠]
+// 미니 차트에서 노랗게 칠하는 캔들과 같음 (A형 2개, B형 3개 … / 최근 N봉이면 기간 안 신호 모두)
+let 신호칠자료 = {};
+window.신호칠 = (code, tf) => (신호칠자료[code] || {})[tf] || [];
+function 이평돌파_아무봉(c, i){
+  const s = 현재종목, 결과 = [];
+  const 이봉 = s ? ["일봉","주봉","월봉"].find(tf=>s[tf]===c) : null;
+  const m0 = 이평돌파(c, i);
+  if (!이봉) return m0.length >= S.man ? [{tf:"", ma:m0}] : [];
+  if (m0.length >= S.man) 결과.push({tf:이봉, ma:m0, d:c[i][0]});
+  // 신호 캔들 기간에 들어가는 거래일들
+  const 키 = 봉키[이봉](c[i][0]);
+  const 날짜들 = 이봉==="일봉" ? [c[i][0]] : (s["일봉"]||[]).filter(x=>봉키[이봉](x[0])===키).map(x=>x[0]);
+  if (!날짜들.length) 날짜들.push(c[i][0]);
+  for (const tf of ["일봉","주봉","월봉"]) {
+    if (tf===이봉) continue;
+    const cc = s[tf]; if (!cc || cc.length < 3) continue;
+    const 키들 = new Set(날짜들.map(봉키[tf])), 최소키 = [...키들].sort()[0];
+    let 최고 = [], 최고날 = "";
+    for (let j = cc.length-1; j >= 1; j--) {
+      const k = 봉키[tf](cc[j][0]);
+      if (k < 최소키) break;
+      if (!키들.has(k) || !(cc[j][1] > 0)) continue;
+      const m = 이평돌파(cc, j); if (m.length > 최고.length) { 최고 = m; 최고날 = cc[j][0]; }
+    }
+    if (최고.length >= S.man) 결과.push({tf, ma:최고, d:최고날});
+  }
+  return 결과;
+}
+function 이평돌파(c, i){
+  const kc = c[i][4], 아래 = Math.min(c[i][1], c[i-1][4]);
+  return MA선.map(([n])=>n).filter(n=>{
+    if (i - n + 1 < 0) return false;                 // 캔들이 모자라면 그 이평선은 못 봄
+    let 합 = 0;
+    for (let q = i-n+1; q <= i; q++) { const v = c[q][4]; if (!(v > 0)) return false; 합 += v; }
+    const m = 합 / n;
+    return 아래 < m && kc > m;
+  });
+}
+
+const fmt = v => Math.round(v).toLocaleString("ko-KR");
+const dt = s => `${s.slice(2,4)}.${s.slice(4,6)}.${s.slice(6,8)}`;
+const eok = v => { v = Math.round(v); const j = Math.floor(v/10000), r = v%10000;
+  return j ? `${fmt(j)}조` + (r ? ` ${fmt(r)}억` : "") : `${fmt(r)}억`; };
+const pct = v => (v>0?"+":"")+v.toFixed(1)+"%";
+
+// ── 미니 차트 칸 나누기: 캔들 한 칸 폭을 화면 '정수 픽셀'로 ──
+// 예전엔 320칸을 60봉으로 나눠(5.33) 카드 폭에 늘려 그려서, 캔들마다 시작 위치의 소수점이 달라
+// 번지는 정도가 달랐음 → 두께·간격이 제각각으로 보임. 이제 실제 카드 폭(미니폭)과 화면 배율로 픽셀에 맞춤
+// 캔들은 오른쪽 끝에 붙이고 남는 1~2픽셀은 왼쪽에 둠. 아래 기관·외국인 막대도 같은 칸을 씀
+let 미니폭 = 0;                                        // 미니 차트의 실제 화면 폭 (그린 뒤 재서 다르면 다시 그림)
+function 미니칸(n){
+  const W = 미니폭 || 320, k = window.devicePixelRatio || 1, WD = Math.round(W*k), wD = Math.floor(WD/n);
+  if (wD < 2) { const w = W/n;                         // 캔들이 너무 좁으면 예전처럼
+    return {W, w, x0:0, cx:j=>j*w+w/2, bl:j=>j*w+w*0.18, bw:w*0.64, wl:j=>j*w+w/2-0.5/k, ww:1/k}; }
+  const 목표 = wD*0.64, LD = Math.max(1, Math.floor(k));                                // 몸통 폭 목표 = 칸의 64% (예전과 같음), 꼬리 폭
+  let BD = Math.max(1, Math.round(목표));
+  if (BD > LD && (BD-LD) % 2) BD = (BD+1 < wD && Math.abs(BD+1-목표) <= Math.abs(BD-1-목표)) ? BD+1 : BD-1;   // 꼬리가 몸통 정가운데 오게 홀짝을 맞추되 목표에 가까운 쪽
+  const x0D = WD - n*wD, cD = j => x0D + j*wD + Math.floor(wD/2);
+  return {W, w:wD/k, x0:x0D/k, cx:j=>(cD(j)+0.5)/k, bl:j=>(cD(j)-Math.floor(BD/2))/k, bw:BD/k,
+          wl:j=>(cD(j)-Math.floor(LD/2))/k, ww:LD/k};
+}
+function chart(c, 칠, end){
+  // end: 차트 오른쪽 끝 캔들, 칠: 노랗게 칠할 캔들 번호 목록
+  const st = Math.max(0,end-59), s = c.slice(st, end+1), H=150, pad=4;
+  const 칸 = 미니칸(s.length), W = 칸.W;
+  CHART_ST = st;
+  CHART_INFO = {c, st, n: s.length, hi: 0, lo: 0, W, x0: 칸.x0, w: 칸.w};
+  const ok = x => x[1]>0 && x[2]>0 && x[3]>0;   // 거래정지 캔들은 그리지 않음
+  const lo = Math.min(...s.filter(ok).map(x=>x[3])), hi = Math.max(...s.filter(ok).map(x=>x[2]));
+  const y = v => pad + (hi-v)/(hi-lo||1)*(H-pad*2);
+  CHART_INFO.hi = hi; CHART_INFO.lo = lo;
+  const w = 칸.w;
+  let out = "";
+  // 칠할 캔들: 붙어 있는 것끼리 한 덩어리로 칠함
+  const 안 = [...new Set(칠)].filter(j=>j>=st && j<=end).sort((a,b)=>a-b);
+  for (let a = 0; a < 안.length; ) { let b = a; while (b+1 < 안.length && 안[b+1] === 안[b]+1) b++;
+    out += `<rect x="${칸.x0+(안[a]-st)*w}" y="0" width="${w*(b-a+1)}" height="${H}" fill="var(--hl)"/>`; a = b+1; }
+  s.forEach((x,j)=>{
+    if (!ok(x)) return;
+    const [,o,h,l,cl] = x, col = cl>=o ? "var(--up)" : "var(--dn)";
+    const yh = y(h), yl = y(l);
+    out += `<rect data-j="${j}" x="${칸.wl(j)}" y="${yh}" width="${칸.ww}" height="${Math.max(1, yl-yh)}" fill="${col}" shape-rendering="crispEdges"/>`;
+    const top = y(Math.max(o,cl)), bh = Math.max(1, Math.abs(y(o)-y(cl)));
+    out += `<rect x="${칸.bl(j)}" y="${top}" width="${칸.bw}" height="${bh}" fill="${col}" shape-rendering="crispEdges"/>`;
+  });
+  // 이동평균선 (종가 기준): 앞쪽 캔들까지 포함해서 계산, 자료가 모자라는 칸은 그리지 않음
+  for (const [n, col] of MA표시) {
+    const pts = [];
+    for (let j = 0; j < s.length; j++) {
+      const k = st + j;
+      if (k - n + 1 < 0) continue;
+      let 합 = 0, ok2 = true;
+      for (let q = k - n + 1; q <= k; q++) { const v = c[q][4]; if (!(v > 0)) { ok2 = false; break; } 합 += v; }
+      if (ok2) pts.push(`${칸.cx(j).toFixed(2)},${y(합/n).toFixed(1)}`);
+    }
+    if (pts.length > 1) out += `<polyline points="${pts.join(" ")}" fill="none" stroke="${col}" stroke-width="0.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
+  }
+  return `<div class="cbox"><div class="mal">${MA표시.map(([n,col])=>`<i style="background:${col}"></i>${n}`).join(" ")}</div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="overflow:hidden">${out}</svg></div>`;
+}
+const MA선 = [[5,"#111111"],[10,"#0000ff"],[20,"#e8202a"],[60,"#16a34a"],[120,"#ff00ff"]];   // 5 검정 · 10 파랑(0,0,255) · 20 빨강 · 60 초록 · 120 자홍(255,0,255)
+// 미니 차트에만 그리는 이평선 (이평 돌파 조건 계산에는 위 MA선 5개만 씀)
+const MA표시 = [...MA선, [80,"#ff8c00"],[200,"#8b5a2b"],[240,"#7a7a7a"]];   // 80 주황 · 200 갈색 · 240 회색
+
+function render(){
+  XMAP.clear();
+  const 겹침 = S.tf.startsWith("겹침"), 최소 = 겹침 ? +S.tf.slice(2) : 1, 최근 = S.which==="recent";
+  const unit = {일봉:"캔들", 주봉:"주", 월봉:"달"}[S.tf] || "캔들";
+  const per = {일봉:"거래일", 주봉:"주", 월봉:"개월"}[S.tf] || "봉";
+  // (조건 설명줄은 은경님 요청으로 없앰)
+  if (!DATA) return;
+  const hits = [];
+  let err = 0, 소형 = 0;
+  for (const s of DATA["종목"]) {
+    현재종목 = s;
+    if (s["오류"]) { err++; continue; }
+    if (s["시가총액"] <= S.mc) { 소형++; continue; }   // 시총 S.mc억 이하 제외
+    const 봉들 = 겹침 ? ["일봉","주봉","월봉"] : [S.tf];
+    const m = [];
+    for (const tf of 봉들) {
+      const c = s[tf]; if (!c || c.length < 3) continue;
+      if (겹침 && S.ma) {
+        // 겹침 보기: 패턴은 봉마다 따로 보고, 이평 돌파는 아래에서 일·주·월봉 중 한 곳이라도 나오면 됨
+        const r = check(c, false); if (!r) continue;
+        const rm = check(c, true);
+        m.push({tf, r: rm || r, c, 돌파: !!rm});
+      } else { const r = check(c); if (r) m.push({tf, r, c, 돌파: true}); }
+    }
+    if (m.length >= 최소 && (!S.ma || m.some(x=>x.돌파))) {
+      // 겹침 보기(하나라도·2개 이상·3개 모두)는 미니 차트를 일봉으로 보여줌
+      //  · 일봉에서도 걸렸으면 일봉 신호 캔들을 칠함
+      //  · 주봉·월봉에서만 걸렸으면 최근 일봉을 칠하지 않고 보여줌
+      // 일봉·주봉·월봉 하나만 골라 스캔했을 땐 예전처럼 고른 봉
+      const 일 = 겹침 && m.find(x=>x.tf==="일봉"), 일c = s["일봉"];
+      if (겹침 && 일) hits.push({s, m, r:일.r, c:일.c, tf:"일봉"});
+      else if (겹침 && 일c && 일c.length >= 3) hits.push({s, m, r:{i:일c.length-1}, c:일c, tf:"일봉", 칠안함:true});
+      else { const 대표 = m.find(x=>x.tf==="주봉") || m[0]; hits.push({s, m, r:대표.r, c:대표.c, tf:대표.tf}); }
+    }
+  }
+  // 수급순이면 아직 안 받았거나 10분 지난 종목의 수급을 받고 다시 그림
+  if (S.sort==="flow") {
+    const 필요 = hits.map(h=>h.s["코드"]).filter(c=>!수급합[c] || Date.now() - 수급합[c].시각 > 600000);
+    if (필요.length) 수급받기(필요);
+  }
+  hits.sort((a,b)=> 정렬비교(a.s, b.s));       // 겹친 봉 개수와 상관없이 고른 정렬 기준으로만
+  // 펀더멘탈 차트에 화살표로 보여줄 이평 돌파 캔들: 종목 → 봉 → [{d:날짜, ma:[넘은 이평선]}]
+  이평화살표자료 = {};
+  if (S.ma) for (const h of hits) {
+    const 표 = 이평화살표자료[h.s["코드"]] = {일봉:[], 주봉:[], 월봉:[]};
+    for (const x of h.m) for (const z of (x.r.신호 || [x.r])) for (const d of (z.돌파 || []))
+      if (d.d && 표[d.tf] && !표[d.tf].some(y=>y.d===d.d)) 표[d.tf].push({d:d.d, ma:d.ma});
+  }
+  신호칠자료 = {};
+  for (const h of hits) {
+    const 표 = 신호칠자료[h.s["코드"]] = {일봉:[], 주봉:[], 월봉:[]};
+    for (const x of h.m) for (const z of (x.r.신호 || [x.r])) {
+      if (z.i == null || !표[x.tf]) continue;
+      const n = Math.max(1, ...패턴목록.filter(p=>z[p.k]).map(p=>p.n));
+      for (let j = Math.max(0, z.i-n+1); j <= z.i; j++) {
+        const k = 봉키[x.tf](x.c[j][0]);
+        if (!표[x.tf].includes(k)) 표[x.tf].push(k);
+      }
+    }
+  }
+  마지막걸림 = new Set(hits.map(h=>h.s["코드"]));
+  const 새로걸림 = 코드 => !!새로기준 && !새로기준.has(코드);
+  const 맞음 = s => { const q = 검색.toLowerCase(); return s["이름"].toLowerCase().includes(q) || s["코드"].includes(q); };
+  let 보일 = 테마필터 ? hits.filter(h=>(h.s["테마"]||[]).includes(테마필터)) : hits;
+  if (검색) 보일 = 보일.filter(h=>맞음(h.s));
+  // 검색어에 맞지만 조건에는 안 걸린 종목(받아 온 거래대금 상위 종목 중) → 이름만 보여주고 누르면 차트
+  const 걸린 = new Set(보일.map(h=>h.s["코드"]));
+  const 안걸림 = 검색 ? DATA["종목"].filter(s=>!s["오류"] && 맞음(s) && !걸린.has(s["코드"])).slice(0,30) : [];
+  const 시총표시 = s => s["시가총액"] <= S.mc ? ` <i>(시총 ${eok(s["시가총액"])}·제외)</i>` : "";
+  $("status").textContent = `${DATA["시각"]} 수집 · 거래대금 상위 ${DATA["종목"].length}종목 중 ${겹침 ? (최소===3 ? '일·주·월봉 모두 겹친' : 최소===2 ? '2개 이상 봉에서 겹친' : '일·주·월봉 중 하나라도 걸린') : S.tf} ${hits.length}종목` +
+    (S.mc > 0 ? ` · 시총 ${fmt(S.mc)}억 이하 ${소형}종목 제외` : "") +
+    (err ? ` · 자료 못 받은 종목 ${err}개` : "") +
+    (S.sort==="flow" ? ` · 수급순: ${수급이름()}` : "");
+  if (!$("flowinfo")) { const el = document.createElement("span"); el.id = "flowinfo"; el.style.cssText = "margin-left:8px;color:#ffc46b"; $("status").after(el); }
+  $("flowinfo").textContent = S.sort==="flow" ? 수급진행 : "";
+  $("tf_bar").innerHTML = 테마필터 ? `<span class="on">테마: ${테마필터} · ${보일.length}종목 <button onclick="setTheme('')" title="테마 풀기">×</button></span>` : "";
+  const 등락 = s => `<i class="${s["등락률"]>0?'up':s["등락률"]<0?'dn':''}">${s["등락률"]>0?'+':''}${s["등락률"].toFixed(2)}%</i>`;
+
+  $("miss").innerHTML = 검색 ? (안걸림.length ? `<div class="mt">조건에는 안 걸린 종목 (누르면 차트)</div>` +
+      안걸림.map(s=>`<span class="sc" data-code="${s["코드"]}" onclick="openModal('${s["코드"]}')">${s["이름"]} ${등락(s)}${시총표시(s)}</span>`).join("") : "")
+      + (!보일.length && !안걸림.length ? `<div class="mt">받아 온 거래대금 상위 ${DATA["종목"].length}종목 안에 ‘${검색.replace(/</g,"&lt;")}’ 종목이 없어요.</div>` : "") : "";
+
+  // 테마별 보기 (테마도 검색어도 없을 때)
+  if (S.view==="theme" && !테마필터 && !검색) {
+    $("grid").style.display = "none"; $("tlist").style.display = "";
+    const 묶음 = {};
+    for (const h of hits) for (const tm of (h.s["테마"]||[])) (묶음[tm] = 묶음[tm] || []).push(h);
+    const 없음 = hits.filter(h=>!(h.s["테마"]||[]).length);
+    const 목록 = Object.entries(묶음).map(([tm,hs])=>[tm, [...hs].sort((x,y)=>정렬비교(x.s, y.s)), hs.reduce((a,h)=>a+h.s["거래대금"],0)])
+      .sort((a,b)=> (/밸류업/.test(a[0]) - /밸류업/.test(b[0])) || b[2]-a[2]);   // 테마 안 종목들의 거래대금 합이 큰 순, 밸류업 테마는 맨 아래
+    if (없음.length) 목록.push(["테마 없음", 없음, 없음.reduce((a,h)=>a+h.s["거래대금"],0)]);
+    보는순서 = [...new Set(목록.flatMap(([, hs])=>hs.map(h=>h.s["코드"])))];
+    $("tlist").innerHTML = 목록.length ? 목록.map(([tm, hs, 합])=>`<div class="tg">
+      <h3 ${tm==="테마 없음"?"":`onclick="setTheme(this.dataset.t)" data-t="${tm.replace(/"/g,'&quot;')}"`}>${tm}<small>${hs.length}종목 · 거래대금 ${eok(합/100)}</small></h3>
+      ${hs.map(h=>`<span class="sc" data-code="${h.s["코드"]}" onclick="openModal('${h.s["코드"]}')">${h.s["이름"]} ${등락(h.s)}${새로걸림(h.s["코드"]) ? ` <i style="color:#ffc46b">새로</i>` : ""}</span>`).join("")}</div>`).join("")
+      : `<div class="empty">조건에 맞는 종목이 없어요. 위 숫자를 조정해 보세요.</div>`;
+    return;
+  }
+  $("grid").style.display = ""; $("tlist").style.display = "none";
+  보는순서 = [...보일.map(h=>h.s["코드"]), ...안걸림.map(s=>s["코드"])];
+  $("grid").innerHTML = 보일.length ? 보일.map(h=>{
+    const {s,r,c,m,tf,칠안함} = h, 미 = 미니차트(h);
+    // 걸린 형 표시 (최근 N봉이면 기간 안 신호들의 형을 모두, 겹침 보기면 봉 이름 첫 글자를 붙임)
+    const 형들 = x => { const rs = x.r.신호 || [x.r]; return 패턴목록.filter(p=>rs.some(z=>z[p.k])); };
+    const 형표시 = m.map(x=>형들(x).map(p=>`<span class="tag ${/^[A-F]$/.test(p.k) ? "t"+p.k.toLowerCase()+"k" : "tcp"}">${겹침 ? x.tf[0]+" " : ""}${p.t}</span>`).join("")).join("");
+    return `<div class="card" data-code="${s["코드"]}" onclick="openModal('${s["코드"]}')">
+      <div class="top"><div><span class="nm">${s["이름"]}</span>
+        <span class="mk">${s["코드"]} · ${s["시장"]}</span>${형표시}${S.ma ? m.filter(x=>x.돌파 && (x.r.돌파||[]).length).map(x=>`<span class="tag tma" title="신호 캔들 기간에 이평선을 넘어선 봉 (일=일봉, 주=주봉, 월=월봉)">${겹침 ? x.tf[0]+" 신호 · " : ""}이평 ${(x.r.돌파||[]).map(d=>(d.tf ? d.tf[0]+" " : "")+d.ma.join("·")).join(" / ")} 돌파</span>`).join("") : ""}${새로걸림(s["코드"]) ? `<span class="tag tnew" title="직전 새로고침 땐 없던 신호">새로</span>` : ""}</div>
+        </div>
+      <div class="qt"><span class="px ${s["등락률"]>0?'up':s["등락률"]<0?'dn':''}">${fmt(s["현재가"])}원 <b>${s["등락률"]>0?'+':''}${s["등락률"].toFixed(2)}%</b></span>
+        <span>시총 ${eok(s["시가총액"])}</span><span>거래대금 ${eok(s["거래대금"]/100)}</span>${S.sort==="flow" ? (v => `<span title="${수급이름()} 순매수금액 합계 (수량 × 종가로 추정)">${수급이름()} ${v==null ? "받는 중" : `<b class="${v>0?'up':v<0?'dn':''}">${v>0?"+":v<0?"−":""}${eok(Math.abs(v)/1e8)}</b>`}</span>`)(수급값(s)) : ""}</div>
+      ${(()=>{ const 줄 = [];
+        if (최근) 줄.push(`신호: ${m.map(x=>(겹침?x.tf+" ":"")+x.r.신호.map(z=>dt(x.c[z.i][0])).join(", ")).join(" · ")}`);
+        else if (겹침) 줄.push(`겹친 봉: ${m.map(x=>x.tf).join(" · ")}`);
+        if (겹침 || S.mini!=="auto") 줄.push(`미니 차트: ${미.tf}${미.글}`);
+        return 줄.length ? `<div class="ct">${줄.join(" · ")}</div>` : ""; })()}<div class="xw" data-x="${xKey(chart(미.c, 미.칠, 미.end))}">${XHTML}${flowSlot(s["코드"], 미.tf, 미.c, CHART_ST, 미.end)}<i class="xv"></i><i class="xh"></i><b class="xl"></b></div></div>`;
+  }).join("") : (검색 ? "" : `<div class="empty">조건에 맞는 종목이 없어요. 위 숫자를 조정해 보세요.</div>`);
+  if (미니폭재기()) return;      // 미니 차트 폭이 달라졌으면 픽셀에 맞춰 다시 그림
+  flowWatch();
+}
+// ── 미니 차트 봉 고르기 (S.mini) ──
+// auto = 예전처럼 검사한 봉 / 일봉·주봉·월봉 = 모든 카드를 그 봉으로
+// 칠하기: 같은 봉에서 걸린 신호가 있으면 그 캔들, 없으면 다른 봉 신호 기간에 해당하는 캔들
+//   (예: 주봉 신호 → 일봉 미니 차트에선 그 주의 일봉들, 일봉 신호 → 주봉 미니 차트에선 그 날이 든 주봉)
+const 굵기 = {일봉:0, 주봉:1, 월봉:2};
+function 신호캔들(x){
+  const 칸들 = [];
+  for (const z of (x.r.신호 || [x.r])) {
+    if (z.i == null) continue;
+    const n = Math.max(1, ...패턴목록.filter(p=>z[p.k]).map(p=>p.n));
+    for (let j = Math.max(0, z.i-n+1); j <= z.i; j++) 칸들.push(j);
+  }
+  return 칸들;
+}
+function 미니차트({s, m, r, c, tf, 칠안함}){
+  const 최근 = S.which==="recent", T = S.mini, cT = T && T!=="auto" ? s[T] : null;
+  if (!cT || cT.length < 3) {                      // 예전 방식 (그 봉 자료가 없을 때도)
+    const n = 칠안함 ? 0 : (패턴목록.find(p=>r[p.k]) || {n:2}).n, 칠 = [];
+    for (let j = r.i-n+1; j <= r.i; j++) 칠.push(j);
+    return {c, tf, 칠, end: 최근 ? c.length-1 : r.i, 글: 칠안함 ? " (일봉 신호 없음)" : ""};
+  }
+  const 같은 = m.filter(x=>x.tf===T), 원천 = 같은.length ? 같은 : m, 칠 = new Set();
+  for (const x of 원천) {
+    const js = 신호캔들(x);
+    if (x.tf === T) { js.forEach(j=>칠.add(j)); continue; }
+    const 큰 = 굵기[T] >= 굵기[x.tf] ? T : x.tf;     // 둘 중 긴 봉 기준으로 같은 기간인지 봄
+    const 키들 = new Set(js.map(j=>봉키[큰](x.c[j][0])));
+    cT.forEach((y, j)=>{ if (키들.has(봉키[큰](y[0]))) 칠.add(j); });
+  }
+  const 목록 = [...칠];
+  return {c:cT, tf:T, 칠:목록, end: 최근 || !목록.length ? cT.length-1 : Math.max(...목록), 글:""};
+}
+function 미니폭재기(){
+  const sv = document.querySelector("#grid .cbox svg"); if (!sv) return false;
+  const w = sv.getBoundingClientRect().width, 배율 = window.devicePixelRatio || 1;
+  if (w > 0 && (Math.abs(w - 미니폭) > 0.01 || 배율 !== 미니배율)) { 미니폭 = w; 미니배율 = 배율; render(); return true; }
+  return false;
+}
+let 미니배율 = 0, 미니대기 = null;
+window.addEventListener("resize", ()=>{ clearTimeout(미니대기); 미니대기 = setTimeout(()=>{ if (DATA) 미니폭재기(); }, 150); });
+function setTheme(tm){ 테마필터 = tm; render(); window.scrollTo(0,0); }
+
+// ── 카드 미니차트 아래: 기관·외국인 순매수금액 막대 (캔들과 같은 칸) ──
+// 금액은 네이버 순매수 수량 × 그날 종가로 계산한 추정치. 주봉·월봉은 그 기간 일별 금액을 합산.
+let CHART_ST = 0, CHART_INFO = null, XHTML = "";
+// ── 카드 미니 차트의 빨간 십자선 ──
+const XMAP = new Map(); let xSeq = 0;
+function xKey(html){ XHTML = html; const k = "x" + (++xSeq); XMAP.set(k, CHART_INFO); return k; }
+document.addEventListener("pointermove", e=>{
+  const w = e.target.closest && e.target.closest(".xw");
+  document.querySelectorAll(".xw.on").forEach(x=>{ if (x !== w) x.classList.remove("on"); });
+  if (!w) return;
+  const sv = w.querySelector(".cbox svg"), info = XMAP.get(w.dataset.x); if (!sv || !info) return;
+  const wr = w.getBoundingClientRect(), r = sv.getBoundingClientRect();
+  const 배 = r.width / (info.W || 320);              // 화면 폭 ÷ 그린 폭 (보통 1)
+  const i = Math.min(info.n-1, Math.max(0, Math.floor(((e.clientX - r.left) / 배 - (info.x0 || 0)) / (info.w || (info.W || 320) / info.n))));
+  // 실제로 그려진 그 캔들의 꼬리선 위치에 맞춤 (화면 배율이 달라도 어긋나지 않게)
+  const 꼬리 = sv.querySelector(`[data-j="${i}"]`);
+  const 중심 = 꼬리 ? (()=>{ const b = 꼬리.getBoundingClientRect(); return b.left + b.width/2; })() : r.left + (i + 0.5) * r.width / info.n;
+  const cx = 중심 - wr.left;
+  const yy = Math.min(Math.max(e.clientY - wr.top, 0), wr.height);
+  w.querySelector(".xv").style.left = cx + "px";
+  const 차트안 = e.clientY >= r.top && e.clientY <= r.bottom;
+  const xh = w.querySelector(".xh"); xh.style.top = yy + "px"; xh.style.display = 차트안 ? "" : "none";
+  const 캔 = info.c[info.st + i];
+  // 차트 안이면 그 높이의 가격, 아니면 그 캔들 종가
+  const 값 = 차트안 ? info.hi - ((e.clientY - r.top) / r.height * 150 - 4) / (150 - 8) * (info.hi - info.lo) : 캔[4];
+  const lb = w.querySelector(".xl");
+  lb.textContent = `${dt(캔[0])} · ${fmt(값)}`;
+  lb.style.left = Math.min(wr.width - lb.offsetWidth, Math.max(0, cx - lb.offsetWidth/2)) + "px";
+  w.classList.add("on");
+});
+const FLOWSLOT = {}, FLOWCACHE = {}, FLOWQ = [];
+let flowRun = 0, flowObs = null;
+function ymd(d){ return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0"); }
+function flowSlot(code, tf, c, st, end){
+  const key = code+"|"+tf+"|"+end;
+  let 앞 = st > 0 ? c[st-1][0] : null;                     // 첫 칸 직전 캔들 날짜(이 날짜는 제외)
+  if (!앞) { const d = new Date(+c[st][0].slice(0,4), +c[st][0].slice(4,6)-1, +c[st][0].slice(6,8));
+    d.setDate(d.getDate() - (tf==="월봉" ? 31 : tf==="주봉" ? 7 : 1)); 앞 = ymd(d); }
+  FLOWSLOT[key] = {code, 앞, 날짜: c.slice(st, end+1).map(x=>x[0])};
+  return `<div class="fl" data-k="${key}"><div class="wait">기관·외국인 순매수 받는 중…</div></div>`;
+}
+function flowWatch(){
+  if (!flowObs) flowObs = new IntersectionObserver(es=>es.forEach(e=>{ if (e.isIntersecting){ flowObs.unobserve(e.target); flowNeed(e.target); } }), {rootMargin:"300px"});
+  document.querySelectorAll(".fl[data-k]").forEach(el=>flowObs.observe(el));
+}
+function flowNeed(el){
+  const sl = FLOWSLOT[el.dataset.k]; if (!sl) return;
+  const ca = FLOWCACHE[sl.code];
+  if (ca && ca.from <= sl.앞) { flowDraw(el, sl, ca.rows); return; }
+  FLOWQ.push(el); flowPump();
+}
+function flowPump(){
+  while (flowRun < 3 && FLOWQ.length) {
+    const el = FLOWQ.shift(), sl = FLOWSLOT[el.dataset.k];
+    const ca = FLOWCACHE[sl.code];
+    if (ca && ca.from <= sl.앞) { flowDraw(el, sl, ca.rows); continue; }
+    flowRun++;
+    fetch(`/api/flow?code=${sl.code}&from=${sl.앞}`).then(r=>r.json()).then(d=>{
+      if (d["오류"]) throw new Error(d["오류"]);
+      const ca2 = FLOWCACHE[sl.code];
+      if (!ca2 || sl.앞 < ca2.from) FLOWCACHE[sl.code] = {from: sl.앞, rows: d["일별"]};
+      // 같은 종목을 기다리던 다른 칸도 함께 그림
+      document.querySelectorAll(".fl[data-k]").forEach(x=>{ const s2 = FLOWSLOT[x.dataset.k];
+        if (s2 && s2.code===sl.code && FLOWCACHE[sl.code].from <= s2.앞 && x.querySelector(".wait")) flowDraw(x, s2, FLOWCACHE[sl.code].rows); });
+    }).catch(e=>{ if (el.isConnected) el.innerHTML = `<div class="wait">순매수 자료를 못 받았어요 (${e.message})</div>`; })
+      .finally(()=>{ flowRun--; flowPump(); });
+  }
+}
+function flowDraw(el, sl, rows){
+  if (!el.isConnected) return;
+  const n = sl.날짜.length, 기 = new Array(n).fill(0), 외 = new Array(n).fill(0), 있음 = new Array(n).fill(false);
+  let j = 0, 이전 = sl.앞;
+  for (const x of rows) {                         // rows는 날짜 오름차순
+    if (x["날짜"] <= sl.앞) continue;
+    while (j < n && x["날짜"] > sl.날짜[j]) j++;
+    if (j >= n) break;
+    기[j] += x["기관"]; 외[j] += x["외국인"]; 있음[j] = true;
+  }
+  const 칸 = 미니칸(n), W = 칸.W, H = 36, mid = H/2;          // 캔들과 같은 칸에 막대
+  const 억 = v => { const a = Math.abs(v)/1e8; return (v>0?"+":v<0?"−":"") + (a>=10000 ? (a/10000).toFixed(1)+"조" : Math.round(a).toLocaleString("ko-KR")+"억"); };
+  const 줄 = (이름, arr) => {
+    const mx = Math.max(1, ...arr.map(Math.abs));
+    const bars = arr.map((v,i)=>{ if (!있음[i] || !v) return ""; const h = Math.max(1, Math.abs(v)/mx*(mid-2));
+      return `<rect x="${칸.bl(i)}" y="${v>0?mid-h:mid}" width="${칸.bw}" height="${h}" fill="${v>0?'var(--up)':'var(--dn)'}" shape-rendering="crispEdges"/>`; }).join("");
+    const 마지막 = 있음[n-1] ? arr[n-1] : null;
+    return `<div class="fr"><span>${이름}</span>${마지막==null?"":`<em class="${마지막>0?'up':마지막<0?'dn':''}">${억(마지막)}</em>`}
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="${mid}" y2="${mid}" style="stroke:var(--line)"/>${bars}</svg></div>`;
+  };
+  el.innerHTML = 줄("기관", 기) + 줄("외국인", 외);
+  el.title = "기관·외국인 순매수금액 추정 (그날 순매수 수량 × 종가, 주봉·월봉은 기간 합계)\n오른쪽 숫자 = 마지막 칸 금액";
+}
+
+// ── 종목을 누르면: pick_alert.py가 있으면 📊 펀더멘탈과 같은 화면, 없으면 예전 3분할 차트 ──
+let 펀더있음 = null, 보는순서 = [];
+let 펀더이유 = "", 펀더경로 = "";
+fetch("/api/hasfund").then(r=>{ if (!r.ok) throw 0; return r.json(); })
+  .then(d=>{ 펀더있음 = !!d.ok; 펀더이유 = d.ok ? "" : (d.why || "pick_alert.py를 불러오지 못했어요"); 펀더경로 = d.ok ? `${d.why} (${d.mtime} 저장)` : ""; 펀더표시(); })
+  .catch(()=>{ 펀더있음 = false; 펀더이유 = "예전 스캐너 프로그램이 아직 켜져 있어요. 검은 창을 닫고 candle_scan.bat를 다시 실행해 주세요."; 펀더표시(); });
+function 펀더표시(){
+  let b = $("fundwarn");
+  if (펀더있음) {
+    if (b) b.remove();
+    return;
+  }
+  if (!b) { b = document.createElement("div"); b.id = "fundwarn"; document.querySelector(".info").prepend(b); }
+  b.textContent = "📊 펀더멘탈 연결 안 됨 — " + 펀더이유 + " (지금은 종목을 누르면 3분할 차트만 열려요)";
+}
+function openModal(code){
+  if (!펀더있음) return openChart(code);
+  const 목록 = 보는순서.includes(code) ? 보는순서 : [code];
+  let f = $("fundf");
+  if (!f) { f = document.createElement("iframe"); f.id = "fundf"; document.body.appendChild(f); }
+  f.src = `/fund?code=${code}&list=${목록.join(",")}&t=${Date.now()}`;
+  f.style.display = "block"; document.body.style.overflow = "hidden";
+  f.onload = () => { try { f.contentWindow.focus(); } catch(e){} };
+}
+// 카드에 마우스를 0.3초 올려 두면 그 종목 펀더멘탈 자료를 미리 받기 시작 (누르면 더 빨리 열림)
+let 미리타이머 = null, 미리보낸 = new Set();
+document.addEventListener("mouseover", e=>{
+  const c = e.target.closest(".card[data-code], .sc[data-code]"); if (!c || !펀더있음) return;
+  clearTimeout(미리타이머);
+  미리타이머 = setTimeout(()=>{ const k = c.dataset.code; if (미리보낸.has(k)) return; 미리보낸.add(k);
+    fetch("/api/prefetch?codes="+k).catch(()=>{}); }, 300);
+});
+function closeFund(){ const f = $("fundf"); if (f) { f.style.display = "none"; f.src = "about:blank"; } document.body.style.overflow = ""; }
+window.addEventListener("message", e=>{
+  const m = e.data || {};
+  if (m.fund === "close") closeFund();
+  if (m.fund === "theme") { closeFund(); setTheme(m.t); }
+});
+
+function openChart(code){
+  const s = DATA["종목"].find(x=>x["코드"]===code), name = s["이름"], v = Date.now();
+  const cls = s["등락률"]>0?'u':s["등락률"]<0?'d':'';
+  $("mt").innerHTML = `${name}<span>${code} · ${s["시장"]}</span>
+    <span class="mq"><b class="${cls}">${fmt(s["현재가"])}원 ${s["등락률"]>0?'+':''}${s["등락률"].toFixed(2)}%</b> · 시총 ${eok(s["시가총액"])} · 거래대금 ${eok(s["거래대금"]/100)}</span>`;
+  $("ml").href = `https://stock.naver.com/domestic/stock/${code}/price`;
+  $("tri").innerHTML = [["day","일봉"],["week","주봉"],["month","월봉"]].map(([k,l])=>
+    `<div class="pane"><b>${l}</b><div class="cw"><img alt="${name} ${l}" draggable="false" src="https://ssl.pstatic.net/imgfinance/chart/item/candle/${k}/${code}.png?v=${v}"><i class="vx"></i><i class="hx"></i></div></div>`).join("");
+  $("tri").querySelectorAll(".cw").forEach(w=>{
+    const vx = w.querySelector(".vx"), hx = w.querySelector(".hx");
+    const move = e=>{
+      const r = w.getBoundingClientRect();
+      const x = Math.min(Math.max(e.clientX - r.left, 0), r.width);
+      const y = Math.min(Math.max(e.clientY - r.top, 0), r.height);
+      vx.style.left = x + "px"; hx.style.top = y + "px"; w.classList.add("on");
+    };
+    w.addEventListener("pointermove", move);
+    w.addEventListener("pointerdown", move);
+    w.addEventListener("pointerleave", ()=>w.classList.remove("on"));
+  });
+  $("mo").classList.add("on");
+}
+function closeModal(){ $("mo").classList.remove("on"); }
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); });
+
+$("q").addEventListener("input", e=>{ 검색 = e.target.value.trim(); render(); });
+
+// ── 한 줄에 보이는 미니 차트 수 ──
+// S.cols = 0 이면 예전처럼 화면 너비에 맞춰 자동, 1~10 이면 그 개수로 고정 (저장됨)
+const 열최소 = 1, 열최대 = 10;
+function 지금열수(){       // 자동일 때 실제로 몇 개씩 보이는지 화면에서 셈
+  const g = $("grid"); const v = getComputedStyle(g).gridTemplateColumns;
+  return v && v !== "none" ? v.split(" ").length : 4;
+}
+function 열적용(){
+  const g = $("grid");
+  if (S.cols) { g.classList.add("cols"); g.style.setProperty("--cols", S.cols); }
+  else { g.classList.remove("cols"); g.style.removeProperty("--cols"); }
+}
+function 열바꾸기(새수, 기준카드){
+  새수 = Math.max(열최소, Math.min(열최대, 새수));
+  if (새수 === S.cols) return;
+  // 바꾸기 전 보고 있던 카드가 화면에서 같은 높이에 남도록 스크롤을 맞춤
+  const 카드 = 기준카드 || [...$("grid").children].find(c => c.getBoundingClientRect().bottom > 0);
+  const 전높이 = 카드 ? 카드.getBoundingClientRect().top : 0;
+  S.cols = 새수; 열적용(); if (DATA) 미니폭재기();
+  try{ localStorage.setItem("candleScan", JSON.stringify(S)); }catch(e){}     // 조건이 바뀐 게 아니라 save() 대신 바로 저장
+  if (카드 && 카드.isConnected) window.scrollBy(0, 카드.getBoundingClientRect().top - 전높이);
+}
+// 미니 차트 위에서 Ctrl + 휠: 위로 굴리면 크게(한 줄에 적게), 아래로 굴리면 작게(한 줄에 많이)
+// (Ctrl 없이 굴리면 예전처럼 화면이 위아래로 스크롤됨)
+let 휠모음 = 0;
+$("grid").addEventListener("wheel", e => {
+  if (!e.ctrlKey) return;
+  e.preventDefault();                     // 브라우저 확대·축소 대신 미니 차트 수를 바꿈
+  휠모음 += e.deltaY;
+  if (Math.abs(휠모음) < 60) return;       // 터치패드처럼 조금씩 굴러도 한 칸씩만 바뀌게
+  const 방향 = 휠모음 > 0 ? 1 : -1; 휠모음 = 0;
+  열바꾸기((S.cols || 지금열수()) + 방향, e.target.closest(".card"));
+}, {passive:false});
+열적용();
+
+initUI(); render();
+</script>
+</body>
+</html>

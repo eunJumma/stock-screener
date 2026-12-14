@@ -1,0 +1,36 @@
+# 다음 날 아침 카톡 — 전날 장 마감 후 결과(data/*.json)를 다시 보냄 (새로 계산하지 않음)
+name: 카톡 알림 (평일 아침)
+
+on:
+  # 평일 오전 8:10 KST (= 23:10 UTC, 일~목). GitHub 사정으로 늦게 오거나 빠질 수 있음
+  #   → 정확한 시각이 필요하면 cron-job.org에서 workflow_dispatch로 실행
+  schedule:
+    - cron: "10 23 * * 0-4"
+  workflow_dispatch:
+
+concurrency:
+  group: kakao-morning
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: 카톡 발송 (전날 마감 기준)
+        env:
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
+          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
+          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          PYTHONIOENCODING: utf-8
+        run: python my_scanners/kakao_my.py --morning

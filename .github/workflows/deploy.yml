@@ -1,0 +1,308 @@
+# =============================================================================
+# 종목 스크리너 (fivetop/stock-screener-kr + 은경 님 스캐너) - 장 마감 후 실행 · 카톡 · 배포
+# =============================================================================
+# 평일 장 마감 후 한 번:
+#   1. 은경 님 스캐너 4개 (my_scanners/run_my.py: 종목분석기·반전 캔들·월봉 이평 돌파·스윙존)
+#   2. 1번 기술적 스크리너 (run_screeners.py — 시세는 네이버, KRX 키 필요 없음)
+#   3. 결과 커밋 → 카톡 알림 (my_scanners/kakao_my.py) → GitHub Pages 배포
+# 참고: GitHub 예약 실행은 늦게 시작되거나 빠질 수 있음. 정확한 시각이 필요하면
+#       cron-job.org 등에서 이 워크플로를 workflow_dispatch로 실행 (us-kr-link-alert와 같은 방법)
+# =============================================================================
+
+name: Daily Data Update & Deploy
+
+on:
+  # 평일 15:45 KST (= 06:45 UTC) — GitHub 사정으로 보통 몇 분~수십 분 늦게 시작
+  schedule:
+    - cron: '45 6 * * 1-5'
+
+  # main 브랜치에 푸시 시 배포
+  push:
+    branches: [main]
+    paths:
+      - '주식_스크리너_전체.html'
+      - 'candle.html'
+      - 'run_screeners.py'
+      - 'scripts/**'
+      - 'data/**'
+      - '.github/workflows/deploy.yml'
+
+  # 수동 실행 가능
+  workflow_dispatch:
+    inputs:
+      skip_data_collection:
+        description: '데이터 수집 건너뛰기 (배포만)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+      send_kakao:
+        description: '카톡 알림 보내기'
+        required: false
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+
+# 권한 설정
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+# 동시 실행 방지
+concurrency:
+  group: 'pages-deploy'
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Seoul
+  PYTHON_VERSION: '3.11'
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  # =========================================================================
+  # Job 1: 데이터 수집 (스케줄 또는 수동 실행 시)
+  # =========================================================================
+  collect-data:
+    name: 📊 데이터 수집
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    # push 이벤트가 아닐 때만 실행 (또는 수동으로 skip 선택 시 건너뜀)
+    if: github.event_name != 'push' && github.event.inputs.skip_data_collection != 'true'
+
+    outputs:
+      has_changes: ${{ steps.check_changes.outputs.has_changes }}
+
+    steps:
+      - name: 📥 저장소 체크아웃
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 🐍 Python 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: 'pip'
+
+      - name: 📦 의존성 설치
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: 💾 OHLCV 캐시 복원
+        # run_id 키 → 매 실행 새로 저장, restore-keys 로 가장 최근 것을 복원 (날짜별 저장소가 이어짐)
+        uses: actions/cache@v4
+        with:
+          # .cache = 1번 시세 저장소 / my_scanners/*.json = 내 스캐너 저장본
+          #   (fundamentals.json 실적 검사 7일, ma_cache.json 월봉 한 달, 종목·테마 목록)
+          path: |
+            .cache
+            my_scanners/fundamentals.json
+            my_scanners/ma_cache.json
+            my_scanners/stocks_v3.json
+            my_scanners/themes.json
+            my_scanners/candle_theme_map2.json
+          key: stock-data-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            stock-data-${{ runner.os }}-
+
+      - name: 📁 디렉토리 생성
+        run: |
+          mkdir -p data
+          mkdir -p logs
+          mkdir -p .cache
+
+      - name: 🗂️ 캐시 상태
+        run: |
+          # .cache/daily/YYYYMMDD.parquet = 날짜별 전 종목 일봉 저장소 (scripts/ohlcv_store.py).
+          # 빠진 거래일·최신 거래일만 다시 받으므로 당일 캐시 삭제가 필요 없다.
+          echo "저장소 거래일 수: $(ls .cache/daily 2>/dev/null | wc -l)"
+          du -sh .cache 2>/dev/null || echo "  (비어있음)"
+
+      - name: 🧡 내 스캐너 4개 실행
+        # 하나가 실패해도 나머지는 계속 (실패한 것은 예전 결과를 그대로 둠)
+        continue-on-error: true
+        run: python -u my_scanners/run_my.py
+
+      - name: 🚀 스크리너 실행
+        env:
+          KRX_ID: ${{ secrets.KRX_ID }}          # (없어도 됨) 업종별 4단계만 KRX 로그인이 필요
+          KRX_PW: ${{ secrets.KRX_PW }}
+        run: |
+          echo "=========================================="
+          echo "스크리너 실행 시작: $(date '+%Y-%m-%d %H:%M:%S %Z')"
+          echo "=========================================="
+          python run_screeners.py
+          echo "=========================================="
+          echo "스크리너 실행 완료"
+          echo "=========================================="
+
+      - name: 🗄️ 오늘 새로 걸린 종목 → data/fresh_history.json 누적
+        # data/ 가 함께 커밋되므로 아래 '변경 사항 확인' 단계가 이 파일도 커밋한다
+        continue-on-error: true
+        run: python save_fresh_stocks.py
+
+      # 60주선 우량주 스크리너는 value-screener.yml로 이동 (20시 통합 실행)
+
+      - name: 📈 차트 데이터 게시 (chart-data 브랜치, 최신 1개만)
+        # chart_data.json(~40MB)을 main 에 매번 커밋하면 이력이 쌓여 저장소가 1GB 를 넘었다.
+        # 별도 브랜치에 커밋 1개만 강제로 덮어써서 용량이 늘지 않게 한다.
+        # 인증은 actions/checkout 이 설정한 헤더를 재사용 (토큰을 직접 다루지 않음)
+        run: |
+          if [ ! -f data/chart_data.json ]; then echo "chart_data.json 없음 — 게시 생략"; exit 0; fi
+          HDR=$(git config --get http.https://github.com/.extraheader)
+          TMP=$(mktemp -d)
+          cp data/chart_data.json "$TMP/"
+          [ -f data/my_candle_bars.json ] && cp data/my_candle_bars.json "$TMP/"   # 반전 캔들 화면용 일·주·월봉 (~7MB)
+          cd "$TMP"
+          git init -q
+          git checkout -q -b chart-data
+          git add chart_data.json $( [ -f my_candle_bars.json ] && echo my_candle_bars.json )
+          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "chart data $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+          git -c http.extraheader="$HDR" push -q -f "https://github.com/${{ github.repository }}.git" chart-data
+          echo "✅ chart-data 브랜치 갱신 ($(du -h chart_data.json | cut -f1))"
+
+      - name: 🔍 변경 사항 확인
+        id: check_changes
+        run: |
+          git add data/ logs/
+          if git diff --staged --quiet; then
+            echo "변경된 파일 없음"
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+          else
+            echo "변경된 파일:"
+            git diff --staged --name-only
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: 💾 변경 사항 커밋 및 푸시
+        if: steps.check_changes.outputs.has_changes == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          COMMIT_DATE=$(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')
+          git commit -m "📊 데이터 자동 업데이트: ${COMMIT_DATE}"
+          git pull --rebase -X theirs origin main  # 데이터 파일 충돌 시 방금 생성한 결과 우선
+          git push
+
+      - name: 💬 카톡 알림 (장 마감 후)
+        if: github.event.inputs.send_kakao != 'false'
+        continue-on-error: true
+        env:
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
+          KAKAO_REFRESH_TOKEN: ${{ secrets.KAKAO_REFRESH_TOKEN }}
+          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          PYTHONIOENCODING: utf-8
+        run: python my_scanners/kakao_my.py
+
+      - name: 📋 실행 결과 요약
+        if: always()
+        run: |
+          echo "=========================================="
+          echo "📁 data 폴더 파일:"
+          ls -lh data/ 2>/dev/null || echo "  (파일 없음)"
+          echo ""
+          if [ -d "logs" ]; then
+            echo "📝 최근 로그:"
+            LATEST_LOG=$(ls -t logs/*.log 2>/dev/null | head -1)
+            if [ -n "$LATEST_LOG" ]; then
+              tail -20 "$LATEST_LOG"
+            fi
+          fi
+          echo "=========================================="
+
+  # =========================================================================
+  # Job 2: GitHub Pages 배포
+  # =========================================================================
+  deploy:
+    name: 🚀 GitHub Pages 배포
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15  # 2026-10 github-pages 환경 대기로 4일 정체된 적 있음
+    needs: [collect-data]
+    # collect-data가 성공하거나 스킵된 경우, 또는 push 이벤트인 경우 실행
+    if: always() && (needs.collect-data.result == 'success' || needs.collect-data.result == 'skipped' || github.event_name == 'push')
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: 📥 저장소 체크아웃 (최신 데이터 포함)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: 📁 배포 디렉토리 준비
+        run: |
+          mkdir -p _site/data
+
+          # HTML 파일 복사 (index.html로)
+          cp 주식_스크리너_전체.html _site/index.html
+          cp favicon.svg _site/favicon.svg
+          cp candle.html _site/candle.html      # 반전 캔들 — 조건 바꿔 보기 화면
+
+          # 데이터 파일 복사
+          if [ -d "data" ] && [ "$(ls -A data/)" ]; then
+            cp -r data/* _site/data/
+            echo "✅ 데이터 파일 복사 완료"
+            ls -la _site/data/
+          else
+            echo "⚠️ data 폴더가 비어있습니다"
+          fi
+
+          # 차트 데이터는 main 이 아니라 chart-data 브랜치에 있음
+          if git fetch -q --depth=1 origin chart-data; then
+            git show FETCH_HEAD:chart_data.json > _site/data/chart_data.json
+            git show FETCH_HEAD:my_candle_bars.json > _site/data/my_candle_bars.json 2>/dev/null || echo "::warning::my_candle_bars.json 없음 — 반전 캔들 조건 바꿔 보기 화면이 비어 보임"
+            echo "✅ chart_data.json $(du -h _site/data/chart_data.json | cut -f1)"
+          else
+            echo "::warning::chart-data 브랜치를 가져오지 못함 — 차트 없이 배포"
+          fi
+
+          # 404.html 생성 (SPA 지원)
+          cat > _site/404.html << 'EOF'
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <meta charset="utf-8">
+            <title>주식 스크리너</title>
+            <script>
+              // SPA 리다이렉트: 모든 경로를 index.html로 전달
+              sessionStorage.setItem('redirect', location.pathname);
+              location.replace('/${{ github.event.repository.name }}/');
+            </script>
+          </head>
+          <body>
+            <p>페이지를 찾을 수 없습니다. 리다이렉트 중...</p>
+          </body>
+          </html>
+          EOF
+
+          echo "✅ 배포 디렉토리 준비 완료"
+          echo "📁 _site 구조:"
+          find _site -type f
+
+      - name: 📤 Pages 아티팩트 업로드
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: 🌐 GitHub Pages 배포
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: ✅ 배포 완료
+        run: |
+          echo "=========================================="
+          echo "🎉 배포 완료!"
+          echo "URL: ${{ steps.deployment.outputs.page_url }}"
+          echo "=========================================="

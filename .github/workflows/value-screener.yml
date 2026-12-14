@@ -1,0 +1,246 @@
+# =============================================================================
+# 퀀트 스크리너 - 매일 20:00 KST 통합 실행
+# Last updated: 2026-02-16
+# =============================================================================
+#
+# 이 워크플로우는:
+#   1. FnGuide 재무데이터 1회 공유 수집 (collect_quant_data.py)
+#   2. 저평가 우량주 (TTM 재무데이터)
+#   3. 마법공식 (이익수익률 + 투하자본수익률)
+#   4. 멀티팩터 (Quality + Value + Momentum)
+#   5. 60주선 우량주 (60주선 이격도 + 재무)
+#
+# FnGuide 데이터를 1회 수집 → pickle 캐시 → 4개 스크리너가 공유
+# data/ 커밋 → push → deploy.yml 자동 트리거 → Pages 재배포
+# =============================================================================
+
+name: Daily Quant Screeners
+
+on:
+  # 매일 평일 20:00 KST (UTC 11:00)
+  schedule:
+    - cron: '0 11 * * 1-5'  # 평일 20:00 KST
+
+  # 수동 실행 가능
+  workflow_dispatch:
+
+# 권한 설정
+permissions:
+  contents: write
+  actions: write     # 끝난 뒤 배포 워크플로 실행용
+
+# 동시 실행 방지
+concurrency:
+  group: 'quant-screeners'
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Seoul
+  PYTHON_VERSION: '3.11'
+
+jobs:
+  run-quant-screeners:
+    name: 📊 퀀트 스크리너 통합 실행
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+
+    steps:
+      - name: 📥 저장소 체크아웃
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 🐍 Python 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: 'pip'
+
+      - name: 📦 의존성 설치
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: 📁 디렉토리 생성
+        run: |
+          mkdir -p data
+          mkdir -p .cache
+
+      - name: 💾 OHLCV 캐시 복원
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: stock-data-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            stock-data-${{ runner.os }}-
+
+      - name: 🏷️ WICS 섹터 데이터 수집
+        run: |
+          echo "=========================================="
+          echo "WICS 섹터 수집 시작: $(date '+%Y-%m-%d %H:%M:%S %Z')"
+          echo "=========================================="
+          python -m scripts.wics_data
+          echo "=========================================="
+          echo "WICS 섹터 수집 완료"
+          echo "=========================================="
+
+      - name: 📊 FnGuide 재무데이터 공유 수집
+        run: |
+          echo "=========================================="
+          echo "FnGuide 데이터 수집 시작: $(date '+%Y-%m-%d %H:%M:%S %Z')"
+          echo "=========================================="
+          python collect_quant_data.py
+          echo "=========================================="
+          echo "FnGuide 데이터 수집 완료"
+          echo "=========================================="
+
+      - name: 🚀 저평가 우량주 스크리너 실행 (TTM)
+        run: |
+          echo "=========================================="
+          echo "저평가 우량주 스크리너 시작: $(date '+%Y-%m-%d %H:%M:%S %Z')"
+          echo "=========================================="
+          python test_value_screener.py
+          echo "=========================================="
+          echo "저평가 우량주 스크리너 완료"
+          echo "=========================================="
+
+      - name: 🧙 마법공식 스크리너 실행
+        run: |
+          echo "=========================================="
+          echo "마법공식 스크리너 시작: $(date '+%Y-%m-%d %H:%M:%S %Z')"
+          echo "=========================================="
+          python magic_formula.py
+          echo "=========================================="
+          echo "마법공식 스크리너 완료"
+          echo "=========================================="
+
+      - name: 📊 멀티팩터 스크리너 실행
+        run: |
+          echo "=========================================="
+          echo "멀티팩터 스크리너 시작: $(date '+%Y-%m-%d %H:%M:%S %Z')"
+          echo "=========================================="
+          python multi_factor.py
+          echo "=========================================="
+          echo "멀티팩터 스크리너 완료"
+          echo "=========================================="
+
+      - name: 📈 60주선 우량주 스크리너 실행
+        run: |
+          echo "=========================================="
+          echo "60주선 우량주 스크리너 시작: $(date '+%Y-%m-%d %H:%M:%S %Z')"
+          echo "=========================================="
+          python ma60w_quality.py
+          echo "=========================================="
+          echo "60주선 우량주 스크리너 완료"
+          echo "=========================================="
+
+      - name: 🏛️ 대가 스크리너 실행 (Buffett/Ackman/Lynch/Graham)
+        run: |
+          echo "=========================================="
+          echo "대가 스크리너 시작: $(date '+%Y-%m-%d %H:%M:%S %Z')"
+          echo "=========================================="
+          python guru_screeners.py
+          echo "=========================================="
+          echo "대가 스크리너 완료"
+          echo "=========================================="
+
+      - name: 📰 뉴스 언급량 수집 (Google News RSS)
+        # 스크리너가 뽑은 종목의 일간지/경제지 언급량. 키 불필요, 실패해도 배포는 진행.
+        continue-on-error: true
+        run: |
+          echo "=========================================="
+          echo "뉴스 언급량 수집 시작: $(date '+%Y-%m-%d %H:%M:%S %Z')"
+          echo "=========================================="
+          python news_mentions.py --limit 200 || echo "::warning::뉴스 수집 실패 (기존 news_mentions.json 유지)"
+          echo "=========================================="
+          echo "뉴스 언급량 수집 완료"
+          echo "=========================================="
+
+      - name: 📈 차트 데이터 가져오기 (chart-data 브랜치)
+        run: |
+          if git fetch -q --depth=1 origin chart-data; then
+            git show FETCH_HEAD:chart_data.json > data/chart_data.json
+            echo "✅ chart_data.json $(du -h data/chart_data.json | cut -f1)"
+          else
+            echo "::warning::chart-data 브랜치 없음 — 패치 대상 차트 데이터 없이 진행"
+          fi
+
+      - name: 📈 차트 데이터 패치 (누락 종목 추가)
+        run: |
+          echo "=========================================="
+          echo "차트 데이터 패치 시작: $(date '+%Y-%m-%d %H:%M:%S %Z')"
+          echo "=========================================="
+          python patch_chart_data.py
+          echo "=========================================="
+          echo "차트 데이터 패치 완료"
+          echo "=========================================="
+
+      - name: 📈 차트 데이터 게시 (chart-data 브랜치, 최신 1개만)
+        # chart_data.json(~40MB)을 main 에 매번 커밋하면 이력이 쌓여 저장소가 1GB 를 넘었다.
+        # 별도 브랜치에 커밋 1개만 강제로 덮어써서 용량이 늘지 않게 한다.
+        # 인증은 actions/checkout 이 설정한 헤더를 재사용 (토큰을 직접 다루지 않음)
+        run: |
+          if [ ! -f data/chart_data.json ]; then echo "chart_data.json 없음 — 게시 생략"; exit 0; fi
+          HDR=$(git config --get http.https://github.com/.extraheader)
+          TMP=$(mktemp -d)
+          cp data/chart_data.json "$TMP/"
+          cd "$TMP"
+          git init -q
+          git checkout -q -b chart-data
+          git add chart_data.json
+          git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "chart data $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+          git -c http.extraheader="$HDR" push -q -f "https://github.com/${{ github.repository }}.git" chart-data
+          echo "✅ chart-data 브랜치 갱신 ($(du -h chart_data.json | cut -f1))"
+
+      - name: 🔍 변경 사항 확인
+        id: check_changes
+        run: |
+          git add data/ history/
+          if git diff --staged --quiet; then
+            echo "변경된 파일 없음"
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+          else
+            echo "변경된 파일:"
+            git diff --staged --name-only
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: 💾 변경 사항 커밋 및 푸시
+        if: steps.check_changes.outputs.has_changes == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          COMMIT_DATE=$(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')
+          git commit -m "📊 퀀트 스크리너 업데이트: ${COMMIT_DATE}"
+          git pull --rebase -X theirs origin main  # 데이터 파일 충돌 시 방금 생성한 결과 우선
+          git push
+
+      - name: 🌐 화면 다시 배포 (데이터 수집 없이)
+        # 봇(GITHUB_TOKEN)이 올린 커밋은 배포를 자동으로 시작하지 않아서 직접 실행
+        if: steps.check_changes.outputs.has_changes == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main -f skip_data_collection=true -f send_kakao=false
+
+      - name: 📋 실행 결과 요약
+        if: always()
+        run: |
+          echo "=========================================="
+          echo "📁 data 폴더 파일:"
+          ls -lh data/ 2>/dev/null || echo "  (파일 없음)"
+          echo ""
+          for f in value_stocks.json magic_formula.json multi_factor.json ma60w_quality.json buffett.json ackman.json lynch.json graham.json; do
+            if [ -f "data/$f" ]; then
+              echo "📊 $f:"
+              python -c "
+          import json
+          d=json.load(open('data/$f'))
+          meta=d.get('meta',{})
+          count=meta.get('totalCount', meta.get('total_count', len(d.get('data',[]))))
+          print(f'  총 {count}개 종목')
+          "
+            fi
+          done
+          echo "=========================================="
