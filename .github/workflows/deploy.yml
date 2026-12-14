@@ -149,6 +149,10 @@ jobs:
 
       # 60주선 우량주 스크리너는 value-screener.yml로 이동 (20시 통합 실행)
 
+      - name: 📊 종목 창 차트 자료 (일봉·주봉·월봉, 화면의 모든 종목)
+        continue-on-error: true
+        run: python -u my_scanners/run_my.py bars
+
       - name: 📈 차트 데이터 게시 (chart-data 브랜치, 최신 1개만)
         # chart_data.json(~40MB)을 main 에 매번 커밋하면 이력이 쌓여 저장소가 1GB 를 넘었다.
         # 별도 브랜치에 커밋 1개만 강제로 덮어써서 용량이 늘지 않게 한다.
@@ -159,14 +163,15 @@ jobs:
           TMP=$(mktemp -d)
           cp data/chart_data.json "$TMP/"
           [ -f data/my_candle_bars.json ] && cp data/my_candle_bars.json "$TMP/"   # 반전 캔들 화면용 일·주·월봉 (~7MB)
+          [ -d data/bars ] && cp -r data/bars "$TMP/bars"                           # 종목 창 3분할·일·주·월봉 차트 자료
           cd "$TMP"
           git init -q
           git checkout -q -b chart-data
-          git add chart_data.json $( [ -f my_candle_bars.json ] && echo my_candle_bars.json )
+          git add -A
           git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" \
             commit -q -m "chart data $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
           git -c http.extraheader="$HDR" push -q -f "https://github.com/${{ github.repository }}.git" chart-data
-          echo "✅ chart-data 브랜치 갱신 ($(du -h chart_data.json | cut -f1))"
+          echo "✅ chart-data 브랜치 갱신 ($(du -sh . | cut -f1))"
 
       - name: 🔍 변경 사항 확인
         id: check_changes
@@ -261,8 +266,11 @@ jobs:
 
           # 차트 데이터는 main 이 아니라 chart-data 브랜치에 있음
           if git fetch -q --depth=1 origin chart-data; then
-            git show FETCH_HEAD:chart_data.json > _site/data/chart_data.json
-            git show FETCH_HEAD:my_candle_bars.json > _site/data/my_candle_bars.json 2>/dev/null || echo "::warning::my_candle_bars.json 없음 — 반전 캔들 조건 바꿔 보기 화면이 비어 보임"
+            CD=$(mktemp -d); git archive FETCH_HEAD | tar -x -C "$CD"
+            cp "$CD/chart_data.json" _site/data/chart_data.json
+            [ -f "$CD/my_candle_bars.json" ] && cp "$CD/my_candle_bars.json" _site/data/ || echo "::warning::my_candle_bars.json 없음 — 반전 캔들 조건 바꿔 보기 화면이 비어 보임"
+            [ -d "$CD/bars" ] && cp -r "$CD/bars" _site/data/bars || echo "::warning::bars 없음 — 종목 창 차트는 일봉만"
+            echo "차트 자료: $(ls _site/data/bars 2>/dev/null | wc -l)종목"
             echo "✅ chart_data.json $(du -h _site/data/chart_data.json | cut -f1)"
           else
             echo "::warning::chart-data 브랜치를 가져오지 못함 — 차트 없이 배포"

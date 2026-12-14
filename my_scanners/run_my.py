@@ -249,10 +249,74 @@ def run_flow():
     print(f"  수급 {len(out)}종목 (실패 {len(fail)})", flush=True)
 
 
-JOBS = {"analyzer": run_analyzer, "candle": run_candle, "ma": run_ma, "swing": run_swing, "flow": run_flow}
+# ───────────────────────── 6. 차트 자료 (종목 창의 3분할·일봉·주봉·월봉) ─────────────────────────
+BARS_DIR = os.path.join(DATA, "bars")
+
+
+def chart_tickers():
+    """화면에 나오는 모든 종목: data/*.json 의 data 목록에 있는 종목코드 전부"""
+    out = set()
+    for f in os.listdir(DATA):
+        if not f.endswith(".json") or f in ("chart_data.json", "my_candle_bars.json", "my_flow.json"):
+            continue
+        try:
+            with open(os.path.join(DATA, f), encoding="utf-8") as fp:
+                d = json.load(fp)
+        except Exception:
+            continue
+        rows = d.get("data") if isinstance(d, dict) else None
+        if isinstance(rows, list):
+            for r in rows:
+                t = r.get("ticker") if isinstance(r, dict) else None
+                if isinstance(t, str) and len(t) == 6:
+                    out.add(t)
+    return out
+
+
+def run_bars(missing_only=False):
+    """server.py(종목분석기)의 chart_bars 를 그대로 씀 — 📊 펀더멘탈과 같은 출처·개수
+    (일봉 800개·주봉 525개 = 네이버 fchart / 월봉 = api.stock.naver.com 1990년부터)"""
+    m = load("server")
+    os.makedirs(BARS_DIR, exist_ok=True)
+    codes = sorted(chart_tickers())
+    if missing_only:
+        codes = [c for c in codes if not os.path.exists(os.path.join(BARS_DIR, c + ".json"))]
+    print(f"[차트 자료] {len(codes)}종목 일봉·주봉·월봉 받는 중", flush=True)
+    num = lambda v: int(v) if float(v).is_integer() else round(v, 2)
+
+    def one(c):
+        try:
+            d = {}
+            for tf, k in (("day", "d"), ("week", "w"), ("month", "m")):
+                d[k] = [[r[0].replace("-", "")] + [num(x) for x in r[1:6]] for r in m.chart_bars(c, tf)]
+            if not d["d"]:
+                return c, "일봉 없음"
+            with open(os.path.join(BARS_DIR, c + ".json"), "w", encoding="utf-8") as fp:
+                json.dump(d, fp, separators=(",", ":"))
+            return c, None
+        except Exception as e:
+            return c, str(e)
+    from concurrent.futures import ThreadPoolExecutor
+    fail, t0 = [], time.time()
+    with ThreadPoolExecutor(8) as ex:
+        for i, (c, err) in enumerate(ex.map(one, codes), 1):
+            if err:
+                fail.append(c)
+            if i % 200 == 0:
+                print(f"  {i}/{len(codes)} ({time.time() - t0:.0f}초)", flush=True)
+    print(f"  차트 자료 {len(codes) - len(fail)}종목 저장 (실패 {len(fail)})", flush=True)
+    if codes and len(fail) > len(codes) * 0.3:
+        raise RuntimeError(f"차트 자료: {len(fail)}/{len(codes)}종목 실패")
+
+
+JOBS = {"analyzer": run_analyzer, "candle": run_candle, "ma": run_ma, "swing": run_swing, "flow": run_flow,
+        "bars": run_bars}
+DEFAULT = ["analyzer", "candle", "ma", "swing", "flow"]      # bars 는 1번 스크리너가 끝난 뒤 따로 실행
 
 if __name__ == "__main__":
-    pick = [a for a in sys.argv[1:] if a in JOBS] or list(JOBS)
+    pick = [a for a in sys.argv[1:] if a in JOBS] or DEFAULT
+    if "--missing" in sys.argv and pick == ["bars"]:
+        JOBS["bars"] = lambda: run_bars(missing_only=True)
     bad = []
     for k in pick:
         t = time.time()

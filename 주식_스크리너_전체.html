@@ -1232,8 +1232,8 @@
             border: 1px solid var(--color-border);
             border-radius: var(--radius-lg);
             width: 100%;
-            max-width: 1180px;
-            max-height: 90vh;
+            max-width: min(1680px, 97vw);
+            max-height: 94vh;
             overflow-y: auto;
             animation: modalSlideIn 0.25s ease-out;
             box-shadow: var(--shadow-lg);
@@ -1749,6 +1749,23 @@
         .my-btns button, .my-btns a { border: 1px solid #D1D6DB; background: #fff; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 13px; color: #191F28; text-decoration: none; }
         .my-btns .on { background: #191F28; color: #fff; border-color: #191F28; }
         #page-my-analyzer th, #page-my-candle th, #page-my-ma th, #page-my-swing th, #page-my-overlap th { cursor: pointer; white-space: nowrap; }
+
+        /* ── 은경 님 차트 (3분할 비교·일봉·주봉·월봉) ── */
+        .mc-tabs { display: flex; gap: 6px; margin: 0 0 10px; flex-wrap: wrap; }
+        .mc-tabs button { border: 1px solid #D1D6DB; background: #fff; border-radius: 8px; padding: 6px 14px; cursor: pointer; font-size: 14px; color: #191F28; }
+        .mc-tabs button.on { background: #191F28; color: #fff; border-color: #191F28; }
+        .mc-grid { display: grid; gap: 10px; }
+        .mc-grid.tri { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        @media (max-width: 1100px) { .mc-grid.tri { grid-template-columns: 1fr; } }
+        .mc-box { position: relative; border: 1px solid #E5E8EB; border-radius: 10px; background: #fff; padding: 6px 6px 4px; }
+        .mc-title { font-size: 14px; font-weight: 700; color: #191F28; margin: 2px 4px 4px; }
+        .mc-chart { position: relative; }
+        .mc-ohlc { position: absolute; left: 6px; top: 4px; right: 70px; z-index: 3; font-size: 12px; color: #333D4B; background: rgba(255,255,255,.88); padding: 1px 6px; border-radius: 4px; pointer-events: none; }
+        .mc-hl { position: absolute; z-index: 2; font-size: 12px; font-weight: 700; white-space: nowrap; pointer-events: none; background: rgba(255,255,255,.75); padding: 0 3px; border-radius: 3px; }
+        .mc-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: #4E5968; margin: 6px 4px 2px; }
+        .mc-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+        .mc-legend i.vol { width: 12px; height: 10px; border-radius: 2px; }
+        .mc-msg { padding: 40px 0; text-align: center; color: #8B95A1; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -2732,14 +2749,9 @@
             <div class="modal-body">
                 <div class="modal-main">
                     <div class="modal-chart">
-                        <div id="chart-container" class="chart-container">
+                        <div id="mc-tabs" class="mc-tabs"></div>
+                        <div id="chart-container" class="chart-container" style="height:auto;min-height:400px">
                             <div id="chart-loading" class="chart-loading">차트 로딩 중...</div>
-                        </div>
-                        <div class="chart-legend">
-                            <span><span style="color:#FF69B4" aria-hidden="true">●</span> 5일선</span>
-                            <span><span style="color:#4A90E2" aria-hidden="true">●</span> 20일선</span>
-                            <span><span style="color:#E74C3C" aria-hidden="true">●</span> 40일선</span>
-                            <span><span style="color:#95A5A6" aria-hidden="true">●</span> 150일선</span>
                         </div>
                     </div>
                     <aside class="modal-side" aria-label="종목 요약">
@@ -3838,104 +3850,157 @@
                 container.innerHTML = '<div class="chart-loading">차트 라이브러리를 불러올 수 없습니다<br><small style="margin-top:8px;display:block;color:#8B95A1">인터넷 연결을 확인해주세요</small></div>';
                 return;
             }
-            const chartData = await chartDataResult;
-            const stockData = chartData ? chartData[stock.ticker] : null;
+            await myStockCharts(container, stock, chartDataResult);
+        }
 
-            if (!stockData || stockData.length === 0) {
-                container.innerHTML = '<div class="chart-loading">차트 데이터가 없습니다<br><small style="margin-top:8px;display:block;color:#8B95A1">해당 종목의 과거 데이터를 불러올 수 없습니다</small></div>';
+        // ============================================================
+        // 은경 님 차트: 3분할 비교 / 일봉 / 주봉 / 월봉
+        //   이평선 5·10·20·60·80·120·200·240 + 거래량, 휠로 캔들 수 조절,
+        //   십자선에 시고저종, 화면에 보이는 마지막 캔들 종가 기준 최고·최저 대비 %
+        //   자료: data/bars/종목코드.json (GitHub가 장 마감 후 네이버에서 받아 둠 — 📊 펀더멘탈과 같은 출처)
+        // ============================================================
+        const MC_MA = [[5, '#111111'], [10, '#2563EB'], [20, '#E11D48'], [60, '#16A34A'], [80, '#F59E0B'], [120, '#FF00FF'], [200, '#06B6D4'], [240, '#9CA3AF']];
+        const MC_UP = '#E02F2B', MC_DN = '#1F5FD6', MC_VUP = '#EE8E8B', MC_VDN = '#84A7E8';
+        const MC_TF = { d: '일봉', w: '주봉', m: '월봉' };
+        const MC_VIEW = { d: 120, w: 104, m: 60 };
+        let _mcCharts = [], _mcMode = (() => { try { return localStorage.getItem('mcMode') || 'tri'; } catch (e) { return 'tri'; } })();
+        let _mcBars = null, _mcStock = null;
+        function mcClear() { _mcCharts.forEach(c => { try { c.remove(); } catch (e) {} }); _mcCharts = []; }
+        async function myStockCharts(container, stock, chartDataResult) {
+            _mcStock = stock; _mcBars = null; mcClear();
+            const base = _resolvedDataPath || './data/';
+            try {
+                const res = await fetch(base + 'bars/' + stock.ticker + '.json');
+                if (res.ok) _mcBars = await res.json();
+            } catch (e) {}
+            if (!_mcBars) {                    // 받아 둔 자료가 없으면 예전 차트 자료(일봉만)로
+                const cd = await chartDataResult;
+                const sd = cd ? cd[stock.ticker] : null;
+                if (sd && sd.length) _mcBars = { d: sd.map(x => [x.date.replace(/-/g, ''), x.open, x.high, x.low, x.close, x.volume]), w: [], m: [], onlyDay: true };
+            }
+            if (_mcStock !== stock) return;
+            mcRender();
+        }
+        function mcRender() {
+            const container = document.getElementById('chart-container');
+            const tabs = document.getElementById('mc-tabs');
+            mcClear();
+            if (!_mcBars) {
+                tabs.innerHTML = '';
+                container.innerHTML = '<div class="mc-msg">차트 자료가 없어요<br><small>장 마감 후 자동 실행 때 받아 둔 종목만 보여요</small></div>';
                 return;
             }
-
-            // Create chart - Light theme
-            container.innerHTML = '';
-            chartInstance = LightweightCharts.createChart(container, {
-                width: container.clientWidth,
-                height: 400,
-                layout: { background: { type: 'solid', color: '#FAFBFC' }, textColor: '#5E6673' },
-                grid: { vertLines: { color: '#E5E8EB' }, horzLines: { color: '#E5E8EB' } },
-                crosshair: { mode: 1 },
-                localization: { locale: 'ko-KR', dateFormat: 'yyyy-MM-dd', priceFormatter: p => Math.round(p).toLocaleString('ko-KR') },
+            const modes = [['tri', '3분할 비교'], ['d', '일봉'], ['w', '주봉'], ['m', '월봉']];
+            if (_mcBars.onlyDay || !(_mcBars.w || []).length) _mcMode = 'd';
+            tabs.innerHTML = modes.map(([k, l]) => `<button class="${_mcMode === k ? 'on' : ''}" onclick="mcSetMode('${k}')">${l}</button>`).join('') +
+                (_mcBars.onlyDay ? '<span style="align-self:center;font-size:12px;color:#8B95A1">이 종목은 일봉만 있어요</span>' : '');
+            const tfs = _mcMode === 'tri' ? ['d', 'w', 'm'] : [_mcMode];
+            container.innerHTML = `<div class="mc-grid ${_mcMode === 'tri' ? 'tri' : ''}">` + tfs.map(tf =>
+                `<div class="mc-box"><div class="mc-title">${MC_TF[tf]}</div><div class="mc-chart" id="mc-${tf}"><div class="mc-ohlc" id="mc-ohlc-${tf}"></div></div>` +
+                '<div class="mc-legend">' + MC_MA.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('') +
+                `<span><i class="vol" style="background:linear-gradient(90deg,${MC_VUP} 50%,${MC_VDN} 50%)"></i>거래량</span></div></div>`).join('') + '</div>';
+            const h = _mcMode === 'tri' ? 380 : 520;
+            for (const tf of tfs) mcDraw(tf, h);
+        }
+        function mcSetMode(k) {
+            _mcMode = k;
+            try { localStorage.setItem('mcMode', k); } catch (e) {}
+            mcRender();
+        }
+        const mcDate = d => d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6, 8);
+        const mcWon = v => Math.round(v).toLocaleString('ko-KR');
+        function mcDraw(tf, height) {
+            const el = document.getElementById('mc-' + tf);
+            const bars = (_mcBars[tf] || []).filter(b => b[4] > 0);
+            if (!bars.length) { el.insertAdjacentHTML('beforeend', '<div class="mc-msg">자료 없음</div>'); return; }
+            const LC = LightweightCharts;
+            const chart = LC.createChart(el, {
+                width: el.clientWidth, height,
+                layout: { background: { type: 'solid', color: '#FFFFFF' }, textColor: '#4E5968', fontFamily: 'Gulim, 굴림, sans-serif' },
+                grid: { vertLines: { color: '#F1F1F1' }, horzLines: { color: '#F1F1F1' } },
+                crosshair: { mode: 0 },
+                localization: { locale: 'ko-KR', dateFormat: 'yyyy-MM-dd', priceFormatter: p => mcWon(p) },
                 rightPriceScale: { borderColor: '#E5E8EB' },
-                timeScale: { borderColor: '#E5E8EB', timeVisible: false }
+                timeScale: { borderColor: '#E5E8EB', timeVisible: false, rightOffset: 3 }
             });
-
-            // Candlestick (v5 API) - Korean style: Red up, Blue down
-            const candleSeries = chartInstance.addSeries(LightweightCharts.CandlestickSeries, {
-                upColor: '#E31B1B', downColor: '#1261C4',
-                borderUpColor: '#E31B1B', borderDownColor: '#1261C4',
-                wickUpColor: '#E31B1B', wickDownColor: '#1261C4'
+            _mcCharts.push(chart);
+            const candle = chart.addSeries(LC.CandlestickSeries, {
+                upColor: MC_UP, downColor: MC_DN, borderUpColor: MC_UP, borderDownColor: MC_DN, wickUpColor: MC_UP, wickDownColor: MC_DN,
+                priceLineColor: MC_DN, priceLineStyle: 2
             });
-            candleSeries.setData(stockData.map(d => ({
-                time: d.date, open: d.open, high: d.high, low: d.low, close: d.close
-            })));
-
-            // Moving averages - Sliding window O(n) optimization
-            const maColors = { 5: '#FF69B4', 20: '#4A90E2', 40: '#E74C3C', 150: '#95A5A6' };
-            [5, 20, 40, 150].forEach(period => {
-                if (stockData.length >= period) {
-                    const maData = [];
-                    // Calculate initial sum for first window
-                    let sum = 0;
-                    for (let i = 0; i < period; i++) {
-                        sum += stockData[i].close;
-                    }
-                    maData.push({ time: stockData[period - 1].date, value: sum / period });
-                    // Slide window: add new value, remove oldest value
-                    for (let i = period; i < stockData.length; i++) {
-                        sum += stockData[i].close - stockData[i - period].close;
-                        maData.push({ time: stockData[i].date, value: sum / period });
-                    }
-                    const maSeries = chartInstance.addSeries(LightweightCharts.LineSeries, {
-                        color: maColors[period], lineWidth: 1, priceLineVisible: false, lastValueVisible: false
-                    });
-                    maSeries.setData(maData);
+            const times = bars.map(b => mcDate(b[0]));
+            candle.setData(bars.map((b, i) => ({ time: times[i], open: b[1], high: b[2], low: b[3], close: b[4] })));
+            for (const [n, color] of MC_MA) {
+                if (bars.length < n) continue;
+                const pts = []; let sum = 0;
+                for (let i = 0; i < bars.length; i++) {
+                    sum += bars[i][4]; if (i >= n) sum -= bars[i - n][4];
+                    if (i >= n - 1) pts.push({ time: times[i], value: sum / n });
                 }
-            });
-
-            // Volume (v5 API) - Korean style colors
-            const volumeSeries = chartInstance.addSeries(LightweightCharts.HistogramSeries, {
-                color: 'rgba(139, 149, 161, 0.4)', priceFormat: { type: 'volume' }, priceScaleId: ''
-            });
-            volumeSeries.priceScale().applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } });
-            volumeSeries.setData(stockData.map((d, i) => ({
-                time: d.date, value: d.volume,
-                color: i === 0 ? 'rgba(139, 149, 161, 0.4)' :
-                       d.close >= stockData[i-1].close ? 'rgba(227, 27, 27, 0.4)' : 'rgba(18, 97, 196, 0.4)'
-            })));
-
-            // 돌파 전 고가 수평선 (52주 신고가 스크리너에서만 표시)
-            // high_52w = 20거래일 이상 이전에 형성된 52주 최고가 (돌파 기준 저항선)
-            if (stock.resistance) {
-                candleSeries.createPriceLine({
-                    price: stock.resistance,
-                    color: '#FF6B35',
-                    lineWidth: 1,
-                    lineStyle: 2,
-                    axisLabelVisible: true,
-                    title: '52주고가'
-                });
+                chart.addSeries(LC.LineSeries, { color, lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false }).setData(pts);
             }
-
-            // 초기 표시: 최근 8개월(~170거래일), 축소하면 3년치 전체 확인 가능
-            const barsToShow = Math.min(170, stockData.length);
-            chartInstance.timeScale().setVisibleLogicalRange({
-                from: stockData.length - barsToShow,
-                to: stockData.length - 1
-            });
-
-            // Resize handler - WeakMap으로 관리
-            const resizeHandler = () => {
-                if (chartInstance) chartInstance.applyOptions({ width: container.clientWidth });
+            let vol;
+            try {                                  // 거래량은 아래 칸에 따로 (화면처럼)
+                vol = chart.addSeries(LC.HistogramSeries, { priceFormat: { type: 'volume' }, priceLineVisible: false, lastValueVisible: false }, 1);
+                const panes = chart.panes ? chart.panes() : [];
+                if (panes[1]) panes[1].setHeight(Math.round(height * 0.2));
+            } catch (e) {
+                vol = chart.addSeries(LC.HistogramSeries, { priceFormat: { type: 'volume' }, priceScaleId: 'vol', priceLineVisible: false, lastValueVisible: false });
+                vol.priceScale().applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } });
+            }
+            vol.setData(bars.map((b, i) => ({ time: times[i], value: b[5], color: b[4] >= b[1] ? MC_VUP : MC_VDN })));
+            // 최고·최저 표시: 화면에 보이는 캔들 중, 보이는 마지막 캔들 종가 기준 % (캔들 옆에 글자, 공간이 없으면 반대쪽)
+            const md = d => tf === 'm' ? d.slice(0, 4) + '/' + d.slice(4, 6) : d.slice(4, 6) + '/' + d.slice(6, 8);
+            el.insertAdjacentHTML('beforeend', `<div class="mc-hl" id="mc-hi-${tf}" style="color:${MC_UP}"></div><div class="mc-hl" id="mc-lo-${tf}" style="color:${MC_DN}"></div>`);
+            const hiEl = document.getElementById('mc-hi-' + tf), loEl = document.getElementById('mc-lo-' + tf);
+            const place = (lab, i, price, txt) => {
+                const x = chart.timeScale().logicalToCoordinate(i), y = candle.priceToCoordinate(price);
+                if (x == null || y == null) { lab.style.display = 'none'; return; }
+                lab.style.display = '';
+                const plotW = chart.timeScale().width();
+                lab.textContent = '← ' + txt;
+                let left = x + 6;
+                if (left + lab.offsetWidth > plotW) { lab.textContent = txt + ' →'; left = x - 6 - lab.offsetWidth; }
+                lab.style.left = Math.max(0, left) + 'px';
+                lab.style.top = (y - lab.offsetHeight / 2) + 'px';
             };
-            window.addEventListener('resize', resizeHandler);
-            // WeakMap 사용으로 메모리 누수 방지 (chartInstance 대신 container 사용)
-            setEventListener(container, 'resize', resizeHandler);
+            const mark = () => {
+                const r = chart.timeScale().getVisibleLogicalRange(); if (!r) return;
+                const a = Math.max(0, Math.ceil(r.from)), z = Math.min(bars.length - 1, Math.floor(r.to));
+                if (z < a) return;
+                let hi = a, lo = a;
+                for (let i = a; i <= z; i++) { if (bars[i][2] > bars[hi][2]) hi = i; if (bars[i][3] < bars[lo][3]) lo = i; }
+                const c = bars[z][4], pct = v => ((c / v - 1) * 100).toFixed(2) + '%';
+                place(hiEl, hi, bars[hi][2], `최고 ${mcWon(bars[hi][2])} (${pct(bars[hi][2])}, ${md(bars[hi][0])})`);
+                place(loEl, lo, bars[lo][3], `최저 ${mcWon(bars[lo][3])} (${pct(bars[lo][3])}, ${md(bars[lo][0])})`);
+            };
+            requestAnimationFrame(() => requestAnimationFrame(mark));
+            chart.timeScale().subscribeVisibleLogicalRangeChange(mark);
+            chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, bars.length - MC_VIEW[tf]), to: bars.length - 1 + 3 });
+            // 십자선: 시고저종·거래량
+            const box = document.getElementById('mc-ohlc-' + tf);
+            const idx = new Map(times.map((t, i) => [t, i]));
+            const show = i => {
+                const b = bars[i], p = i > 0 ? bars[i - 1][4] : null;
+                const ch = p ? (b[4] / p - 1) * 100 : null;
+                box.innerHTML = `${mcDate(b[0])} 시 ${mcWon(b[1])} 고 ${mcWon(b[2])} 저 ${mcWon(b[3])} 종 <b style="color:${ch == null || ch >= 0 ? MC_UP : MC_DN}">${mcWon(b[4])}${ch == null ? '' : ` (${ch >= 0 ? '+' : ''}${ch.toFixed(2)}%)`}</b> 거래량 ${mcWon(b[5])}`;
+            };
+            show(bars.length - 1);
+            chart.subscribeCrosshairMove(prm => {
+                const t = prm && prm.time; const i = t != null ? idx.get(typeof t === 'string' ? t : `${t.year}-${String(t.month).padStart(2, '0')}-${String(t.day).padStart(2, '0')}`) : null;
+                show(i != null ? i : bars.length - 1);
+            });
+            const onResize = () => { chart.applyOptions({ width: el.clientWidth }); requestAnimationFrame(mark); };
+            window.addEventListener('resize', onResize);
+            const rm = chart.remove.bind(chart);
+            chart.remove = () => { window.removeEventListener('resize', onResize); rm(); };
         }
 
         // Close modal - WeakMap 기반 이벤트 정리
         function closeModal() {
             const modal = document.getElementById('chart-modal');
             modal.classList.remove('active');
+            mcClear(); _mcStock = null;
             document.body.style.overflow = '';
 
             // 포커스 트랩 핸들러 제거 (WeakMap 사용)
