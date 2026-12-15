@@ -7,6 +7,9 @@
 >   `candle_logic.py`로 옮김 — JS와 결과 일치 확인함(node로 비교). 웹용 반전 캔들 화면 = 루트 `candle.html`.
 > - 카톡: `my_scanners/kakao_my.py` (us-kr-link-alert의 kakao_alert.py 재사용). deploy.yml(평일 15:45) + kakao_morning.yml(08:10).
 > - 화면: 홈 '내 스캐너' 묶음, `#my-overlap`(겹침), `#my-analyzer`, `#my-candle`, `#my-ma`, `#my-swing`. 글꼴 굴림.
+> - PC 실시간판: `실시간판.bat` → `live_server.py` (127.0.0.1:9020). 켤 때 GitHub zip으로 코드 업데이트, Pages에서 data·cache 받음,
+>   내 스캐너 반복 판정, `/api/live`(네이버 polling 시세)·`/api/status`·`/data/bars/{code}.json`(실시간)·`/fund?code=`(pick_alert 화면).
+>   html은 포트 9020~9029일 때만 LIVE_MODE.
 > - 아래 내용은 원래 프로젝트 설명 (KRX OpenAPI·배포 URL 등 일부는 더 이상 맞지 않음).
 
 > **새 세션에서 가장 먼저 읽어야 할 파일.** 이 문서만으로 프로젝트 전체를 파악할 수 있다.

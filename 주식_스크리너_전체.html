@@ -1261,6 +1261,10 @@
             margin-left: 8px;
             font-weight: 400;
         }
+        .mc-fund { margin-left:10px; padding:4px 10px; font:inherit; font-size:13px; border:1px solid #F59E0B; background:#FFF7E6; color:#B45309; border-radius:6px; cursor:pointer; }
+        .mc-fund:hover { background:#FDE7C2; }
+        .live-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#E02F2B; margin-right:6px; animation: liveblink 1.2s infinite; }
+        @keyframes liveblink { 50% { opacity:.25; } }
         .modal-stock-info .price-row {
             margin-top: 8px;
             display: flex;
@@ -2749,6 +2753,7 @@
                     <div class="price-row">
                         <span id="modal-price" class="price"></span>
                         <span id="modal-change"></span>
+                        <button id="modal-fund" class="mc-fund" style="display:none" onclick="liveOpenFund()">📊 펀더멘탈</button>
                     </div>
                 </div>
                 <button class="modal-close" onclick="closeModal()" aria-label="차트 닫기">&times;</button>
@@ -6234,7 +6239,7 @@
             const at = st && st.key === 'amt';
             const amtDay = ((DATA.myAmount || {}).meta || {}).lastUpdated;
             return `<div class="my-btns"><button class="${at ? 'on' : ''}" onclick="mySortBy('${pid}','amt')">거래대금순${at ? (st.dir === 'asc' ? ' ↑' : ' ↓') : ''}</button>` +
-                `<span style="align-self:center;font-size:12px;color:#8B95A1">${amtDay ? amtDay.slice(5, 10).replace('-', '/') + ' 기준' : ''}</span><span style="width:14px"></span>` +
+                `<span style="align-self:center;font-size:12px;color:#8B95A1">${amtDay ? (DATA.myAmount.meta.live ? '실시간 ' + amtDay.slice(11, 19) : amtDay.slice(5, 10).replace('-', '/') + ' 기준') : ''}</span><span style="width:14px"></span>` +
                 `<span style="align-self:center;font-size:13px;color:#4E5968">수급 정렬:</span>` +
                 Object.entries(MY_FLOW_WHO).map(([k, l]) => `<button class="${on && _myFlow.who === k ? 'on' : ''}" onclick="myFlowSet('${pid}','who','${k}')">${l}</button>`).join('') +
                 '<span style="width:8px"></span>' +
@@ -6822,6 +6827,120 @@
         }
 
         // 페이지 로드 시 앱 시작
+
+        // ============================================================
+        // PC 실시간판 (실시간판.bat → http://127.0.0.1:9020/) 으로 열었을 때만 동작
+        //  · 10초마다 내 스캐너 종목의 현재가·등락률·거래대금을 네이버 실시간 시세로 바꿈
+        //  · PC가 내 스캐너를 다시 판정하면 그 결과 파일을 다시 읽어 표를 바꿈
+        //  · GitHub 웹 화면에서는 아무것도 하지 않음
+        // ============================================================
+        const LIVE_MODE = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && +location.port >= 9020 && +location.port <= 9029;
+        const MY_KEYS = ['myAnalyzer', 'myCandle', 'myMa', 'mySwing'];
+        const _live = { files: {}, busy: false, time: '', status: null };
+        function liveActivePage() {
+            const p = document.querySelector('.page.active');
+            return p ? p.id.replace(/^page-/, '') : 'home';
+        }
+        function liveRerender(files) {
+            _myMapCache = null;
+            const cur = liveActivePage();
+            ['my-overlap', 'my-analyzer', 'my-candle', 'my-ma', 'my-swing'].forEach(id => { if (id !== cur) renderedPages.delete(id); });
+            if (cur.startsWith('my-')) {
+                const y = window.scrollY;
+                pageRenderMap[cur]();
+                window.scrollTo(0, y);
+            } else if (cur === 'home' && files) {
+                try { renderHome(); } catch (e) {}
+            }
+        }
+        function liveCodes() {
+            const set = new Set();
+            for (const k of MY_KEYS) for (const r of ((DATA[k] || {}).data || [])) if (r && r.ticker) set.add(r.ticker);
+            const modal = document.getElementById('chart-modal');
+            if (modal && modal.classList.contains('active')) set.add(document.getElementById('modal-ticker').textContent.trim());
+            return [...set].slice(0, 2000);
+        }
+        function liveBadge() {
+            const el = document.getElementById('header-data-date');
+            if (!el) return;
+            const st = _live.status || {};
+            const jobs = st.jobs || {};
+            const done = ['ma', 'candle', 'swing', 'analyzer'].map(k => (jobs[k] || {}).ok).filter(Boolean).sort();
+            const run = st.running ? ` · ${st.running} 판정 중` : '';
+            el.innerHTML = `<span class="live-dot"></span>실시간 ${_live.time || '-'}` +
+                ` · 내 스캐너 판정 ${done.length ? done[done.length - 1].slice(0, 5) : '처음 판정 중'}${run}`;
+            const nx = document.getElementById('home-next-update');
+            if (nx) nx.textContent = st.market ? 'PC 실시간판: 장중 계속 다시 판정' : 'PC 실시간판: 다음 장 시작(평일 08:55)부터';
+        }
+        async function liveStatus() {
+            const st = await (await fetch('/api/status', { cache: 'no-store' })).json();
+            _live.status = st;
+            const changed = [];
+            for (const [f, v] of Object.entries(st.files || {})) {
+                if (_live.files[f] !== undefined && _live.files[f] !== v) changed.push(f);
+                _live.files[f] = v;
+            }
+            for (const f of changed) {
+                const key = Object.keys(DATA_FILES).find(k => DATA_FILES[k] === f);
+                if (!key) continue;
+                try {
+                    DATA[key] = await (await fetch('data/' + f + '?v=' + st.files[f], { cache: 'no-store' })).json();
+                } catch (e) { /* 다음 번에 다시 */ }
+            }
+            if (changed.length) liveRerender(true);
+        }
+        async function liveQuotes() {
+            const codes = liveCodes();
+            if (!codes.length) return;
+            const q = await (await fetch('/api/live?codes=' + codes.join(','), { cache: 'no-store' })).json();
+            let t = '';
+            for (const k of MY_KEYS) for (const r of ((DATA[k] || {}).data || [])) {
+                const v = q[r.ticker];
+                if (!v || v[0] == null) continue;
+                r.price = v[0];
+                if (v[1] != null) r.change_rate = v[1];
+                if (v[2] != null) r.market_cap = v[2];
+            }
+            if (!DATA.myAmount) DATA.myAmount = { meta: {}, data: {} };
+            if (!DATA.myAmount.data) DATA.myAmount.data = {};
+            for (const [c, v] of Object.entries(q)) {
+                if (v[3] != null) DATA.myAmount.data[c] = Math.round(v[3] * 10) / 10;
+                if (v[4] && v[4] > t) t = v[4];
+            }
+            const now = new Date();
+            _live.time = t || now.toTimeString().slice(0, 8);
+            const ymd = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+            DATA.myAmount.meta = Object.assign(DATA.myAmount.meta || {}, { lastUpdated: ymd + ' ' + _live.time, live: true });
+            // 열려 있는 종목 창의 현재가·등락률
+            const modal = document.getElementById('chart-modal');
+            if (modal && modal.classList.contains('active')) {
+                const v = q[document.getElementById('modal-ticker').textContent.trim()];
+                if (v && v[0] != null) {
+                    document.getElementById('modal-price').textContent = formatNumber(v[0]) + '원';
+                    const ch = document.getElementById('modal-change');
+                    ch.textContent = formatPercent(v[1]); ch.className = getColor(v[1]);
+                }
+            }
+            liveRerender(false);
+        }
+        async function liveTick() {
+            if (_live.busy || document.hidden || !dataLoaded) return;
+            _live.busy = true;
+            try { await liveStatus(); } catch (e) { _live.status = { running: '실시간판 창이 닫혔는지 확인해 주세요' }; }
+            try { await liveQuotes(); } catch (e) { /* 다음 10초에 다시 */ }
+            _live.busy = false;
+            liveBadge();
+        }
+        function liveOpenFund() {
+            const t = document.getElementById('modal-ticker').textContent.trim();
+            if (t) window.open('/fund?code=' + t, '_blank');
+        }
+        if (LIVE_MODE) {
+            document.getElementById('modal-fund').style.display = '';
+            const startLive = () => { if (!dataLoaded) return setTimeout(startLive, 500); liveTick(); setInterval(liveTick, 10000); };
+            startLive();
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) liveTick(); });
+        }
         initApp();
     </script>
 </body>

@@ -163,6 +163,7 @@ jobs:
             cp "$CD/chart_data.json" data/chart_data.json
             [ -f "$CD/my_candle_bars.json" ] && cp "$CD/my_candle_bars.json" data/ || true
             [ -d "$CD/bars" ] && cp -r "$CD/bars" data/bars || true
+            [ -d "$CD/cache" ] && cp -r "$CD/cache" data/_pc_cache || true      # PC 실시간판용 저장본 (그대로 다시 게시)
             echo "✅ chart_data.json $(du -h data/chart_data.json | cut -f1), bars $(ls data/bars 2>/dev/null | wc -l)종목"
           else
             echo "::warning::chart-data 브랜치 없음 — 패치 대상 차트 데이터 없이 진행"
@@ -193,6 +194,7 @@ jobs:
           cp data/chart_data.json "$TMP/"
           [ -f data/my_candle_bars.json ] && cp data/my_candle_bars.json "$TMP/"   # 반전 캔들 화면용 일·주·월봉 (~7MB)
           [ -d data/bars ] && cp -r data/bars "$TMP/bars"                           # 종목 창 3분할·일·주·월봉 차트 자료
+          [ -d data/_pc_cache ] && cp -r data/_pc_cache "$TMP/cache"
           cd "$TMP"
           git init -q
           git checkout -q -b chart-data

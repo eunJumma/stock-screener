@@ -64,3 +64,7 @@ my_scanners/themes.json
 my_scanners/candle_theme_map2.json
 my_scanners/alerts_sent.json
 data/bars/
+my_scanners/theme_map.json
+my_scanners/pick_result.html
+my_scanners/pick_charts/
+data/_pc_cache/

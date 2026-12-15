@@ -38,7 +38,14 @@ def save(fname, obj):
     tmp = os.path.join(DATA, fname + ".tmp")
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
-    os.replace(tmp, os.path.join(DATA, fname))
+    for i in range(20):                       # PC 실시간판: 화면이 그 파일을 읽는 순간에는 윈도우가 바꾸기를 막아서 잠깐 기다렸다 다시
+        try:
+            os.replace(tmp, os.path.join(DATA, fname))
+            break
+        except PermissionError:
+            if i == 19:
+                raise
+            time.sleep(0.3)
     print(f"  저장: data/{fname} ({os.path.getsize(os.path.join(DATA, fname)) / 1e6:.1f}MB)", flush=True)
 
 
@@ -104,12 +111,13 @@ CANDLE_DEFAULT = {"tf": "주봉", "which": "now", "tol": 2, "look": 10, "drop": 
                   "ihup": 0, "ihin": 1, "rn": 5, "mc": 3000, "pats": [], "ma": 0, "man": 2}
 
 
-def run_candle():
-    m = load("candle_scan")
+def run_candle(m=None, refresh=False):
+    """refresh=True (PC 실시간판, 두 번째부터): 원래 스캐너의 '새로고침'처럼 오늘 일봉만 새로 받아 마지막 캔들을 고침"""
+    m = m or load("candle_scan")
     import candle_logic as L
     n = CANDLE_DEFAULT["n"]
-    print(f"[반전 캔들] 거래대금 상위 {n}종목 일봉·주봉·월봉 받는 중", flush=True)
-    d = m.수집(n)
+    print(f"[반전 캔들] 거래대금 상위 {n}종목 일봉·주봉·월봉 {'새로고침' if refresh else '받는 중'}", flush=True)
+    d = m.새로고침(n) if refresh else m.수집(n)
     stocks = d["종목"]
     err = [s for s in stocks if s.get("오류")]
     if len(err) > len(stocks) * 0.3:
@@ -158,7 +166,26 @@ def run_swing():
     import pandas as pd
     fdr = m.fdr
     print("[스윙존] 종목 목록 받는 중", flush=True)
-    L = fdr.StockListing("KRX")
+    try:
+        L = fdr.StockListing("KRX")
+    except Exception as e:
+        # FinanceDataReader 의 KRX 목록은 '오늘 날짜' 저장 파일을 읽는데, 장중에는 그 파일이 아직 없어 404가 남
+        # (2026-12-15 11시 확인) → 같은 조건의 목록을 네이버 시가총액 순위(주식만, ETF 제외)로 만듦
+        print(f"  KRX 종목 목록을 못 받음({e}) → 네이버 시가총액 순위로 대신", flush=True)
+        import requests
+        recs = []
+        for mk in ("KOSPI", "KOSDAQ"):
+            for p in range(1, 80):
+                st = requests.get(f"https://m.stock.naver.com/api/stocks/marketValue/{mk}",
+                                  params={"page": p, "pageSize": 100}, headers={"User-Agent": "Mozilla/5.0"},
+                                  timeout=15).json().get("stocks") or []
+                for x in st:
+                    if x.get("stockEndType") == "stock":
+                        recs.append({"Code": x["itemCode"], "Name": x["stockName"], "Market": mk,
+                                     "Marcap": float(str(x["marketValue"]).replace(",", "")) * 1e8, "Stocks": 1})
+                if len(st) < 100:
+                    break
+        L = pd.DataFrame(recs)
     L = L[L["Market"].isin(["KOSPI", "KOSDAQ", "KOSDAQ GLOBAL"])]
     L = L[L["Code"].str.endswith("0")]
     L = L[~L["Name"].str.contains("스팩|리츠|ETN", na=False)]

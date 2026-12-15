@@ -164,6 +164,9 @@ jobs:
           cp data/chart_data.json "$TMP/"
           [ -f data/my_candle_bars.json ] && cp data/my_candle_bars.json "$TMP/"   # 반전 캔들 화면용 일·주·월봉 (~7MB)
           [ -d data/bars ] && cp -r data/bars "$TMP/bars"                           # 종목 창 3분할·일·주·월봉 차트 자료
+          # PC 실시간판이 처음 켤 때 받는 스캐너 저장본 (없으면 종목분석기 실적 검사를 처음부터 해서 오래 걸림)
+          mkdir -p "$TMP/cache"
+          for f in fundamentals.json ma_cache.json stocks_v3.json; do [ -f "my_scanners/$f" ] && cp "my_scanners/$f" "$TMP/cache/"; done
           cd "$TMP"
           git init -q
           git checkout -q -b chart-data
@@ -270,6 +273,7 @@ jobs:
             cp "$CD/chart_data.json" _site/data/chart_data.json
             [ -f "$CD/my_candle_bars.json" ] && cp "$CD/my_candle_bars.json" _site/data/ || echo "::warning::my_candle_bars.json 없음 — 반전 캔들 조건 바꿔 보기 화면이 비어 보임"
             [ -d "$CD/bars" ] && cp -r "$CD/bars" _site/data/bars || echo "::warning::bars 없음 — 종목 창 차트는 일봉만"
+            [ -d "$CD/cache" ] && cp -r "$CD/cache" _site/cache || echo "::warning::cache 없음 — PC 실시간판 첫 실행이 오래 걸릴 수 있음"
             echo "차트 자료: $(ls _site/data/bars 2>/dev/null | wc -l)종목"
             echo "✅ chart_data.json $(du -h _site/data/chart_data.json | cut -f1)"
           else
