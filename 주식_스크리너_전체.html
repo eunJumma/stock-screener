@@ -4096,7 +4096,8 @@
             };
             requestAnimationFrame(() => requestAnimationFrame(mark));
             chart.timeScale().subscribeVisibleLogicalRangeChange(mark);
-            chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, bars.length - MC_VIEW[tf]), to: bars.length - 1 + 3 });
+            const viewN = _mcMode === 'tri' ? 60 : MC_VIEW[tf];      // 3분할 비교는 처음에 60봉 (휠·드래그로 더 볼 수 있음)
+            chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, bars.length - viewN), to: bars.length - 1 + 3 });
             // 십자선: 시고저종·거래량
             const box = document.getElementById('mc-ohlc-' + tf);
             const idx = new Map(times.map((t, i) => [t, i]));
