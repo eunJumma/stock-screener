@@ -1,25 +1,9 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-14T21:25:55.999145",
-    "marketDate": "2026-12-14",
-    "totalCount": 1,
-    "screened_from": 1299
+    "lastUpdated": "2026-12-16T10:44:59.499569",
+    "marketDate": "2026-12-16",
+    "totalCount": 0,
+    "screened_from": 1288
   },
-  "data": [
-    {
-      "ticker": "0091L0",
-      "name": "엔키화이트햇",
-      "price": 72800,
-      "prev_close": 55100,
-      "limit_price": 71630,
-      "change_rate": 32.12,
-      "volume": 6216277,
-      "volume_ratio": 0.2,
-      "market_cap": 7716.0,
-      "per": null,
-      "pbr": 59.42,
-      "ma150": null,
-      "above_ma150": false
-    }
-  ]
+  "data": []
 }

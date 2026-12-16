@@ -1,10 +1,10 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-14T21:26:16+09:00",
+    "lastUpdated": "2026-12-16T10:45:20+09:00",
     "source": "fresh_history",
-    "totalCount": 7,
-    "dateCount": 1,
-    "latestDate": "2026-12-14"
+    "totalCount": 9,
+    "dateCount": 2,
+    "latestDate": "2026-12-16"
   },
   "data": [
     {
@@ -90,6 +90,30 @@
       "market_cap": 1536,
       "first_seen_at": "2026-12-14T21:26:16+09:00",
       "last_seen_at": "2026-12-14T21:26:16+09:00"
+    },
+    {
+      "date": "2026-12-16",
+      "ticker": "008970",
+      "name": "KBI동양철관",
+      "price": 1366,
+      "change_rate": 21.31,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 1414,
+      "first_seen_at": "2026-12-16T10:45:20+09:00",
+      "last_seen_at": "2026-12-16T10:45:20+09:00"
+    },
+    {
+      "date": "2026-12-16",
+      "ticker": "000700",
+      "name": "유수홀딩스",
+      "price": 12830,
+      "change_rate": 20.58,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 3341,
+      "first_seen_at": "2026-12-16T10:45:20+09:00",
+      "last_seen_at": "2026-12-16T10:45:20+09:00"
     }
   ]
 }
