@@ -139,14 +139,28 @@ def fetch_if_newer(rel, dst):
     return "받음"
 
 
-def download_site():
+def site_refresher():
+    """켜 둔 동안에도 GitHub가 새로 판정한 자료(1번 스크리너·재무)를 10분마다 확인해서 받음"""
+    while True:
+        time.sleep(SITE_EVERY_SEC)
+        try:
+            download_site(quiet=True)
+        except Exception as e:
+            log("GitHub 자료 다시 확인 실패 (10분 뒤 다시):", e)
+
+
+def download_site(quiet=False):
     files = site_files()
-    log(f"GitHub 웹 화면 자료 확인 중 ({len(files)}개)")
+    if not quiet:
+        log(f"GitHub 웹 화면 자료 확인 중 ({len(files)}개)")
     with ThreadPoolExecutor(6) as ex:
         res = list(ex.map(lambda x: (x[0], fetch_if_newer(*x)), files))
     got = [r for r, s in res if s == "받음"]
     bad = [f"{r} {s}" for r, s in res if s not in ("받음", "같음") and not (s.startswith("없음") and r.startswith("data/"))]
-    log(f"  새로 받음 {len(got)}개 · 이미 최신 {len(res) - len(got) - len(bad)}개" + (f" · 못 받음 {len(bad)}개" if bad else ""))
+    if quiet and not got:
+        return
+    log(("GitHub 새 자료 " if quiet else "  ") + f"새로 받음 {len(got)}개 · 이미 최신 {len(res) - len(got) - len(bad)}개"
+        + (f" · 못 받음 {len(bad)}개" if bad else ""))
     for b in bad[:5]:
         log("   ", b)
 
@@ -154,6 +168,8 @@ def download_site():
 # ───────────────────────── 3. 내 스캐너 다시 판정 ─────────────────────────
 STATUS = {"started": "", "cycle": 0, "running": "", "market": False, "jobs": {}, "fund": "준비 중"}
 JOB_NAMES = {"ma": "월봉 이평 돌파", "candle": "반전 캔들", "swing": "스윙존", "analyzer": "종목분석기", "flow": "수급"}
+BIG_FILES = {"chart_data.json", "my_candle_bars.json", "financial_data.json"}   # 화면이 따로 읽는 큰 파일
+SITE_EVERY_SEC = 600          # GitHub 웹 화면 자료(1번 스크리너·재무)를 다시 확인하는 간격(초)
 MY_FILES = ["my_analyzer.json", "my_candle.json", "my_ma.json", "my_swing.json", "my_flow.json", "my_amount.json"]
 
 
@@ -334,11 +350,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.json(FUND["P"].실시간시세(codes))
         if path == "/api/status":
             files = {}
-            for f in MY_FILES:
-                try:
-                    files[f] = os.stat(os.path.join(DATA, f)).st_mtime_ns
-                except OSError:
-                    pass
+            for f in os.listdir(DATA):
+                if f.endswith(".json") and f not in BIG_FILES:
+                    try:
+                        files[f] = os.stat(os.path.join(DATA, f)).st_mtime_ns
+                    except OSError:
+                        pass
             return self.json(dict(STATUS, files=files, live=LIVE_SEC, now=datetime.now(KST).strftime("%H:%M:%S")))
         m = re.fullmatch(r"/data/bars/([0-9A-Z]{6})\.json", path)
         if m:
@@ -407,6 +424,7 @@ def main():
         return
     threading.Thread(target=fund_prepare, daemon=True).start()
     threading.Thread(target=scanner_loop, daemon=True).start()
+    threading.Thread(target=site_refresher, daemon=True).start()
     url = f"http://127.0.0.1:{server.server_address[1]}/"
     log(f"화면 주소: {url}")
     log("내 스캐너를 지금 시세로 다시 판정하는 중 — 끝날 때마다 화면이 저절로 바뀌어요")

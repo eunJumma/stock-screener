@@ -6887,7 +6887,19 @@
                     DATA[key] = await (await fetch('data/' + f + '?v=' + st.files[f], { cache: 'no-store' })).json();
                 } catch (e) { /* 다음 번에 다시 */ }
             }
-            if (changed.length) liveRerender(true);
+            if (changed.length) {
+                // 1번 스크리너·재무 결과가 새로 오면: 홈 날짜를 바꾸고, 다른 화면은 다음에 열 때 새로 그림
+                const other = changed.filter(f => !/^my_/.test(f));
+                if (other.length) {
+                    const cur = liveActivePage();
+                    [...renderedPages].forEach(id => { if (id !== cur && !id.startsWith('my-')) renderedPages.delete(id); });
+                    try { renderHomeStatus(); } catch (e) {}
+                    if (!cur.startsWith('my-') && cur !== 'home' && pageRenderMap[cur]) {
+                        const y = window.scrollY; renderedPages.delete(cur); pageRenderMap[cur](); window.scrollTo(0, y);
+                    }
+                }
+                liveRerender(true);
+            }
         }
         async function liveQuotes() {
             const codes = liveCodes();
