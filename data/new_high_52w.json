@@ -1,78 +1,78 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-16T11:53:15.572405",
+    "lastUpdated": "2026-12-17T02:54:14.279243",
     "marketDate": "2026-12-16",
     "totalCount": 4,
-    "screened_from": 1292
+    "screened_from": 1296
   },
   "data": [
     {
       "ticker": "051630",
       "name": "진양화학",
-      "price": 7590,
-      "change_rate": 4.26,
+      "price": 7550,
+      "change_rate": 3.71,
       "high_52w": 5920,
       "breakout_date": "2026-12-14",
       "days_since": 2,
-      "above_high_percent": 28.21,
+      "above_high_percent": 27.53,
       "volume_ratio": 1.5,
-      "vs_breakout_close": 15.0,
+      "vs_breakout_close": 14.39,
       "predicted_gain": 23.2,
       "success_probability": 61.1,
       "ai_score": 63.6,
-      "market_cap": 1605,
-      "updated_at": "2026-12-16T11:53:15.570404"
+      "market_cap": 1601,
+      "updated_at": "2026-12-17T02:54:14.277373"
     },
     {
       "ticker": "000700",
       "name": "유수홀딩스",
-      "price": 12835,
-      "change_rate": 20.63,
+      "price": 12830,
+      "change_rate": 20.58,
       "high_52w": 7200,
       "breakout_date": "2026-12-14",
       "days_since": 2,
-      "above_high_percent": 78.26,
+      "above_high_percent": 78.19,
       "volume_ratio": 3.0,
-      "vs_breakout_close": 56.72,
+      "vs_breakout_close": 56.65,
       "predicted_gain": 15.9,
       "success_probability": 50.4,
       "ai_score": 49.6,
-      "market_cap": 3342,
-      "updated_at": "2026-12-16T11:53:15.571072"
+      "market_cap": 3341,
+      "updated_at": "2026-12-17T02:54:14.277984"
     },
     {
       "ticker": "052460",
       "name": "아이크래프트",
-      "price": 8960,
-      "change_rate": 2.63,
+      "price": 8920,
+      "change_rate": 2.18,
       "high_52w": 8610,
       "breakout_date": "2026-12-14",
       "days_since": 2,
-      "above_high_percent": 4.07,
+      "above_high_percent": 3.6,
       "volume_ratio": 1.5,
-      "vs_breakout_close": 1.7,
+      "vs_breakout_close": 1.25,
       "predicted_gain": 18.6,
       "success_probability": 47.8,
       "ai_score": 50.2,
-      "market_cap": 1219,
-      "updated_at": "2026-12-16T11:53:15.571580"
+      "market_cap": 1214,
+      "updated_at": "2026-12-17T02:54:14.278467"
     },
     {
       "ticker": "041520",
       "name": "이엘씨",
-      "price": 14310,
-      "change_rate": -0.62,
+      "price": 14420,
+      "change_rate": 0.14,
       "high_52w": 13900,
       "breakout_date": "2026-12-14",
       "days_since": 2,
-      "above_high_percent": 2.95,
+      "above_high_percent": 3.74,
       "volume_ratio": 3.2,
-      "vs_breakout_close": 1.63,
+      "vs_breakout_close": 2.41,
       "predicted_gain": 14.4,
       "success_probability": 33.3,
       "ai_score": 36.3,
-      "market_cap": 1727,
-      "updated_at": "2026-12-16T11:53:15.572068"
+      "market_cap": 1758,
+      "updated_at": "2026-12-17T02:54:14.278906"
     }
   ]
 }

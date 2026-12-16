@@ -1,9 +1,25 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-16T11:53:09.106839",
+    "lastUpdated": "2026-12-17T02:54:08.125455",
     "marketDate": "2026-12-16",
-    "totalCount": 0,
-    "screened_from": 1292
+    "totalCount": 1,
+    "screened_from": 1296
   },
-  "data": []
+  "data": [
+    {
+      "ticker": "008970",
+      "name": "KBI동양철관",
+      "price": 1461,
+      "prev_close": 1126,
+      "limit_price": 1464,
+      "change_rate": 29.75,
+      "volume": 52761602,
+      "volume_ratio": 54.9,
+      "market_cap": 1516.0,
+      "per": 31.2,
+      "pbr": 0.79,
+      "ma150": 1217,
+      "above_ma150": true
+    }
+  ]
 }

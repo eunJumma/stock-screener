@@ -1,48 +1,29 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-16T11:53:16.422089",
+    "lastUpdated": "2026-12-17T02:54:16.068431",
     "marketDate": "2026-12-16",
-    "totalCount": 2,
-    "screened_from": 1292
+    "totalCount": 1,
+    "screened_from": 1296
   },
   "data": [
     {
       "ticker": "013990",
       "name": "아가방컴퍼니",
-      "price": 5300,
-      "change_rate": 0.0,
+      "price": 5290,
+      "change_rate": -0.19,
       "breakout_date": "2026-12-07",
       "days_since_breakout": 7,
       "breakout_price": 5300,
-      "breakout_pct": 0.0,
-      "gain_since_breakout": -5.36,
+      "breakout_pct": -0.19,
+      "gain_since_breakout": -5.54,
       "volume_ratio": 101.3,
       "ma150": 4566,
       "above_ma150": true,
-      "market_cap": 1743,
+      "market_cap": 1740,
       "success_prob": 30.2,
       "predicted_gain": 20.2,
       "ai_score": 39.3,
-      "updated_at": "2026-12-16T11:53:13.700822"
-    },
-    {
-      "ticker": "267980",
-      "name": "매일유업",
-      "price": 35000,
-      "change_rate": -0.99,
-      "breakout_date": "2026-12-08",
-      "days_since_breakout": 6,
-      "breakout_price": 35500,
-      "breakout_pct": -1.41,
-      "gain_since_breakout": -4.37,
-      "volume_ratio": 5.3,
-      "ma150": 34042,
-      "above_ma150": true,
-      "market_cap": 2682,
-      "success_prob": 16.0,
-      "predicted_gain": 13.1,
-      "ai_score": 23.0,
-      "updated_at": "2026-12-16T11:53:12.629641"
+      "updated_at": "2026-12-17T02:54:12.895214"
     }
   ]
 }

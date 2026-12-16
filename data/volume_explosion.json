@@ -1,70 +1,130 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-16T11:53:08.680670",
+    "lastUpdated": "2026-12-17T02:54:07.725118",
     "marketDate": "2026-12-16",
-    "totalCount": 5,
-    "screened_from": 1292
+    "totalCount": 10,
+    "screened_from": 1296
   },
   "data": [
     {
-      "ticker": "000700",
-      "name": "유수홀딩스",
-      "price": 12835,
-      "change_rate": 20.63,
-      "volume_ratio": 98.8,
-      "volume_rank": 1,
-      "ma150": 6219,
-      "above_ma150": true,
-      "market_cap": 3342,
-      "updated_at": "2026-12-16T11:53:08.568771"
-    },
-    {
       "ticker": "053580",
       "name": "웹케시",
-      "price": 9860,
-      "change_rate": 16.55,
-      "volume_ratio": 80.9,
-      "volume_rank": 2,
-      "ma150": 6771,
+      "price": 9680,
+      "change_rate": 14.42,
+      "volume_ratio": 124.3,
+      "volume_rank": 1,
+      "ma150": 6770,
       "above_ma150": true,
-      "market_cap": 1271,
-      "updated_at": "2026-12-16T11:53:08.650484"
+      "market_cap": 1254,
+      "updated_at": "2026-12-17T02:54:07.688938"
+    },
+    {
+      "ticker": "000700",
+      "name": "유수홀딩스",
+      "price": 12830,
+      "change_rate": 20.58,
+      "volume_ratio": 117.0,
+      "volume_rank": 2,
+      "ma150": 6219,
+      "above_ma150": true,
+      "market_cap": 3341,
+      "updated_at": "2026-12-17T02:54:07.618738"
     },
     {
       "ticker": "032620",
       "name": "GC메디아이",
-      "price": 3735,
-      "change_rate": 16.72,
-      "volume_ratio": 50.2,
+      "price": 3630,
+      "change_rate": 13.44,
+      "volume_ratio": 77.9,
       "volume_rank": 3,
-      "ma150": 3065,
+      "ma150": 3064,
       "above_ma150": true,
-      "market_cap": 1947,
-      "updated_at": "2026-12-16T11:53:08.606969"
+      "market_cap": 1895,
+      "updated_at": "2026-12-17T02:54:07.650527"
+    },
+    {
+      "ticker": "118990",
+      "name": "모트렉스",
+      "price": 6540,
+      "change_rate": 12.76,
+      "volume_ratio": 71.5,
+      "volume_rank": 4,
+      "ma150": 6035,
+      "above_ma150": true,
+      "market_cap": 1605,
+      "updated_at": "2026-12-17T02:54:07.663975"
     },
     {
       "ticker": "054450",
       "name": "텔레칩스",
-      "price": 9110,
-      "change_rate": 14.88,
-      "volume_ratio": 41.5,
-      "volume_rank": 4,
+      "price": 9090,
+      "change_rate": 14.63,
+      "volume_ratio": 52.5,
+      "volume_rank": 5,
       "ma150": 10107,
       "above_ma150": false,
-      "market_cap": 1383,
-      "updated_at": "2026-12-16T11:53:08.643840"
+      "market_cap": 1377,
+      "updated_at": "2026-12-17T02:54:07.676470"
     },
     {
       "ticker": "008970",
       "name": "KBI동양철관",
-      "price": 1286,
-      "change_rate": 14.21,
-      "volume_ratio": 10.8,
-      "volume_rank": 5,
-      "ma150": 1216,
+      "price": 1461,
+      "change_rate": 29.75,
+      "volume_ratio": 26.5,
+      "volume_rank": 6,
+      "ma150": 1217,
       "above_ma150": true,
-      "market_cap": 1341,
-      "updated_at": "2026-12-16T11:53:08.646037"
+      "market_cap": 1516,
+      "updated_at": "2026-12-17T02:54:07.668386"
+    },
+    {
+      "ticker": "002710",
+      "name": "TCC스틸",
+      "price": 11750,
+      "change_rate": 15.99,
+      "volume_ratio": 7.8,
+      "volume_rank": 7,
+      "ma150": 11289,
+      "above_ma150": true,
+      "market_cap": 3080,
+      "updated_at": "2026-12-17T02:54:07.622978"
+    },
+    {
+      "ticker": "448900",
+      "name": "한국피아이엠",
+      "price": 97200,
+      "change_rate": 12.5,
+      "volume_ratio": 7.6,
+      "volume_rank": 8,
+      "ma150": 60267,
+      "above_ma150": true,
+      "market_cap": 5904,
+      "updated_at": "2026-12-17T02:54:07.590912"
+    },
+    {
+      "ticker": "036540",
+      "name": "SFA반도체",
+      "price": 9850,
+      "change_rate": 17.82,
+      "volume_ratio": 3.9,
+      "volume_rank": 9,
+      "ma150": 7499,
+      "above_ma150": true,
+      "market_cap": 16199,
+      "updated_at": "2026-12-17T02:54:07.567877"
+    },
+    {
+      "ticker": "025560",
+      "name": "미래산업",
+      "price": 6200,
+      "change_rate": 16.76,
+      "volume_ratio": 2.8,
+      "volume_rank": 10,
+      "ma150": 7010,
+      "above_ma150": false,
+      "market_cap": 1722,
+      "updated_at": "2026-12-17T02:54:07.657934"
     }
   ]
 }
