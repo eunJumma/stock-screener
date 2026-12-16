@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-17T02:54:16.069352",
+    "lastUpdated": "2026-12-17T04:12:30.965863",
     "marketDate": "2026-12-16",
     "totalCount": 8,
     "screened_from": 1296
@@ -19,10 +19,10 @@
       "ma150": 22150,
       "above_ma150": true,
       "market_cap": 2708,
-      "success_prob": 70.6,
-      "predicted_gain": 14.9,
-      "ai_score": 62.8,
-      "updated_at": "2026-12-17T02:54:11.652734"
+      "success_prob": 58.7,
+      "predicted_gain": 19.8,
+      "ai_score": 58.8,
+      "updated_at": "2026-12-17T04:12:23.506105"
     },
     {
       "ticker": "013990",
@@ -37,10 +37,10 @@
       "ma150": 4566,
       "above_ma150": true,
       "market_cap": 1740,
-      "success_prob": 30.2,
-      "predicted_gain": 20.2,
-      "ai_score": 39.3,
-      "updated_at": "2026-12-17T02:54:12.890205"
+      "success_prob": 28.7,
+      "predicted_gain": 23.6,
+      "ai_score": 41.4,
+      "updated_at": "2026-12-17T04:12:26.630723"
     },
     {
       "ticker": "092730",
@@ -58,7 +58,7 @@
       "success_prob": 21.4,
       "predicted_gain": 13.5,
       "ai_score": 27.1,
-      "updated_at": "2026-12-17T02:54:10.426164"
+      "updated_at": "2026-12-17T04:12:22.547327"
     },
     {
       "ticker": "022100",
@@ -76,7 +76,7 @@
       "success_prob": 8.2,
       "predicted_gain": 17.6,
       "ai_score": 21.6,
-      "updated_at": "2026-12-17T02:54:16.068879",
+      "updated_at": "2026-12-17T04:12:30.960617",
       "vs_breakout_close": 4.07
     },
     {
@@ -95,7 +95,7 @@
       "success_prob": 6.6,
       "predicted_gain": 10.5,
       "ai_score": 14.1,
-      "updated_at": "2026-12-17T02:54:06.935457"
+      "updated_at": "2026-12-17T04:12:16.965751"
     },
     {
       "ticker": "352090",
@@ -113,7 +113,7 @@
       "success_prob": 7.0,
       "predicted_gain": 9.1,
       "ai_score": 13.0,
-      "updated_at": "2026-12-17T02:54:15.931488"
+      "updated_at": "2026-12-17T04:12:30.765385"
     },
     {
       "ticker": "267290",
@@ -131,7 +131,7 @@
       "success_prob": 2.3,
       "predicted_gain": 9.3,
       "ai_score": 10.0,
-      "updated_at": "2026-12-17T02:54:14.592217"
+      "updated_at": "2026-12-17T04:12:28.727776"
     },
     {
       "ticker": "035000",
@@ -149,7 +149,7 @@
       "success_prob": 0.3,
       "predicted_gain": 8.7,
       "ai_score": 8.0,
-      "updated_at": "2026-12-17T02:54:15.879052"
+      "updated_at": "2026-12-17T04:12:30.689717"
     }
   ]
 }
