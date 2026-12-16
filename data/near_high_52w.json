@@ -1,36 +1,36 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-16T10:45:05.466938",
+    "lastUpdated": "2026-12-16T11:53:14.669296",
     "marketDate": "2026-12-16",
     "totalCount": 6,
-    "screened_from": 1288
+    "screened_from": 1292
   },
   "data": [
     {
       "ticker": "089600",
       "name": "KT나스미디어",
-      "price": 13790,
-      "change_rate": -0.22,
+      "price": 13840,
+      "change_rate": 0.14,
       "high_52w": 14100,
-      "percent_from_high": -2.2,
+      "percent_from_high": -1.84,
       "high_52w_date": "2026-02-19",
       "entry_date": "2026-12-16",
       "status": "active",
       "days_since": 0,
-      "volume_ratio": 0.2,
-      "predicted_gain": 12.5,
-      "breakout_probability": 49.8,
-      "ai_score": 46.1,
-      "market_cap": 1573,
-      "updated_at": "2026-12-16T10:45:05.338681"
+      "volume_ratio": 0.4,
+      "predicted_gain": 12.9,
+      "breakout_probability": 53.1,
+      "ai_score": 48.7,
+      "market_cap": 1575,
+      "updated_at": "2026-12-16T11:53:14.571346"
     },
     {
       "ticker": "030190",
       "name": "NICE평가정보",
-      "price": 17810,
-      "change_rate": -0.22,
+      "price": 17980,
+      "change_rate": 0.73,
       "high_52w": 18500,
-      "percent_from_high": -3.73,
+      "percent_from_high": -2.81,
       "high_52w_date": "2025-12-16",
       "entry_date": "2026-12-14",
       "status": "active",
@@ -39,9 +39,27 @@
       "predicted_gain": 15.3,
       "breakout_probability": 58.4,
       "ai_score": 54.7,
-      "market_cap": 10383,
-      "updated_at": "2026-12-16T10:45:05.461787",
-      "above_high_percent": -3.73
+      "market_cap": 10488,
+      "updated_at": "2026-12-16T11:53:14.668084",
+      "above_high_percent": -2.81
+    },
+    {
+      "ticker": "280360",
+      "name": "롯데웰푸드",
+      "price": 149250,
+      "change_rate": 1.6,
+      "high_52w": 155000,
+      "percent_from_high": -3.71,
+      "high_52w_date": "2026-08-31",
+      "entry_date": "2026-12-16",
+      "status": "active",
+      "days_since": 0,
+      "volume_ratio": 0.2,
+      "predicted_gain": 15.1,
+      "breakout_probability": 46.8,
+      "ai_score": 46.3,
+      "market_cap": 13742,
+      "updated_at": "2026-12-16T11:53:14.373062"
     },
     {
       "ticker": "020560",
@@ -55,37 +73,19 @@
       "status": "active",
       "days_since": 0,
       "volume_ratio": 0.0,
-      "predicted_gain": 13.8,
-      "breakout_probability": 38.3,
-      "ai_score": 39.2,
+      "predicted_gain": 14.0,
+      "breakout_probability": 38.7,
+      "ai_score": 39.7,
       "market_cap": 17612,
-      "updated_at": "2026-12-16T10:45:05.083826"
-    },
-    {
-      "ticker": "280360",
-      "name": "롯데웰푸드",
-      "price": 147400,
-      "change_rate": 0.34,
-      "high_52w": 155000,
-      "percent_from_high": -4.9,
-      "high_52w_date": "2026-08-31",
-      "entry_date": "2026-12-16",
-      "status": "active",
-      "days_since": 0,
-      "volume_ratio": 0.1,
-      "predicted_gain": 14.5,
-      "breakout_probability": 37.6,
-      "ai_score": 39.4,
-      "market_cap": 13595,
-      "updated_at": "2026-12-16T10:45:05.099599"
+      "updated_at": "2026-12-16T11:53:14.361649"
     },
     {
       "ticker": "453340",
       "name": "현대그린푸드",
-      "price": 20150,
-      "change_rate": -1.23,
+      "price": 20300,
+      "change_rate": -0.49,
       "high_52w": 21500,
-      "percent_from_high": -6.28,
+      "percent_from_high": -5.58,
       "high_52w_date": "2026-11-20",
       "entry_date": "2026-12-14",
       "status": "dropped",
@@ -95,16 +95,16 @@
       "breakout_probability": 41.4,
       "ai_score": 41.0,
       "market_cap": 6424,
-      "updated_at": "2026-12-16T10:45:05.464147",
-      "above_high_percent": -6.28
+      "updated_at": "2026-12-16T11:53:14.668595",
+      "above_high_percent": -5.58
     },
     {
       "ticker": "094840",
       "name": "슈프리마에이치큐",
-      "price": 14610,
-      "change_rate": -0.27,
+      "price": 14570,
+      "change_rate": -0.55,
       "high_52w": 15600,
-      "percent_from_high": -6.35,
+      "percent_from_high": -6.6,
       "high_52w_date": "2026-07-31",
       "entry_date": "2026-12-14",
       "status": "dropped",
@@ -113,9 +113,9 @@
       "predicted_gain": 23.3,
       "breakout_probability": 56.0,
       "ai_score": 60.2,
-      "market_cap": 1433,
-      "updated_at": "2026-12-16T10:45:05.464750",
-      "above_high_percent": -6.35
+      "market_cap": 1429,
+      "updated_at": "2026-12-16T11:53:14.668978",
+      "above_high_percent": -6.6
     }
   ]
 }

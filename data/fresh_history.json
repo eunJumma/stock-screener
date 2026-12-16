@@ -1,8 +1,8 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-16T10:45:20+09:00",
+    "lastUpdated": "2026-12-16T11:53:27+09:00",
     "source": "fresh_history",
-    "totalCount": 9,
+    "totalCount": 10,
     "dateCount": 2,
     "latestDate": "2026-12-16"
   },
@@ -93,27 +93,39 @@
     },
     {
       "date": "2026-12-16",
-      "ticker": "008970",
-      "name": "KBI동양철관",
-      "price": 1366,
-      "change_rate": 21.31,
+      "ticker": "000700",
+      "name": "유수홀딩스",
+      "price": 12835,
+      "change_rate": 20.63,
       "source": "거래량 폭발",
       "resistance": null,
-      "market_cap": 1414,
+      "market_cap": 3342,
       "first_seen_at": "2026-12-16T10:45:20+09:00",
-      "last_seen_at": "2026-12-16T10:45:20+09:00"
+      "last_seen_at": "2026-12-16T11:53:27+09:00"
     },
     {
       "date": "2026-12-16",
-      "ticker": "000700",
-      "name": "유수홀딩스",
-      "price": 12830,
-      "change_rate": 20.58,
+      "ticker": "032620",
+      "name": "GC메디아이",
+      "price": 3735,
+      "change_rate": 16.72,
       "source": "거래량 폭발",
       "resistance": null,
-      "market_cap": 3341,
-      "first_seen_at": "2026-12-16T10:45:20+09:00",
-      "last_seen_at": "2026-12-16T10:45:20+09:00"
+      "market_cap": 1947,
+      "first_seen_at": "2026-12-16T11:53:27+09:00",
+      "last_seen_at": "2026-12-16T11:53:27+09:00"
+    },
+    {
+      "date": "2026-12-16",
+      "ticker": "053580",
+      "name": "웹케시",
+      "price": 9860,
+      "change_rate": 16.55,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 1271,
+      "first_seen_at": "2026-12-16T11:53:27+09:00",
+      "last_seen_at": "2026-12-16T11:53:27+09:00"
     }
   ]
 }
