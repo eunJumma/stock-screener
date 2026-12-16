@@ -198,6 +198,29 @@ def _parse_krx_number(val: str) -> float:
         return 0.0
 
 
+def _naver_listing(market: str) -> pd.DataFrame:
+    """네이버 모바일 시가총액 순위 → FDR StockListing 과 같은 열(Code·Name·Close·Marcap(원)·시장구분)"""
+    import time as _time
+    headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'}
+    rows, page = [], 1
+    while page < 80:
+        resp = requests.get(f'https://m.stock.naver.com/api/stocks/marketValue/{market}',
+                            params={'page': page, 'pageSize': 100}, headers=headers, timeout=15)
+        resp.raise_for_status()
+        stocks = resp.json().get('stocks') or []
+        for x in stocks:
+            if x.get('stockEndType') != 'stock':
+                continue
+            rows.append({'Code': str(x['itemCode']).zfill(6), 'Name': x['stockName'], '시장구분': market,
+                         'Close': float(str(x.get('closePrice', '0')).replace(',', '') or 0),
+                         'Marcap': float(str(x.get('marketValue', '0')).replace(',', '') or 0) * 1e8})
+        if len(stocks) < 100:
+            break
+        page += 1
+        _time.sleep(0.2)
+    return pd.DataFrame(rows)
+
+
 def get_stock_master(market: str = 'ALL') -> pd.DataFrame:
     """
     전 종목 마스터 데이터를 수집합니다.
@@ -320,10 +343,19 @@ def get_stock_master(market: str = 'ALL') -> pd.DataFrame:
                 time.sleep(delay)
             raise RuntimeError(f"fdr.StockListing('{mkt}') 실패")
 
-        kospi = _fetch_fdr('KOSPI')
-        kospi['시장구분'] = 'KOSPI'
-        kosdaq = _fetch_fdr('KOSDAQ')
-        kosdaq['시장구분'] = 'KOSDAQ'
+        try:
+            kospi = _fetch_fdr('KOSPI')
+            kospi['시장구분'] = 'KOSPI'
+            kosdaq = _fetch_fdr('KOSDAQ')
+            kosdaq['시장구분'] = 'KOSDAQ'
+        except RuntimeError as e:
+            # FDR 목록은 '오늘 날짜' 저장 파일을 읽는데, 그 파일이 아직 없으면 404 (2026-12-15 17:25 실행에서 확인)
+            # → 4차: 네이버 시가총액 순위 (주식만, ETF·ETN 제외)
+            print(f"  {e} → 네이버 시가총액 순위로 재시도...")
+            kospi, kosdaq = _naver_listing('KOSPI'), _naver_listing('KOSDAQ')
+            if len(kospi) + len(kosdaq) < 1000:
+                raise RuntimeError(f"네이버 종목 목록도 부족 ({len(kospi) + len(kosdaq)}개)")
+            print(f"  네이버 목록 성공: {len(kospi) + len(kosdaq)}개 종목")
         fdr_df = pd.concat([kospi, kosdaq], ignore_index=True)
         fdr_df = fdr_df.rename(columns={'Code': '종목코드', 'Name': '종목명', 'Close': '종가'})
         if 'Marcap' in fdr_df.columns:

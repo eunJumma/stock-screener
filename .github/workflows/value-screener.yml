@@ -18,8 +18,10 @@ name: Daily Quant Screeners
 
 on:
   # 매일 평일 20:00 KST (UTC 11:00)
+  # + 예비 22:30 KST: 예약 실행이 빠지거나 실패했을 때 (오늘 이미 끝났으면 today-check가 바로 끝냄)
   schedule:
     - cron: '0 11 * * 1-5'  # 평일 20:00 KST
+    - cron: '30 13 * * 1-5' # 평일 22:30 KST (예비)
 
   # 수동 실행 가능
   workflow_dispatch:
@@ -39,10 +41,27 @@ env:
   PYTHON_VERSION: '3.11'
 
 jobs:
+  today-check:
+    name: 🔎 오늘 이미 받았는지 확인
+    runs-on: ubuntu-24.04
+    if: github.event_name == 'schedule'
+    outputs:
+      done: ${{ steps.c.outputs.done }}
+    steps:
+      - id: c
+        run: |
+          last=$(curl -fsSL "https://eunjumma.github.io/stock-screener/data/value_stocks.json?t=$(date +%s)" \
+                 | python3 -c "import sys,json;print(json.load(sys.stdin)['meta'].get('updated_at',''))" || echo "")
+          today=$(TZ=Asia/Seoul date +%F)
+          echo "웹의 마지막 재무 갱신: $last / 오늘: $today"
+          if [[ "$last" == "$today"* ]]; then echo "done=true" >> "$GITHUB_OUTPUT"; echo "오늘 이미 받음 → 건너뜀"; else echo "done=false" >> "$GITHUB_OUTPUT"; fi
+
   run-quant-screeners:
     name: 📊 퀀트 스크리너 통합 실행
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    needs: today-check
+    if: always() && needs.today-check.outputs.done != 'true'
 
     steps:
       - name: 📥 저장소 체크아웃

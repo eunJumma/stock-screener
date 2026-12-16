@@ -12,9 +12,14 @@
 name: Daily Data Update & Deploy
 
 on:
-  # 평일 15:45 KST (= 06:45 UTC) — GitHub 사정으로 보통 몇 분~수십 분 늦게 시작
+  # 평일 15:45 KST (= 06:45 UTC) + 예비 17:20·19:20·21:20 KST
+  # GitHub 예약 실행은 늦거나 아예 빠질 수 있음 (2026-12-15 15:45 실행이 빠짐).
+  # 예비 시각에는 'today-check'가 오늘 장 마감 후 결과가 이미 웹에 있으면 바로 끝냄.
   schedule:
     - cron: '45 6 * * 1-5'
+    - cron: '20 8 * * 1-5'
+    - cron: '20 10 * * 1-5'
+    - cron: '20 12 * * 1-5'
 
   # main 브랜치에 푸시 시 배포
   push:
@@ -64,6 +69,22 @@ env:
   PYTHONUNBUFFERED: '1'
 
 jobs:
+  # 예약 실행일 때만: 오늘(KST) 15:30 이후 수집한 결과가 이미 웹에 있으면 done=true
+  today-check:
+    name: 🔎 오늘 이미 받았는지 확인
+    runs-on: ubuntu-24.04
+    if: github.event_name == 'schedule'
+    outputs:
+      done: ${{ steps.c.outputs.done }}
+    steps:
+      - id: c
+        run: |
+          last=$(curl -fsSL "https://eunjumma.github.io/stock-screener/data/my_candle.json?t=$(date +%s)" \
+                 | python3 -c "import sys,json;print(json.load(sys.stdin)['meta'].get('lastUpdated',''))" || echo "")
+          today=$(TZ=Asia/Seoul date +%F)
+          echo "웹의 마지막 수집: $last / 오늘: $today"
+          if [[ "$last" == "$today"* && "${last:11:5}" > "15:29" ]]; then echo "done=true" >> "$GITHUB_OUTPUT"; echo "오늘 이미 받음 → 건너뜀"; else echo "done=false" >> "$GITHUB_OUTPUT"; fi
+
   # =========================================================================
   # Job 1: 데이터 수집 (스케줄 또는 수동 실행 시)
   # =========================================================================
@@ -71,8 +92,9 @@ jobs:
     name: 📊 데이터 수집
     runs-on: ubuntu-24.04
     timeout-minutes: 150
-    # push 이벤트가 아닐 때만 실행 (또는 수동으로 skip 선택 시 건너뜀)
-    if: github.event_name != 'push' && github.event.inputs.skip_data_collection != 'true'
+    needs: today-check
+    # push 이벤트가 아닐 때만 실행 (또는 수동으로 skip 선택 시 건너뜀, 예약 실행인데 오늘 이미 받았으면 건너뜀)
+    if: always() && github.event_name != 'push' && github.event.inputs.skip_data_collection != 'true' && needs.today-check.outputs.done != 'true'
 
     outputs:
       has_changes: ${{ steps.check_changes.outputs.has_changes }}
@@ -235,9 +257,9 @@ jobs:
     name: 🚀 GitHub Pages 배포
     runs-on: ubuntu-24.04
     timeout-minutes: 15  # 2026-10 github-pages 환경 대기로 4일 정체된 적 있음
-    needs: [collect-data]
+    needs: [today-check, collect-data]
     # collect-data가 성공하거나 스킵된 경우, 또는 push 이벤트인 경우 실행
-    if: always() && (needs.collect-data.result == 'success' || needs.collect-data.result == 'skipped' || github.event_name == 'push')
+    if: always() && needs.today-check.outputs.done != 'true' && (needs.collect-data.result == 'success' || needs.collect-data.result == 'skipped' || github.event_name == 'push')
 
     environment:
       name: github-pages
