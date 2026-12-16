@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-17T05:11:03.403029",
+    "lastUpdated": "2026-12-17T06:18:31.163164",
     "marketDate": "2026-12-16",
     "totalCount": 100,
     "screened_from": 1296
@@ -17,7 +17,7 @@
       "volume": 52761602,
       "volume_ratio": 55.4,
       "market_cap": 1516.0,
-      "per": 31.2,
+      "per": 34.0,
       "pbr": 0.79,
       "ma150": 1217,
       "above_ma150": true
@@ -418,7 +418,7 @@
       "volume_ratio": 3.7,
       "market_cap": 2189.0,
       "per": null,
-      "pbr": 15.89,
+      "pbr": 14.3,
       "ma150": null,
       "above_ma150": false
     },
@@ -498,7 +498,7 @@
       "volume_ratio": 0.5,
       "market_cap": 2524.0,
       "per": null,
-      "pbr": 16.48,
+      "pbr": 14.51,
       "ma150": null,
       "above_ma150": false
     },
@@ -577,7 +577,7 @@
       "volume": 190171,
       "volume_ratio": 5.3,
       "market_cap": 1001.0,
-      "per": 403.1,
+      "per": 390.2,
       "pbr": 1.77,
       "ma150": 11467,
       "above_ma150": true
@@ -690,7 +690,7 @@
       "volume_ratio": 1.9,
       "market_cap": 2022.0,
       "per": null,
-      "pbr": 2.05,
+      "pbr": 2.01,
       "ma150": null,
       "above_ma150": false
     },
@@ -785,7 +785,7 @@
       "volume": 25735407,
       "volume_ratio": 19.0,
       "market_cap": 1771.0,
-      "per": 274.8,
+      "per": 279.0,
       "pbr": 1.93,
       "ma150": 2362,
       "above_ma150": true
@@ -1089,7 +1089,7 @@
       "volume": 2148345,
       "volume_ratio": 1.3,
       "market_cap": 8846.0,
-      "per": 5.8,
+      "per": 5.5,
       "pbr": 2.87,
       "ma150": 5384,
       "above_ma150": true
@@ -1153,7 +1153,7 @@
       "volume": 1465053,
       "volume_ratio": 1.8,
       "market_cap": 3116.0,
-      "per": 215.9,
+      "per": 204.7,
       "pbr": 13.46,
       "ma150": 6517,
       "above_ma150": true
@@ -1329,7 +1329,7 @@
       "volume": 7985147,
       "volume_ratio": 11.3,
       "market_cap": 1771.0,
-      "per": 274.8,
+      "per": 279.0,
       "pbr": 1.93,
       "ma150": 2362,
       "above_ma150": true

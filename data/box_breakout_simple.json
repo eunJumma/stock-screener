@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-17T05:11:09.397879",
+    "lastUpdated": "2026-12-17T06:18:41.633914",
     "marketDate": "2026-12-16",
     "totalCount": 8,
     "screened_from": 1296
@@ -22,7 +22,7 @@
       "success_prob": 70.6,
       "predicted_gain": 14.9,
       "ai_score": 62.8,
-      "updated_at": "2026-12-17T05:11:05.155603"
+      "updated_at": "2026-12-17T06:18:34.768834"
     },
     {
       "ticker": "013990",
@@ -40,7 +40,7 @@
       "success_prob": 30.2,
       "predicted_gain": 20.2,
       "ai_score": 39.3,
-      "updated_at": "2026-12-17T05:11:06.641666"
+      "updated_at": "2026-12-17T06:18:36.726172"
     },
     {
       "ticker": "092730",
@@ -58,7 +58,7 @@
       "success_prob": 21.4,
       "predicted_gain": 13.5,
       "ai_score": 27.1,
-      "updated_at": "2026-12-17T05:11:04.199649"
+      "updated_at": "2026-12-17T06:18:32.760539"
     },
     {
       "ticker": "022100",
@@ -76,7 +76,7 @@
       "success_prob": 8.2,
       "predicted_gain": 17.6,
       "ai_score": 21.6,
-      "updated_at": "2026-12-17T05:11:09.397347",
+      "updated_at": "2026-12-17T06:18:41.629420",
       "vs_breakout_close": 4.07
     },
     {
@@ -95,7 +95,7 @@
       "success_prob": 6.6,
       "predicted_gain": 10.5,
       "ai_score": 14.1,
-      "updated_at": "2026-12-17T05:11:00.840117"
+      "updated_at": "2026-12-17T06:18:27.102949"
     },
     {
       "ticker": "352090",
@@ -113,7 +113,7 @@
       "success_prob": 7.0,
       "predicted_gain": 9.1,
       "ai_score": 13.0,
-      "updated_at": "2026-12-17T05:11:09.266504"
+      "updated_at": "2026-12-17T06:18:41.352717"
     },
     {
       "ticker": "267290",
@@ -131,7 +131,7 @@
       "success_prob": 2.3,
       "predicted_gain": 9.3,
       "ai_score": 10.0,
-      "updated_at": "2026-12-17T05:11:07.871979"
+      "updated_at": "2026-12-17T06:18:38.831647"
     },
     {
       "ticker": "035000",
@@ -149,7 +149,7 @@
       "success_prob": 0.3,
       "predicted_gain": 8.7,
       "ai_score": 8.0,
-      "updated_at": "2026-12-17T05:11:09.212871"
+      "updated_at": "2026-12-17T06:18:41.096805"
     }
   ]
 }

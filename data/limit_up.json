@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-17T05:11:02.089801",
+    "lastUpdated": "2026-12-17T06:18:29.421170",
     "marketDate": "2026-12-16",
     "totalCount": 1,
     "screened_from": 1296
@@ -16,7 +16,7 @@
       "volume": 52761602,
       "volume_ratio": 54.9,
       "market_cap": 1516.0,
-      "per": 31.2,
+      "per": 34.0,
       "pbr": 0.79,
       "ma150": 1217,
       "above_ma150": true

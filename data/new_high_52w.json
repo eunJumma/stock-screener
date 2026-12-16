@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-17T05:11:08.373272",
+    "lastUpdated": "2026-12-17T06:18:39.580320",
     "marketDate": "2026-12-16",
     "totalCount": 4,
     "screened_from": 1296
@@ -21,7 +21,7 @@
       "success_probability": 61.1,
       "ai_score": 63.6,
       "market_cap": 1601,
-      "updated_at": "2026-12-17T05:11:08.371389"
+      "updated_at": "2026-12-17T06:18:39.559158"
     },
     {
       "ticker": "000700",
@@ -38,7 +38,7 @@
       "success_probability": 50.4,
       "ai_score": 49.6,
       "market_cap": 3341,
-      "updated_at": "2026-12-17T05:11:08.372018"
+      "updated_at": "2026-12-17T06:18:39.560315"
     },
     {
       "ticker": "052460",
@@ -55,7 +55,7 @@
       "success_probability": 47.8,
       "ai_score": 50.2,
       "market_cap": 1214,
-      "updated_at": "2026-12-17T05:11:08.372518"
+      "updated_at": "2026-12-17T06:18:39.561052"
     },
     {
       "ticker": "041520",
@@ -72,7 +72,7 @@
       "success_probability": 33.3,
       "ai_score": 36.3,
       "market_cap": 1758,
-      "updated_at": "2026-12-17T05:11:08.372953"
+      "updated_at": "2026-12-17T06:18:39.561861"
     }
   ]
 }
