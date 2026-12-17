@@ -1,24 +1,39 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-17T06:18:29.421170",
-    "marketDate": "2026-12-16",
-    "totalCount": 1,
-    "screened_from": 1296
+    "lastUpdated": "2026-12-17T23:00:49.681261",
+    "marketDate": "2026-12-17",
+    "totalCount": 2,
+    "screened_from": 1297
   },
   "data": [
     {
-      "ticker": "008970",
-      "name": "KBI동양철관",
-      "price": 1461,
-      "prev_close": 1126,
-      "limit_price": 1464,
-      "change_rate": 29.75,
-      "volume": 52761602,
-      "volume_ratio": 54.9,
-      "market_cap": 1516.0,
-      "per": 34.0,
-      "pbr": 0.79,
-      "ma150": 1217,
+      "ticker": "136540",
+      "name": "윈스테크넷",
+      "price": 24300,
+      "prev_close": 18500,
+      "limit_price": 24050,
+      "change_rate": 31.35,
+      "volume": 7222215,
+      "volume_ratio": 7.9,
+      "market_cap": 2984.0,
+      "per": 11.4,
+      "pbr": 0.99,
+      "ma150": 11486,
+      "above_ma150": true
+    },
+    {
+      "ticker": "053800",
+      "name": "안랩",
+      "price": 318500,
+      "prev_close": 245000,
+      "limit_price": 318500,
+      "change_rate": 30.0,
+      "volume": 1383847,
+      "volume_ratio": 1.4,
+      "market_cap": 35438.0,
+      "per": 44.1,
+      "pbr": 5.17,
+      "ma150": 84878,
       "above_ma150": true
     }
   ]

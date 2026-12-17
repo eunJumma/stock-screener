@@ -1,10 +1,10 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-17T02:54:27+09:00",
+    "lastUpdated": "2026-12-17T23:01:19+09:00",
     "source": "fresh_history",
-    "totalCount": 10,
-    "dateCount": 2,
-    "latestDate": "2026-12-16"
+    "totalCount": 15,
+    "dateCount": 3,
+    "latestDate": "2026-12-17"
   },
   "data": [
     {
@@ -126,6 +126,66 @@
       "market_cap": 16199,
       "first_seen_at": "2026-12-17T02:54:27+09:00",
       "last_seen_at": "2026-12-17T02:54:27+09:00"
+    },
+    {
+      "date": "2026-12-17",
+      "ticker": "003780",
+      "name": "진양산업",
+      "price": 9210,
+      "change_rate": 11.64,
+      "source": "52주 신고가",
+      "resistance": 8590,
+      "market_cap": 1197,
+      "first_seen_at": "2026-12-17T23:01:19+09:00",
+      "last_seen_at": "2026-12-17T23:01:19+09:00"
+    },
+    {
+      "date": "2026-12-17",
+      "ticker": "035080",
+      "name": "그래디언트",
+      "price": 12990,
+      "change_rate": 2.53,
+      "source": "박스권 돌파",
+      "resistance": null,
+      "market_cap": 1452,
+      "first_seen_at": "2026-12-17T23:01:19+09:00",
+      "last_seen_at": "2026-12-17T23:01:19+09:00"
+    },
+    {
+      "date": "2026-12-17",
+      "ticker": "136540",
+      "name": "윈스테크넷",
+      "price": 24300,
+      "change_rate": 31.35,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 2984,
+      "first_seen_at": "2026-12-17T23:01:19+09:00",
+      "last_seen_at": "2026-12-17T23:01:19+09:00"
+    },
+    {
+      "date": "2026-12-17",
+      "ticker": "033240",
+      "name": "자화전자",
+      "price": 21500,
+      "change_rate": 28.67,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 4645,
+      "first_seen_at": "2026-12-17T23:01:19+09:00",
+      "last_seen_at": "2026-12-17T23:01:19+09:00"
+    },
+    {
+      "date": "2026-12-17",
+      "ticker": "122640",
+      "name": "예스티",
+      "price": 30900,
+      "change_rate": 18.16,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 6690,
+      "first_seen_at": "2026-12-17T23:01:19+09:00",
+      "last_seen_at": "2026-12-17T23:01:19+09:00"
     }
   ]
 }

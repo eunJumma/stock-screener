@@ -1,9 +1,24 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-17T06:18:29.072963",
-    "marketDate": "2026-12-16",
-    "totalCount": 0,
-    "screened_from": 1296
+    "lastUpdated": "2026-12-17T23:00:48.520576",
+    "marketDate": "2026-12-17",
+    "totalCount": 1,
+    "screened_from": 1297
   },
-  "data": []
+  "data": [
+    {
+      "ticker": "204620",
+      "name": "글로벌텍스프리",
+      "price": 6210,
+      "change_rate": 0.81,
+      "breakout_date": "2026-11-26",
+      "resistance": 6040,
+      "pullback_ratio": 2.81,
+      "volume_decrease": 88,
+      "ma150": 5397,
+      "above_ma150": true,
+      "market_cap": 4365,
+      "updated_at": "2026-12-17T23:00:46.953341"
+    }
+  ]
 }
