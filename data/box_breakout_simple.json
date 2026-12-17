@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-18T00:24:34.389934",
+    "lastUpdated": "2026-12-18T01:56:11.342798",
     "marketDate": "2026-12-17",
     "totalCount": 9,
     "screened_from": 1297
@@ -22,7 +22,7 @@
       "success_prob": 58.7,
       "predicted_gain": 19.8,
       "ai_score": 58.8,
-      "updated_at": "2026-12-18T00:24:26.827728"
+      "updated_at": "2026-12-18T01:56:04.272876"
     },
     {
       "ticker": "013990",
@@ -40,7 +40,7 @@
       "success_prob": 30.2,
       "predicted_gain": 20.2,
       "ai_score": 39.3,
-      "updated_at": "2026-12-18T00:24:30.225529"
+      "updated_at": "2026-12-18T01:56:06.794703"
     },
     {
       "ticker": "092730",
@@ -58,7 +58,7 @@
       "success_prob": 21.4,
       "predicted_gain": 13.5,
       "ai_score": 27.1,
-      "updated_at": "2026-12-18T00:24:25.827849"
+      "updated_at": "2026-12-18T01:56:02.901199"
     },
     {
       "ticker": "035080",
@@ -76,7 +76,7 @@
       "success_prob": 18.7,
       "predicted_gain": 13.0,
       "ai_score": 24.8,
-      "updated_at": "2026-12-18T00:24:31.060304"
+      "updated_at": "2026-12-18T01:56:08.608275"
     },
     {
       "ticker": "022100",
@@ -94,7 +94,7 @@
       "success_prob": 8.2,
       "predicted_gain": 17.6,
       "ai_score": 21.6,
-      "updated_at": "2026-12-18T00:24:34.388663",
+      "updated_at": "2026-12-18T01:56:11.342151",
       "vs_breakout_close": 5.78
     },
     {
@@ -113,7 +113,7 @@
       "success_prob": 6.6,
       "predicted_gain": 10.5,
       "ai_score": 14.1,
-      "updated_at": "2026-12-18T00:24:20.255300"
+      "updated_at": "2026-12-18T01:55:57.391553"
     },
     {
       "ticker": "352090",
@@ -131,7 +131,7 @@
       "success_prob": 7.0,
       "predicted_gain": 9.1,
       "ai_score": 13.1,
-      "updated_at": "2026-12-18T00:24:34.276412"
+      "updated_at": "2026-12-18T01:56:11.252398"
     },
     {
       "ticker": "267290",
@@ -149,7 +149,7 @@
       "success_prob": 2.3,
       "predicted_gain": 9.3,
       "ai_score": 10.0,
-      "updated_at": "2026-12-18T00:24:31.624165"
+      "updated_at": "2026-12-18T01:56:09.026827"
     },
     {
       "ticker": "035000",
@@ -167,7 +167,7 @@
       "success_prob": 0.3,
       "predicted_gain": 8.9,
       "ai_score": 8.2,
-      "updated_at": "2026-12-18T00:24:33.772793"
+      "updated_at": "2026-12-18T01:56:11.036201"
     }
   ]
 }

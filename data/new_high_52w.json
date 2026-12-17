@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-18T00:24:34.607448",
+    "lastUpdated": "2026-12-18T01:56:12.520232",
     "marketDate": "2026-12-17",
     "totalCount": 5,
     "screened_from": 1297
@@ -21,7 +21,7 @@
       "success_probability": 34.3,
       "ai_score": 38.7,
       "market_cap": 1197,
-      "updated_at": "2026-12-18T00:24:34.456671"
+      "updated_at": "2026-12-18T01:56:12.370106"
     },
     {
       "ticker": "051630",
@@ -38,7 +38,7 @@
       "success_probability": 61.1,
       "ai_score": 63.6,
       "market_cap": 1613,
-      "updated_at": "2026-12-18T00:24:34.574620"
+      "updated_at": "2026-12-18T01:56:12.501173"
     },
     {
       "ticker": "000700",
@@ -55,7 +55,7 @@
       "success_probability": 50.4,
       "ai_score": 49.6,
       "market_cap": 3341,
-      "updated_at": "2026-12-18T00:24:34.575523"
+      "updated_at": "2026-12-18T01:56:12.502051"
     },
     {
       "ticker": "052460",
@@ -72,7 +72,7 @@
       "success_probability": 47.8,
       "ai_score": 50.2,
       "market_cap": 1214,
-      "updated_at": "2026-12-18T00:24:34.576325"
+      "updated_at": "2026-12-18T01:56:12.502853"
     },
     {
       "ticker": "041520",
@@ -89,7 +89,7 @@
       "success_probability": 33.3,
       "ai_score": 36.3,
       "market_cap": 1782,
-      "updated_at": "2026-12-18T00:24:34.580279"
+      "updated_at": "2026-12-18T01:56:12.503656"
     }
   ]
 }
