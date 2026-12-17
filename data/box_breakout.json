@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-18T01:56:11.341612",
+    "lastUpdated": "2026-12-18T03:09:32.965608",
     "marketDate": "2026-12-17",
     "totalCount": 1,
     "screened_from": 1297
@@ -23,7 +23,7 @@
       "success_prob": 30.2,
       "predicted_gain": 20.2,
       "ai_score": 39.3,
-      "updated_at": "2026-12-18T01:56:07.968770"
+      "updated_at": "2026-12-18T03:09:30.217239"
     }
   ]
 }

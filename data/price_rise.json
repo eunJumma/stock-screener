@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-18T01:56:02.424108",
+    "lastUpdated": "2026-12-18T03:09:26.353117",
     "marketDate": "2026-12-17",
     "totalCount": 100,
     "screened_from": 1297
@@ -81,7 +81,7 @@
       "volume": 1128385,
       "volume_ratio": 3.0,
       "market_cap": 6690.0,
-      "per": 40.8,
+      "per": 48.8,
       "pbr": 3.57,
       "ma150": 27499,
       "above_ma150": true
@@ -98,7 +98,7 @@
       "volume_ratio": 5.1,
       "market_cap": 2567.0,
       "per": null,
-      "pbr": 14.3,
+      "pbr": 16.85,
       "ma150": null,
       "above_ma150": false
     },
@@ -242,7 +242,7 @@
       "volume_ratio": 0.6,
       "market_cap": 2838.0,
       "per": null,
-      "pbr": 16.58,
+      "pbr": 18.76,
       "ma150": null,
       "above_ma150": false
     },
@@ -337,7 +337,7 @@
       "volume": 52761602,
       "volume_ratio": 55.4,
       "market_cap": 1459.0,
-      "per": 34.0,
+      "per": 33.5,
       "pbr": 0.79,
       "ma150": 1215,
       "above_ma150": true
@@ -738,7 +738,7 @@
       "volume_ratio": 3.7,
       "market_cap": 2567.0,
       "per": null,
-      "pbr": 14.3,
+      "pbr": 16.85,
       "ma150": null,
       "above_ma150": false
     },
@@ -818,7 +818,7 @@
       "volume_ratio": 0.5,
       "market_cap": 2663.0,
       "per": null,
-      "pbr": 14.51,
+      "pbr": 15.31,
       "ma150": null,
       "above_ma150": false
     },
@@ -1010,7 +1010,7 @@
       "volume_ratio": 1.9,
       "market_cap": 2182.0,
       "per": null,
-      "pbr": 2.01,
+      "pbr": 2.15,
       "ma150": null,
       "above_ma150": false
     },
@@ -1105,7 +1105,7 @@
       "volume": 25735407,
       "volume_ratio": 19.0,
       "market_cap": 1783.0,
-      "per": 279.0,
+      "per": 279.5,
       "pbr": 1.93,
       "ma150": 2355,
       "above_ma150": true
@@ -1409,7 +1409,7 @@
       "volume": 2148345,
       "volume_ratio": 1.3,
       "market_cap": 8411.0,
-      "per": 5.5,
+      "per": 5.4,
       "pbr": 2.87,
       "ma150": 5419,
       "above_ma150": true
@@ -1473,7 +1473,7 @@
       "volume": 1465053,
       "volume_ratio": 1.8,
       "market_cap": 3279.0,
-      "per": 204.7,
+      "per": 214.8,
       "pbr": 13.46,
       "ma150": 6510,
       "above_ma150": true

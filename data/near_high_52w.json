@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-18T01:56:11.073190",
+    "lastUpdated": "2026-12-18T03:09:29.865987",
     "marketDate": "2026-12-17",
     "totalCount": 10,
     "screened_from": 1297
@@ -22,7 +22,7 @@
       "breakout_probability": 60.9,
       "ai_score": 63.7,
       "market_cap": 1829,
-      "updated_at": "2026-12-18T01:56:11.060769",
+      "updated_at": "2026-12-18T03:09:29.862672",
       "above_high_percent": -0.85
     },
     {
@@ -41,7 +41,7 @@
       "breakout_probability": 51.3,
       "ai_score": 47.3,
       "market_cap": 1575,
-      "updated_at": "2026-12-18T01:56:10.853892"
+      "updated_at": "2026-12-18T03:09:29.773379"
     },
     {
       "ticker": "077500",
@@ -59,7 +59,7 @@
       "breakout_probability": 68.9,
       "ai_score": 73.0,
       "market_cap": 2989,
-      "updated_at": "2026-12-18T01:56:10.645190"
+      "updated_at": "2026-12-18T03:09:29.669945"
     },
     {
       "ticker": "094840",
@@ -77,7 +77,7 @@
       "breakout_probability": 56.0,
       "ai_score": 56.2,
       "market_cap": 1480,
-      "updated_at": "2026-12-18T01:56:10.879024"
+      "updated_at": "2026-12-18T03:09:29.784918"
     },
     {
       "ticker": "006120",
@@ -95,7 +95,7 @@
       "breakout_probability": 53.5,
       "ai_score": 55.6,
       "market_cap": 12294,
-      "updated_at": "2026-12-18T01:56:10.443329"
+      "updated_at": "2026-12-18T03:09:29.563866"
     },
     {
       "ticker": "003610",
@@ -113,7 +113,7 @@
       "breakout_probability": 38.4,
       "ai_score": 35.5,
       "market_cap": 1946,
-      "updated_at": "2026-12-18T01:56:10.756611"
+      "updated_at": "2026-12-18T03:09:29.729742"
     },
     {
       "ticker": "030190",
@@ -131,7 +131,7 @@
       "breakout_probability": 58.4,
       "ai_score": 54.7,
       "market_cap": 10273,
-      "updated_at": "2026-12-18T01:56:11.061504",
+      "updated_at": "2026-12-18T03:09:29.863253",
       "above_high_percent": -4.7
     },
     {
@@ -150,7 +150,7 @@
       "breakout_probability": 36.1,
       "ai_score": 36.3,
       "market_cap": 17612,
-      "updated_at": "2026-12-18T01:56:10.410019"
+      "updated_at": "2026-12-18T03:09:29.547676"
     },
     {
       "ticker": "067280",
@@ -168,7 +168,7 @@
       "breakout_probability": 36.8,
       "ai_score": 39.9,
       "market_cap": 1888,
-      "updated_at": "2026-12-18T01:56:10.777807"
+      "updated_at": "2026-12-18T03:09:29.735295"
     },
     {
       "ticker": "453340",
@@ -186,7 +186,7 @@
       "breakout_probability": 41.4,
       "ai_score": 41.0,
       "market_cap": 6332,
-      "updated_at": "2026-12-18T01:56:11.062115",
+      "updated_at": "2026-12-18T03:09:29.863634",
       "above_high_percent": -7.16
     }
   ]
