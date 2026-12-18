@@ -1,10 +1,10 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-17T23:01:19+09:00",
+    "lastUpdated": "2026-12-18T16:06:23+09:00",
     "source": "fresh_history",
-    "totalCount": 15,
-    "dateCount": 3,
-    "latestDate": "2026-12-17"
+    "totalCount": 20,
+    "dateCount": 4,
+    "latestDate": "2026-12-18"
   },
   "data": [
     {
@@ -186,6 +186,66 @@
       "market_cap": 6690,
       "first_seen_at": "2026-12-17T23:01:19+09:00",
       "last_seen_at": "2026-12-17T23:01:19+09:00"
+    },
+    {
+      "date": "2026-12-18",
+      "ticker": "028050",
+      "name": "삼성E&A",
+      "price": 71800,
+      "change_rate": 4.21,
+      "source": "52주 신고가",
+      "resistance": 70300,
+      "market_cap": 140728,
+      "first_seen_at": "2026-12-18T16:06:23+09:00",
+      "last_seen_at": "2026-12-18T16:06:23+09:00"
+    },
+    {
+      "date": "2026-12-18",
+      "ticker": "016800",
+      "name": "퍼시스",
+      "price": 25650,
+      "change_rate": 1.79,
+      "source": "박스권 돌파",
+      "resistance": null,
+      "market_cap": 2950,
+      "first_seen_at": "2026-12-18T16:06:23+09:00",
+      "last_seen_at": "2026-12-18T16:06:23+09:00"
+    },
+    {
+      "date": "2026-12-18",
+      "ticker": "032190",
+      "name": "다우데이타",
+      "price": 24750,
+      "change_rate": 28.44,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 9479,
+      "first_seen_at": "2026-12-18T16:06:23+09:00",
+      "last_seen_at": "2026-12-18T16:06:23+09:00"
+    },
+    {
+      "date": "2026-12-18",
+      "ticker": "046120",
+      "name": "오르비텍",
+      "price": 4750,
+      "change_rate": 27.86,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 1605,
+      "first_seen_at": "2026-12-18T16:06:23+09:00",
+      "last_seen_at": "2026-12-18T16:06:23+09:00"
+    },
+    {
+      "date": "2026-12-18",
+      "ticker": "0015S0",
+      "name": "페스카로",
+      "price": 10550,
+      "change_rate": 27.57,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 1041,
+      "first_seen_at": "2026-12-18T16:06:23+09:00",
+      "last_seen_at": "2026-12-18T16:06:23+09:00"
     }
   ]
 }

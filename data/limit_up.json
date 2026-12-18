@@ -1,40 +1,9 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-18T03:09:24.955216",
-    "marketDate": "2026-12-17",
-    "totalCount": 2,
-    "screened_from": 1297
+    "lastUpdated": "2026-12-18T16:05:56.837406",
+    "marketDate": "2026-12-18",
+    "totalCount": 0,
+    "screened_from": 1305
   },
-  "data": [
-    {
-      "ticker": "136540",
-      "name": "윈스테크넷",
-      "price": 24300,
-      "prev_close": 18500,
-      "limit_price": 24050,
-      "change_rate": 31.35,
-      "volume": 7222215,
-      "volume_ratio": 7.9,
-      "market_cap": 2984.0,
-      "per": 11.4,
-      "pbr": 0.99,
-      "ma150": 11486,
-      "above_ma150": true
-    },
-    {
-      "ticker": "053800",
-      "name": "안랩",
-      "price": 318500,
-      "prev_close": 245000,
-      "limit_price": 318500,
-      "change_rate": 30.0,
-      "volume": 1383847,
-      "volume_ratio": 1.4,
-      "market_cap": 35438.0,
-      "per": 44.1,
-      "pbr": 5.17,
-      "ma150": 84878,
-      "above_ma150": true
-    }
-  ]
+  "data": []
 }

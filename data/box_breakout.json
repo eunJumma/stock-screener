@@ -1,29 +1,9 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-18T03:09:32.965608",
-    "marketDate": "2026-12-17",
-    "totalCount": 1,
-    "screened_from": 1297
+    "lastUpdated": "2026-12-18T16:06:09.979667",
+    "marketDate": "2026-12-18",
+    "totalCount": 0,
+    "screened_from": 1305
   },
-  "data": [
-    {
-      "ticker": "013990",
-      "name": "아가방컴퍼니",
-      "price": 5200,
-      "change_rate": -1.7,
-      "breakout_date": "2026-12-07",
-      "days_since_breakout": 8,
-      "breakout_price": 5300,
-      "breakout_pct": -1.89,
-      "gain_since_breakout": -7.14,
-      "volume_ratio": 101.3,
-      "ma150": 4566,
-      "above_ma150": true,
-      "market_cap": 1710,
-      "success_prob": 30.2,
-      "predicted_gain": 20.2,
-      "ai_score": 39.3,
-      "updated_at": "2026-12-18T03:09:30.217239"
-    }
-  ]
+  "data": []
 }
