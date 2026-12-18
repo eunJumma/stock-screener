@@ -52,9 +52,20 @@ jobs:
         run: |
           last=$(curl -fsSL "https://eunjumma.github.io/stock-screener/data/value_stocks.json?t=$(date +%s)" \
                  | python3 -c "import sys,json;print(json.load(sys.stdin)['meta'].get('updated_at',''))" || echo "")
-          today=$(TZ=Asia/Seoul date +%F)
-          echo "웹의 마지막 재무 갱신: $last / 오늘: $today"
-          if [[ "$last" == "$today"* ]]; then echo "done=true" >> "$GITHUB_OUTPUT"; echo "오늘 이미 받음 → 건너뜀"; else echo "done=false" >> "$GITHUB_OUTPUT"; fi
+          python3 - "$last" <<'PY' >> "$GITHUB_OUTPUT"
+          import sys, datetime as dt
+          kst = dt.timezone(dt.timedelta(hours=9)); now = dt.datetime.now(kst)
+          # 가장 최근에 지나간 장 마감(평일 15:30 KST). 예약 실행이 밤·새벽으로 밀려도 같은 날 장 마감 기준으로 봄
+          t = now.replace(hour=15, minute=30, second=0, microsecond=0)
+          if now < t: t -= dt.timedelta(days=1)
+          while t.weekday() >= 5: t -= dt.timedelta(days=1)
+          s = sys.argv[1].replace("T", " ")[:16]
+          try: last = dt.datetime.strptime(s, "%Y-%m-%d %H:%M").replace(tzinfo=kst)
+          except ValueError: last = None
+          done = last is not None and last >= t
+          print(f"done={'true' if done else 'false'}")
+          print(f"마지막 장 마감 {t:%m-%d %H:%M} / 웹의 마지막 수집 {s} → {'이미 받음, 건너뜀' if done else '받기'}", file=sys.stderr)
+          PY
 
   run-quant-screeners:
     name: 📊 퀀트 스크리너 통합 실행
