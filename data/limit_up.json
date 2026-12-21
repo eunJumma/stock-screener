@@ -1,9 +1,40 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-18T16:05:56.837406",
-    "marketDate": "2026-12-18",
-    "totalCount": 0,
-    "screened_from": 1305
+    "lastUpdated": "2026-12-21T16:04:45.497328",
+    "marketDate": "2026-12-21",
+    "totalCount": 2,
+    "screened_from": 1312
   },
-  "data": []
+  "data": [
+    {
+      "ticker": "475960",
+      "name": "토모큐브",
+      "price": 41350,
+      "prev_close": 31700,
+      "limit_price": 41210,
+      "change_rate": 30.44,
+      "volume": 550661,
+      "volume_ratio": 9.6,
+      "market_cap": 5572.0,
+      "per": null,
+      "pbr": 8.74,
+      "ma150": 32559,
+      "above_ma150": true
+    },
+    {
+      "ticker": "445680",
+      "name": "큐리옥스바이오시스템즈",
+      "price": 55500,
+      "prev_close": 42550,
+      "limit_price": 55315,
+      "change_rate": 30.43,
+      "volume": 519208,
+      "volume_ratio": 3.1,
+      "market_cap": 9605.0,
+      "per": null,
+      "pbr": 13.39,
+      "ma150": 52950,
+      "above_ma150": true
+    }
+  ]
 }

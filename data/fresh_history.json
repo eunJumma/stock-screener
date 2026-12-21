@@ -1,10 +1,10 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-18T16:06:23+09:00",
+    "lastUpdated": "2026-12-21T16:05:14+09:00",
     "source": "fresh_history",
-    "totalCount": 20,
-    "dateCount": 4,
-    "latestDate": "2026-12-18"
+    "totalCount": 24,
+    "dateCount": 5,
+    "latestDate": "2026-12-21"
   },
   "data": [
     {
@@ -246,6 +246,54 @@
       "market_cap": 1041,
       "first_seen_at": "2026-12-18T16:06:23+09:00",
       "last_seen_at": "2026-12-18T16:06:23+09:00"
+    },
+    {
+      "date": "2026-12-21",
+      "ticker": "016800",
+      "name": "퍼시스",
+      "price": 25800,
+      "change_rate": 2.38,
+      "source": "박스권 돌파",
+      "resistance": null,
+      "market_cap": 2967,
+      "first_seen_at": "2026-12-21T16:05:14+09:00",
+      "last_seen_at": "2026-12-21T16:05:14+09:00"
+    },
+    {
+      "date": "2026-12-21",
+      "ticker": "475960",
+      "name": "토모큐브",
+      "price": 41350,
+      "change_rate": 30.44,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 5572,
+      "first_seen_at": "2026-12-21T16:05:14+09:00",
+      "last_seen_at": "2026-12-21T16:05:14+09:00"
+    },
+    {
+      "date": "2026-12-21",
+      "ticker": "445680",
+      "name": "큐리옥스바이오시스템즈",
+      "price": 55500,
+      "change_rate": 30.43,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 9605,
+      "first_seen_at": "2026-12-21T16:05:14+09:00",
+      "last_seen_at": "2026-12-21T16:05:14+09:00"
+    },
+    {
+      "date": "2026-12-21",
+      "ticker": "058970",
+      "name": "엠로",
+      "price": 17990,
+      "change_rate": 29.42,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 2224,
+      "first_seen_at": "2026-12-21T16:05:14+09:00",
+      "last_seen_at": "2026-12-21T16:05:14+09:00"
     }
   ]
 }
