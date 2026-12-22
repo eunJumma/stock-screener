@@ -1,10 +1,10 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-21T16:05:14+09:00",
+    "lastUpdated": "2026-12-22T16:13:28+09:00",
     "source": "fresh_history",
-    "totalCount": 24,
-    "dateCount": 5,
-    "latestDate": "2026-12-21"
+    "totalCount": 29,
+    "dateCount": 6,
+    "latestDate": "2026-12-22"
   },
   "data": [
     {
@@ -294,6 +294,66 @@
       "market_cap": 2224,
       "first_seen_at": "2026-12-21T16:05:14+09:00",
       "last_seen_at": "2026-12-21T16:05:14+09:00"
+    },
+    {
+      "date": "2026-12-22",
+      "ticker": "094840",
+      "name": "슈프리마에이치큐",
+      "price": 16160,
+      "change_rate": 3.92,
+      "source": "52주 신고가",
+      "resistance": 16000,
+      "market_cap": 1585,
+      "first_seen_at": "2026-12-22T16:13:28+09:00",
+      "last_seen_at": "2026-12-22T16:13:28+09:00"
+    },
+    {
+      "date": "2026-12-22",
+      "ticker": "006120",
+      "name": "SK디스커버리",
+      "price": 76100,
+      "change_rate": 4.25,
+      "source": "52주 신고가",
+      "resistance": 75200,
+      "market_cap": 13252,
+      "first_seen_at": "2026-12-22T16:13:28+09:00",
+      "last_seen_at": "2026-12-22T16:13:28+09:00"
+    },
+    {
+      "date": "2026-12-22",
+      "ticker": "211270",
+      "name": "AP위성",
+      "price": 13530,
+      "change_rate": 28.73,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 2041,
+      "first_seen_at": "2026-12-22T16:13:28+09:00",
+      "last_seen_at": "2026-12-22T16:13:28+09:00"
+    },
+    {
+      "date": "2026-12-22",
+      "ticker": "054920",
+      "name": "한컴위드",
+      "price": 8070,
+      "change_rate": 24.15,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 2271,
+      "first_seen_at": "2026-12-22T16:13:28+09:00",
+      "last_seen_at": "2026-12-22T16:13:28+09:00"
+    },
+    {
+      "date": "2026-12-22",
+      "ticker": "474170",
+      "name": "루미르",
+      "price": 6660,
+      "change_rate": 16.03,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 1194,
+      "first_seen_at": "2026-12-22T16:13:28+09:00",
+      "last_seen_at": "2026-12-22T16:13:28+09:00"
     }
   ]
 }
