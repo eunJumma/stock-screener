@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_at": "2026-12-22T20:12:30.958174",
+    "updated_at": "2026-12-24T02:52:50.132924",
     "total_count": 12,
     "treasury_rate": 3.4,
     "data_type": "TTM (FnGuide)"
@@ -9,8 +9,8 @@
     {
       "ticker": "000660",
       "name": "SK하이닉스",
-      "current_price": 1180000,
-      "market_cap": 8340229.0,
+      "current_price": 1177000,
+      "market_cap": 8319025.0,
       "per": 20.78,
       "pbr": 7.13,
       "revenue_growth_3y": 29.61,
@@ -24,8 +24,8 @@
     {
       "ticker": "214450",
       "name": "파마리서치",
-      "current_price": 229000,
-      "market_cap": 23792.0,
+      "current_price": 229500,
+      "market_cap": 23844.0,
       "per": 16.19,
       "pbr": 3.86,
       "revenue_growth_3y": 40.15,
@@ -39,8 +39,8 @@
     {
       "ticker": "082920",
       "name": "비츠로셀",
-      "current_price": 23650,
-      "market_cap": 10675.0,
+      "current_price": 23500,
+      "market_cap": 10608.0,
       "per": 19.43,
       "pbr": 3.32,
       "revenue_growth_3y": 19.91,
@@ -54,8 +54,8 @@
     {
       "ticker": "005690",
       "name": "파미셀",
-      "current_price": 9550,
-      "market_cap": 5730.0,
+      "current_price": 9590,
+      "market_cap": 5754.0,
       "per": 14.12,
       "pbr": 4.59,
       "revenue_growth_3y": 23.74,
@@ -69,8 +69,8 @@
     {
       "ticker": "098120",
       "name": "마이크로컨텍솔",
-      "current_price": 34350,
-      "market_cap": 2855.0,
+      "current_price": 35100,
+      "market_cap": 2918.0,
       "per": 18.04,
       "pbr": 3.75,
       "revenue_growth_3y": 17.97,
@@ -84,10 +84,10 @@
     {
       "ticker": "461300",
       "name": "아이스크림미디어",
-      "current_price": 17750,
-      "market_cap": 2372.0,
-      "per": 4.61,
-      "pbr": 1.07,
+      "current_price": 17700,
+      "market_cap": 2366.0,
+      "per": 4.71,
+      "pbr": 1.09,
       "revenue_growth_3y": 23.46,
       "op_margin_avg": 26.31,
       "op_growth_5y": 44.16,
@@ -99,8 +99,8 @@
     {
       "ticker": "039830",
       "name": "오로라",
-      "current_price": 19040,
-      "market_cap": 2049.0,
+      "current_price": 18760,
+      "market_cap": 2019.0,
       "per": 8.05,
       "pbr": 0.9,
       "revenue_growth_3y": 12.29,
@@ -114,8 +114,8 @@
     {
       "ticker": "353810",
       "name": "이지바이오",
-      "current_price": 4910,
-      "market_cap": 1624.0,
+      "current_price": 5020,
+      "market_cap": 1661.0,
       "per": 5.89,
       "pbr": 1.52,
       "revenue_growth_3y": 45.26,
@@ -129,8 +129,8 @@
     {
       "ticker": "481070",
       "name": "에이유브랜즈",
-      "current_price": 10430,
-      "market_cap": 1498.0,
+      "current_price": 10490,
+      "market_cap": 1507.0,
       "per": 18.51,
       "pbr": 2.35,
       "revenue_growth_3y": 46.98,
@@ -144,8 +144,8 @@
     {
       "ticker": "260970",
       "name": "에스앤디",
-      "current_price": 50800,
-      "market_cap": 1470.0,
+      "current_price": 50900,
+      "market_cap": 1472.0,
       "per": 7.24,
       "pbr": 1.73,
       "revenue_growth_3y": 27.22,
@@ -159,8 +159,8 @@
     {
       "ticker": "240550",
       "name": "동방메디컬",
-      "current_price": 6970,
-      "market_cap": 1459.0,
+      "current_price": 7020,
+      "market_cap": 1470.0,
       "per": 12.48,
       "pbr": 1.21,
       "revenue_growth_3y": 11.73,
@@ -174,8 +174,8 @@
     {
       "ticker": "073010",
       "name": "케이에스피",
-      "current_price": 2530,
-      "market_cap": 1017.0,
+      "current_price": 2505,
+      "market_cap": 1007.0,
       "per": 15.72,
       "pbr": 1.24,
       "revenue_growth_3y": 14.46,
