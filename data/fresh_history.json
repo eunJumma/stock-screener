@@ -1,10 +1,10 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-22T16:13:28+09:00",
+    "lastUpdated": "2026-12-23T16:04:40+09:00",
     "source": "fresh_history",
-    "totalCount": 29,
-    "dateCount": 6,
-    "latestDate": "2026-12-22"
+    "totalCount": 39,
+    "dateCount": 7,
+    "latestDate": "2026-12-23"
   },
   "data": [
     {
@@ -354,6 +354,126 @@
       "market_cap": 1194,
       "first_seen_at": "2026-12-22T16:13:28+09:00",
       "last_seen_at": "2026-12-22T16:13:28+09:00"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "005430",
+      "name": "한국공항",
+      "price": 116300,
+      "change_rate": 6.4,
+      "source": "52주 신고가",
+      "resistance": 112900,
+      "market_cap": 3682,
+      "first_seen_at": "2026-12-23T16:04:40+09:00",
+      "last_seen_at": "2026-12-23T16:04:40+09:00"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "017890",
+      "name": "한국알콜",
+      "price": 17440,
+      "change_rate": 8.59,
+      "source": "52주 신고가",
+      "resistance": 16960,
+      "market_cap": 3564,
+      "first_seen_at": "2026-12-23T16:04:40+09:00",
+      "last_seen_at": "2026-12-23T16:04:40+09:00"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "044820",
+      "name": "코스맥스비티아이",
+      "price": 31350,
+      "change_rate": 9.23,
+      "source": "52주 신고가",
+      "resistance": 29600,
+      "market_cap": 3011,
+      "first_seen_at": "2026-12-23T16:04:40+09:00",
+      "last_seen_at": "2026-12-23T16:04:40+09:00"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "093520",
+      "name": "매커스",
+      "price": 35800,
+      "change_rate": 6.55,
+      "source": "52주 신고가",
+      "resistance": 34050,
+      "market_cap": 4261,
+      "first_seen_at": "2026-12-23T16:04:40+09:00",
+      "last_seen_at": "2026-12-23T16:04:40+09:00"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "000050",
+      "name": "경방",
+      "price": 8470,
+      "change_rate": 4.05,
+      "source": "박스권 돌파",
+      "resistance": null,
+      "market_cap": 2322,
+      "first_seen_at": "2026-12-23T16:04:40+09:00",
+      "last_seen_at": "2026-12-23T16:04:40+09:00"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "268280",
+      "name": "미원에스씨",
+      "price": 138500,
+      "change_rate": 3.13,
+      "source": "박스권 돌파",
+      "resistance": null,
+      "market_cap": 6925,
+      "first_seen_at": "2026-12-23T16:04:40+09:00",
+      "last_seen_at": "2026-12-23T16:04:40+09:00"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "003200",
+      "name": "일신방직",
+      "price": 12070,
+      "change_rate": 4.05,
+      "source": "박스권 돌파",
+      "resistance": null,
+      "market_cap": 2771,
+      "first_seen_at": "2026-12-23T16:04:40+09:00",
+      "last_seen_at": "2026-12-23T16:04:40+09:00"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "004700",
+      "name": "조광피혁",
+      "price": 69900,
+      "change_rate": 2.79,
+      "source": "박스권 돌파",
+      "resistance": null,
+      "market_cap": 4648,
+      "first_seen_at": "2026-12-23T16:04:40+09:00",
+      "last_seen_at": "2026-12-23T16:04:40+09:00"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "415640",
+      "name": "KB발해인프라",
+      "price": 10410,
+      "change_rate": 2.56,
+      "source": "박스권 돌파",
+      "resistance": null,
+      "market_cap": 12757,
+      "first_seen_at": "2026-12-23T16:04:40+09:00",
+      "last_seen_at": "2026-12-23T16:04:40+09:00"
+    },
+    {
+      "date": "2026-12-23",
+      "ticker": "229640",
+      "name": "LS에코에너지",
+      "price": 51400,
+      "change_rate": 30.62,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 15741,
+      "first_seen_at": "2026-12-23T16:04:40+09:00",
+      "last_seen_at": "2026-12-23T16:04:40+09:00"
     }
   ]
 }

@@ -1,24 +1,24 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-22T16:13:06.324188",
-    "marketDate": "2026-12-22",
+    "lastUpdated": "2026-12-23T16:04:17.366281",
+    "marketDate": "2026-12-23",
     "totalCount": 1,
-    "screened_from": 1305
+    "screened_from": 1307
   },
   "data": [
     {
       "ticker": "078000",
       "name": "텔코웨어",
-      "price": 14090,
-      "change_rate": 0.86,
+      "price": 14150,
+      "change_rate": 1.07,
       "breakout_date": "2026-12-08",
       "resistance": 13650,
-      "pullback_ratio": 3.22,
-      "volume_decrease": 75,
-      "ma150": 13403,
+      "pullback_ratio": 3.66,
+      "volume_decrease": 72,
+      "ma150": 13395,
       "above_ma150": true,
-      "market_cap": 1302,
-      "updated_at": "2026-12-22T16:13:06.071958"
+      "market_cap": 1307,
+      "updated_at": "2026-12-23T16:04:17.099915"
     }
   ]
 }

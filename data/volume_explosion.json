@@ -1,94 +1,94 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-22T16:13:06.620205",
-    "marketDate": "2026-12-22",
+    "lastUpdated": "2026-12-23T16:04:17.588000",
+    "marketDate": "2026-12-23",
     "totalCount": 7,
-    "screened_from": 1305
+    "screened_from": 1307
   },
   "data": [
     {
-      "ticker": "474170",
-      "name": "루미르",
-      "price": 6660,
-      "change_rate": 16.03,
-      "volume_ratio": 62.8,
+      "ticker": "0015G0",
+      "name": "그린광학",
+      "price": 12910,
+      "change_rate": 16.41,
+      "volume_ratio": 65.1,
       "volume_rank": 1,
-      "ma150": 6833,
+      "ma150": 14351,
       "above_ma150": false,
-      "market_cap": 1194,
-      "updated_at": "2026-12-22T16:13:06.604551"
+      "market_cap": 1518,
+      "updated_at": "2026-12-23T16:04:17.554125"
     },
     {
-      "ticker": "038290",
-      "name": "마크로젠",
-      "price": 21300,
-      "change_rate": 12.16,
-      "volume_ratio": 18.4,
+      "ticker": "004560",
+      "name": "현대비앤지스틸",
+      "price": 13390,
+      "change_rate": 17.15,
+      "volume_ratio": 55.7,
       "volume_rank": 2,
-      "ma150": 12220,
+      "ma150": 11692,
       "above_ma150": true,
-      "market_cap": 2315,
-      "updated_at": "2026-12-22T16:13:06.552444"
+      "market_cap": 2019,
+      "updated_at": "2026-12-23T16:04:17.529036"
     },
     {
-      "ticker": "054920",
-      "name": "한컴위드",
-      "price": 8070,
-      "change_rate": 24.15,
-      "volume_ratio": 7.7,
+      "ticker": "038500",
+      "name": "삼표시멘트",
+      "price": 7360,
+      "change_rate": 25.38,
+      "volume_ratio": 25.5,
       "volume_rank": 3,
-      "ma150": 4241,
-      "above_ma150": true,
-      "market_cap": 2271,
-      "updated_at": "2026-12-22T16:13:06.554116"
-    },
-    {
-      "ticker": "211270",
-      "name": "AP위성",
-      "price": 13530,
-      "change_rate": 28.73,
-      "volume_ratio": 6.9,
-      "volume_rank": 4,
-      "ma150": 9503,
-      "above_ma150": true,
-      "market_cap": 2041,
-      "updated_at": "2026-12-22T16:13:06.561388"
-    },
-    {
-      "ticker": "0126Z0",
-      "name": "삼성에피스홀딩스",
-      "price": 400500,
-      "change_rate": 12.82,
-      "volume_ratio": 4.8,
-      "volume_rank": 5,
-      "ma150": 380943,
-      "above_ma150": true,
-      "market_cap": 99657,
-      "updated_at": "2026-12-22T16:13:06.359924"
-    },
-    {
-      "ticker": "452430",
-      "name": "사피엔반도체",
-      "price": 33500,
-      "change_rate": 15.12,
-      "volume_ratio": 2.5,
-      "volume_rank": 6,
-      "ma150": 30981,
-      "above_ma150": true,
-      "market_cap": 2771,
-      "updated_at": "2026-12-22T16:13:06.441354"
-    },
-    {
-      "ticker": "251370",
-      "name": "와이엠티",
-      "price": 6980,
-      "change_rate": 12.22,
-      "volume_ratio": 2.3,
-      "volume_rank": 7,
-      "ma150": 8795,
+      "ma150": 7541,
       "above_ma150": false,
-      "market_cap": 1295,
-      "updated_at": "2026-12-22T16:13:06.597559"
+      "market_cap": 7943,
+      "updated_at": "2026-12-23T16:04:17.447657"
+    },
+    {
+      "ticker": "046120",
+      "name": "오르비텍",
+      "price": 4900,
+      "change_rate": 12.13,
+      "volume_ratio": 16.9,
+      "volume_rank": 4,
+      "ma150": 4940,
+      "above_ma150": false,
+      "market_cap": 1659,
+      "updated_at": "2026-12-23T16:04:17.547732"
+    },
+    {
+      "ticker": "229640",
+      "name": "LS에코에너지",
+      "price": 51400,
+      "change_rate": 30.62,
+      "volume_ratio": 9.4,
+      "volume_rank": 5,
+      "ma150": 51195,
+      "above_ma150": true,
+      "market_cap": 15741,
+      "updated_at": "2026-12-23T16:04:17.425067"
+    },
+    {
+      "ticker": "114190",
+      "name": "강원에너지",
+      "price": 8020,
+      "change_rate": 14.25,
+      "volume_ratio": 8.5,
+      "volume_rank": 6,
+      "ma150": 8527,
+      "above_ma150": false,
+      "market_cap": 2092,
+      "updated_at": "2026-12-23T16:04:17.526661"
+    },
+    {
+      "ticker": "127120",
+      "name": "제이에스링크",
+      "price": 27500,
+      "change_rate": 21.15,
+      "volume_ratio": 5.3,
+      "volume_rank": 7,
+      "ma150": 29307,
+      "above_ma150": false,
+      "market_cap": 10307,
+      "updated_at": "2026-12-23T16:04:17.438159"
     }
   ]
 }
