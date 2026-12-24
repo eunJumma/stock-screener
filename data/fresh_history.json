@@ -1,10 +1,10 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-23T16:04:40+09:00",
+    "lastUpdated": "2026-12-24T16:04:52+09:00",
     "source": "fresh_history",
-    "totalCount": 39,
-    "dateCount": 7,
-    "latestDate": "2026-12-23"
+    "totalCount": 44,
+    "dateCount": 8,
+    "latestDate": "2026-12-24"
   },
   "data": [
     {
@@ -474,6 +474,66 @@
       "market_cap": 15741,
       "first_seen_at": "2026-12-23T16:04:40+09:00",
       "last_seen_at": "2026-12-23T16:04:40+09:00"
+    },
+    {
+      "date": "2026-12-24",
+      "ticker": "212560",
+      "name": "네오오토",
+      "price": 16460,
+      "change_rate": 12.82,
+      "source": "52주 신고가",
+      "resistance": 16100,
+      "market_cap": 2219,
+      "first_seen_at": "2026-12-24T16:04:52+09:00",
+      "last_seen_at": "2026-12-24T16:04:52+09:00"
+    },
+    {
+      "date": "2026-12-24",
+      "ticker": "415640",
+      "name": "KB발해인프라",
+      "price": 10580,
+      "change_rate": 1.73,
+      "source": "박스권 돌파",
+      "resistance": null,
+      "market_cap": 12965,
+      "first_seen_at": "2026-12-24T16:04:52+09:00",
+      "last_seen_at": "2026-12-24T16:04:52+09:00"
+    },
+    {
+      "date": "2026-12-24",
+      "ticker": "027360",
+      "name": "아주IB투자",
+      "price": 5180,
+      "change_rate": 23.63,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 6251,
+      "first_seen_at": "2026-12-24T16:04:52+09:00",
+      "last_seen_at": "2026-12-24T16:04:52+09:00"
+    },
+    {
+      "date": "2026-12-24",
+      "ticker": "090460",
+      "name": "비에이치",
+      "price": 19900,
+      "change_rate": 17.96,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 6709,
+      "first_seen_at": "2026-12-24T16:04:52+09:00",
+      "last_seen_at": "2026-12-24T16:04:52+09:00"
+    },
+    {
+      "date": "2026-12-24",
+      "ticker": "0015G0",
+      "name": "그린광학",
+      "price": 14680,
+      "change_rate": 14.69,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 1719,
+      "first_seen_at": "2026-12-24T16:04:52+09:00",
+      "last_seen_at": "2026-12-24T16:04:52+09:00"
     }
   ]
 }

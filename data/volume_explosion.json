@@ -1,94 +1,70 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-23T16:04:17.588000",
-    "marketDate": "2026-12-23",
-    "totalCount": 7,
-    "screened_from": 1307
+    "lastUpdated": "2026-12-24T16:04:30.724403",
+    "marketDate": "2026-12-24",
+    "totalCount": 5,
+    "screened_from": 1306
   },
   "data": [
     {
       "ticker": "0015G0",
       "name": "그린광학",
-      "price": 12910,
-      "change_rate": 16.41,
-      "volume_ratio": 65.1,
+      "price": 14680,
+      "change_rate": 14.69,
+      "volume_ratio": 32.5,
       "volume_rank": 1,
-      "ma150": 14351,
-      "above_ma150": false,
-      "market_cap": 1518,
-      "updated_at": "2026-12-23T16:04:17.554125"
+      "ma150": 14266,
+      "above_ma150": true,
+      "market_cap": 1719,
+      "updated_at": "2026-12-24T16:04:30.687399"
     },
     {
-      "ticker": "004560",
-      "name": "현대비앤지스틸",
-      "price": 13390,
-      "change_rate": 17.15,
-      "volume_ratio": 55.7,
+      "ticker": "090460",
+      "name": "비에이치",
+      "price": 19900,
+      "change_rate": 17.96,
+      "volume_ratio": 23.4,
       "volume_rank": 2,
-      "ma150": 11692,
+      "ma150": 19542,
       "above_ma150": true,
-      "market_cap": 2019,
-      "updated_at": "2026-12-23T16:04:17.529036"
+      "market_cap": 6709,
+      "updated_at": "2026-12-24T16:04:30.626527"
     },
     {
-      "ticker": "038500",
-      "name": "삼표시멘트",
-      "price": 7360,
-      "change_rate": 25.38,
-      "volume_ratio": 25.5,
+      "ticker": "027360",
+      "name": "아주IB투자",
+      "price": 5180,
+      "change_rate": 23.63,
+      "volume_ratio": 13.2,
       "volume_rank": 3,
-      "ma150": 7541,
-      "above_ma150": false,
-      "market_cap": 7943,
-      "updated_at": "2026-12-23T16:04:17.447657"
-    },
-    {
-      "ticker": "046120",
-      "name": "오르비텍",
-      "price": 4900,
-      "change_rate": 12.13,
-      "volume_ratio": 16.9,
-      "volume_rank": 4,
-      "ma150": 4940,
-      "above_ma150": false,
-      "market_cap": 1659,
-      "updated_at": "2026-12-23T16:04:17.547732"
-    },
-    {
-      "ticker": "229640",
-      "name": "LS에코에너지",
-      "price": 51400,
-      "change_rate": 30.62,
-      "volume_ratio": 9.4,
-      "volume_rank": 5,
-      "ma150": 51195,
+      "ma150": 4516,
       "above_ma150": true,
-      "market_cap": 15741,
-      "updated_at": "2026-12-23T16:04:17.425067"
+      "market_cap": 6251,
+      "updated_at": "2026-12-24T16:04:30.629437"
     },
     {
-      "ticker": "114190",
-      "name": "강원에너지",
-      "price": 8020,
-      "change_rate": 14.25,
-      "volume_ratio": 8.5,
-      "volume_rank": 6,
-      "ma150": 8527,
-      "above_ma150": false,
-      "market_cap": 2092,
-      "updated_at": "2026-12-23T16:04:17.526661"
+      "ticker": "212560",
+      "name": "네오오토",
+      "price": 16460,
+      "change_rate": 12.82,
+      "volume_ratio": 3.0,
+      "volume_rank": 4,
+      "ma150": 10459,
+      "above_ma150": true,
+      "market_cap": 2219,
+      "updated_at": "2026-12-24T16:04:30.671010"
     },
     {
-      "ticker": "127120",
-      "name": "제이에스링크",
-      "price": 27500,
-      "change_rate": 21.15,
-      "volume_ratio": 5.3,
-      "volume_rank": 7,
-      "ma150": 29307,
-      "above_ma150": false,
-      "market_cap": 10307,
-      "updated_at": "2026-12-23T16:04:17.438159"
+      "ticker": "067920",
+      "name": "이글루",
+      "price": 13310,
+      "change_rate": 12.04,
+      "volume_ratio": 2.8,
+      "volume_rank": 5,
+      "ma150": 6271,
+      "above_ma150": true,
+      "market_cap": 1464,
+      "updated_at": "2026-12-24T16:04:30.697675"
     }
   ]
 }
