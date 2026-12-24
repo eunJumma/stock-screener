@@ -1,7 +1,7 @@
 {
   "meta": {
-    "updated_at": "2026-12-24T03:13:54.876102",
-    "total_count": 6,
+    "updated_at": "2026-12-24T20:52:27.461229",
+    "total_count": 4,
     "conditions": {
       "ma60w_gap": "0.0% ~ 10.0%",
       "min_op_margin": "10.0%",
@@ -10,76 +10,52 @@
   },
   "data": [
     {
-      "ticker": "010120",
-      "name": "LS ELECTRIC",
-      "current_price": 156600,
-      "ma60w": 156122,
-      "ma60w_gap": 0.31,
-      "op_margin": 10.5,
-      "op_growth_3y": 31.5,
-      "market_cap": 233550,
-      "sector": "기타",
-      "updated_at": "2026-12-24T03:11:26.569562"
-    },
-    {
       "ticker": "443060",
       "name": "HD현대마린솔루션",
-      "current_price": 206000,
-      "ma60w": 202444,
-      "ma60w_gap": 1.76,
+      "current_price": 205000,
+      "ma60w": 202461,
+      "ma60w_gap": 1.25,
       "op_margin": 16.2,
       "op_growth_3y": 35.1,
-      "market_cap": 92805,
+      "market_cap": 91909,
       "sector": "기타",
-      "updated_at": "2026-12-24T03:12:03.702207"
+      "updated_at": "2026-12-24T20:50:16.994079"
     },
     {
       "ticker": "161390",
       "name": "한국타이어앤테크놀로지",
-      "current_price": 65100,
-      "ma60w": 59851,
-      "ma60w_gap": 8.77,
+      "current_price": 65200,
+      "ma60w": 59887,
+      "ma60w_gap": 8.87,
       "op_margin": 10.1,
       "op_growth_3y": 37.7,
-      "market_cap": 80890,
+      "market_cap": 80767,
       "sector": "기타",
-      "updated_at": "2026-12-24T03:12:07.974119"
+      "updated_at": "2026-12-24T20:50:22.239237"
     },
     {
       "ticker": "128940",
       "name": "한미약품",
-      "current_price": 448000,
-      "ma60w": 430608,
-      "ma60w_gap": 4.04,
+      "current_price": 443000,
+      "ma60w": 430690,
+      "ma60w_gap": 2.86,
       "op_margin": 18.3,
       "op_growth_3y": 17.7,
-      "market_cap": 57011,
+      "market_cap": 56375,
       "sector": "기타",
-      "updated_at": "2026-12-24T03:12:18.288459"
-    },
-    {
-      "ticker": "004800",
-      "name": "효성",
-      "current_price": 154200,
-      "ma60w": 141536,
-      "ma60w_gap": 8.95,
-      "op_margin": 22.5,
-      "op_growth_3y": 82.3,
-      "market_cap": 25696,
-      "sector": "기타",
-      "updated_at": "2026-12-24T03:13:06.103649"
+      "updated_at": "2026-12-24T20:50:35.301509"
     },
     {
       "ticker": "012630",
       "name": "HDC",
-      "current_price": 23450,
-      "ma60w": 22174,
-      "ma60w_gap": 5.75,
+      "current_price": 23750,
+      "ma60w": 22185,
+      "ma60w_gap": 7.05,
       "op_margin": 14.0,
       "op_growth_3y": 60.0,
-      "market_cap": 13237,
+      "market_cap": 13378,
       "sector": "기타",
-      "updated_at": "2026-12-24T03:13:53.100971"
+      "updated_at": "2026-12-24T20:52:23.419420"
     }
   ]
 }
