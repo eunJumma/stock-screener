@@ -1,8 +1,8 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-24T16:04:52+09:00",
+    "lastUpdated": "2026-12-25T16:04:58+09:00",
     "source": "fresh_history",
-    "totalCount": 44,
+    "totalCount": 45,
     "dateCount": 8,
     "latestDate": "2026-12-24"
   },
@@ -479,61 +479,73 @@
       "date": "2026-12-24",
       "ticker": "212560",
       "name": "네오오토",
-      "price": 16460,
-      "change_rate": 12.82,
+      "price": 16500,
+      "change_rate": 13.09,
       "source": "52주 신고가",
       "resistance": 16100,
-      "market_cap": 2219,
+      "market_cap": 2225,
       "first_seen_at": "2026-12-24T16:04:52+09:00",
-      "last_seen_at": "2026-12-24T16:04:52+09:00"
+      "last_seen_at": "2026-12-25T16:04:58+09:00"
+    },
+    {
+      "date": "2026-12-24",
+      "ticker": "028100",
+      "name": "동아지질",
+      "price": 20200,
+      "change_rate": 0.75,
+      "source": "박스권 돌파",
+      "resistance": null,
+      "market_cap": 2188,
+      "first_seen_at": "2026-12-25T16:04:58+09:00",
+      "last_seen_at": "2026-12-25T16:04:58+09:00"
     },
     {
       "date": "2026-12-24",
       "ticker": "415640",
       "name": "KB발해인프라",
-      "price": 10580,
-      "change_rate": 1.73,
+      "price": 10630,
+      "change_rate": 2.21,
       "source": "박스권 돌파",
       "resistance": null,
-      "market_cap": 12965,
+      "market_cap": 13027,
       "first_seen_at": "2026-12-24T16:04:52+09:00",
-      "last_seen_at": "2026-12-24T16:04:52+09:00"
+      "last_seen_at": "2026-12-25T16:04:58+09:00"
     },
     {
       "date": "2026-12-24",
       "ticker": "027360",
       "name": "아주IB투자",
-      "price": 5180,
-      "change_rate": 23.63,
+      "price": 5090,
+      "change_rate": 21.48,
       "source": "거래량 폭발",
       "resistance": null,
-      "market_cap": 6251,
+      "market_cap": 6166,
       "first_seen_at": "2026-12-24T16:04:52+09:00",
-      "last_seen_at": "2026-12-24T16:04:52+09:00"
+      "last_seen_at": "2026-12-25T16:04:58+09:00"
     },
     {
       "date": "2026-12-24",
       "ticker": "090460",
       "name": "비에이치",
-      "price": 19900,
-      "change_rate": 17.96,
+      "price": 19620,
+      "change_rate": 16.3,
       "source": "거래량 폭발",
       "resistance": null,
-      "market_cap": 6709,
+      "market_cap": 6614,
       "first_seen_at": "2026-12-24T16:04:52+09:00",
-      "last_seen_at": "2026-12-24T16:04:52+09:00"
+      "last_seen_at": "2026-12-25T16:04:58+09:00"
     },
     {
       "date": "2026-12-24",
       "ticker": "0015G0",
       "name": "그린광학",
-      "price": 14680,
-      "change_rate": 14.69,
+      "price": 14520,
+      "change_rate": 13.44,
       "source": "거래량 폭발",
       "resistance": null,
-      "market_cap": 1719,
+      "market_cap": 1699,
       "first_seen_at": "2026-12-24T16:04:52+09:00",
-      "last_seen_at": "2026-12-24T16:04:52+09:00"
+      "last_seen_at": "2026-12-25T16:04:58+09:00"
     }
   ]
 }

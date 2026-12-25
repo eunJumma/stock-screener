@@ -1,70 +1,58 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-24T16:04:30.724403",
+    "lastUpdated": "2026-12-25T16:04:05.578468",
     "marketDate": "2026-12-24",
-    "totalCount": 5,
-    "screened_from": 1306
+    "totalCount": 4,
+    "screened_from": 1309
   },
   "data": [
     {
       "ticker": "0015G0",
       "name": "그린광학",
-      "price": 14680,
-      "change_rate": 14.69,
-      "volume_ratio": 32.5,
+      "price": 14520,
+      "change_rate": 13.44,
+      "volume_ratio": 33.7,
       "volume_rank": 1,
-      "ma150": 14266,
+      "ma150": 14265,
       "above_ma150": true,
-      "market_cap": 1719,
-      "updated_at": "2026-12-24T16:04:30.687399"
+      "market_cap": 1699,
+      "updated_at": "2026-12-25T16:04:05.530997"
     },
     {
       "ticker": "090460",
       "name": "비에이치",
-      "price": 19900,
-      "change_rate": 17.96,
-      "volume_ratio": 23.4,
+      "price": 19620,
+      "change_rate": 16.3,
+      "volume_ratio": 24.6,
       "volume_rank": 2,
-      "ma150": 19542,
+      "ma150": 19540,
       "above_ma150": true,
-      "market_cap": 6709,
-      "updated_at": "2026-12-24T16:04:30.626527"
+      "market_cap": 6614,
+      "updated_at": "2026-12-25T16:04:05.457341"
     },
     {
       "ticker": "027360",
       "name": "아주IB투자",
-      "price": 5180,
-      "change_rate": 23.63,
-      "volume_ratio": 13.2,
+      "price": 5090,
+      "change_rate": 21.48,
+      "volume_ratio": 14.0,
       "volume_rank": 3,
-      "ma150": 4516,
+      "ma150": 4515,
       "above_ma150": true,
-      "market_cap": 6251,
-      "updated_at": "2026-12-24T16:04:30.629437"
+      "market_cap": 6166,
+      "updated_at": "2026-12-25T16:04:05.460411"
     },
     {
       "ticker": "212560",
       "name": "네오오토",
-      "price": 16460,
-      "change_rate": 12.82,
-      "volume_ratio": 3.0,
+      "price": 16500,
+      "change_rate": 13.09,
+      "volume_ratio": 3.1,
       "volume_rank": 4,
-      "ma150": 10459,
+      "ma150": 10460,
       "above_ma150": true,
-      "market_cap": 2219,
-      "updated_at": "2026-12-24T16:04:30.671010"
-    },
-    {
-      "ticker": "067920",
-      "name": "이글루",
-      "price": 13310,
-      "change_rate": 12.04,
-      "volume_ratio": 2.8,
-      "volume_rank": 5,
-      "ma150": 6271,
-      "above_ma150": true,
-      "market_cap": 1464,
-      "updated_at": "2026-12-24T16:04:30.697675"
+      "market_cap": 2225,
+      "updated_at": "2026-12-25T16:04:05.513363"
     }
   ]
 }

@@ -1,24 +1,38 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-24T16:04:30.550227",
+    "lastUpdated": "2026-12-25T16:04:05.554380",
     "marketDate": "2026-12-24",
-    "totalCount": 1,
-    "screened_from": 1306
+    "totalCount": 2,
+    "screened_from": 1309
   },
   "data": [
     {
       "ticker": "078000",
       "name": "텔코웨어",
-      "price": 14220,
-      "change_rate": 0.49,
+      "price": 14200,
+      "change_rate": 0.35,
       "breakout_date": "2026-12-08",
       "resistance": 13650,
-      "pullback_ratio": 4.18,
-      "volume_decrease": 69,
+      "pullback_ratio": 4.03,
+      "volume_decrease": 67,
       "ma150": 13391,
       "above_ma150": true,
-      "market_cap": 1314,
-      "updated_at": "2026-12-24T16:04:30.331162"
+      "market_cap": 1312,
+      "updated_at": "2026-12-25T16:04:05.283313"
+    },
+    {
+      "ticker": "267980",
+      "name": "매일유업",
+      "price": 34050,
+      "change_rate": 0.0,
+      "breakout_date": "2026-12-08",
+      "resistance": 35500,
+      "pullback_ratio": 4.08,
+      "volume_decrease": 81,
+      "ma150": 33988,
+      "above_ma150": true,
+      "market_cap": 2575,
+      "updated_at": "2026-12-25T16:04:04.816313"
     }
   ]
 }

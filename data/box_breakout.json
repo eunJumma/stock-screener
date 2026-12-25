@@ -1,9 +1,9 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-24T16:04:43.959136",
+    "lastUpdated": "2026-12-25T16:04:13.734791",
     "marketDate": "2026-12-24",
     "totalCount": 3,
-    "screened_from": 1306
+    "screened_from": 1309
   },
   "data": [
     {
@@ -23,45 +23,45 @@
       "success_prob": 25.8,
       "predicted_gain": 17.6,
       "ai_score": 33.9,
-      "updated_at": "2026-12-24T16:04:34.741024"
+      "updated_at": "2026-12-25T16:04:09.486404"
     },
     {
       "ticker": "268280",
       "name": "미원에스씨",
-      "price": 140100,
-      "change_rate": 1.6,
+      "price": 138400,
+      "change_rate": 0.36,
       "breakout_date": "2026-12-23",
       "days_since_breakout": 1,
       "breakout_price": 134300,
-      "breakout_pct": 4.32,
-      "gain_since_breakout": 1.6,
+      "breakout_pct": 3.05,
+      "gain_since_breakout": 0.36,
       "volume_ratio": 3.2,
-      "ma150": 121777,
+      "ma150": 121766,
       "above_ma150": true,
-      "market_cap": 7005,
+      "market_cap": 6920,
       "success_prob": 18.9,
       "predicted_gain": 12.1,
       "ai_score": 24.1,
-      "updated_at": "2026-12-24T16:04:34.438023"
+      "updated_at": "2026-12-25T16:04:09.216201"
     },
     {
       "ticker": "000050",
       "name": "경방",
-      "price": 8500,
-      "change_rate": 0.24,
+      "price": 8490,
+      "change_rate": 0.12,
       "breakout_date": "2026-12-23",
       "days_since_breakout": 1,
       "breakout_price": 8210,
-      "breakout_pct": 3.53,
-      "gain_since_breakout": 0.24,
+      "breakout_pct": 3.41,
+      "gain_since_breakout": 0.12,
       "volume_ratio": 3.0,
       "ma150": 8129,
       "above_ma150": true,
-      "market_cap": 2330,
+      "market_cap": 2328,
       "success_prob": 18.9,
       "predicted_gain": 11.7,
       "ai_score": 23.8,
-      "updated_at": "2026-12-24T16:04:35.565461"
+      "updated_at": "2026-12-25T16:04:09.942944"
     }
   ]
 }
