@@ -1,9 +1,40 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-28T16:03:39.093655",
-    "marketDate": "2026-12-28",
-    "totalCount": 0,
-    "screened_from": 1298
+    "lastUpdated": "2026-12-29T16:01:44.383062",
+    "marketDate": "2026-12-29",
+    "totalCount": 2,
+    "screened_from": 1312
   },
-  "data": []
+  "data": [
+    {
+      "ticker": "178320",
+      "name": "서진시스템",
+      "price": 35150,
+      "prev_close": 26800,
+      "limit_price": 34840,
+      "change_rate": 31.16,
+      "volume": 7108209,
+      "volume_ratio": 6.9,
+      "market_cap": 22399.0,
+      "per": null,
+      "pbr": 2.26,
+      "ma150": 41163,
+      "above_ma150": false
+    },
+    {
+      "ticker": "0158J0",
+      "name": "제논",
+      "price": 38600,
+      "prev_close": 29700,
+      "limit_price": 38610,
+      "change_rate": 29.97,
+      "volume": 15962221,
+      "volume_ratio": 0.4,
+      "market_cap": 5364.0,
+      "per": 362.4,
+      "pbr": 34.59,
+      "ma150": null,
+      "above_ma150": false
+    }
+  ]
 }

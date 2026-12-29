@@ -1,10 +1,10 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-28T16:05:09+09:00",
+    "lastUpdated": "2026-12-29T16:03:48+09:00",
     "source": "fresh_history",
-    "totalCount": 48,
-    "dateCount": 9,
-    "latestDate": "2026-12-28"
+    "totalCount": 55,
+    "dateCount": 10,
+    "latestDate": "2026-12-29"
   },
   "data": [
     {
@@ -582,6 +582,90 @@
       "market_cap": 1304,
       "first_seen_at": "2026-12-28T16:05:09+09:00",
       "last_seen_at": "2026-12-28T16:05:09+09:00"
+    },
+    {
+      "date": "2026-12-29",
+      "ticker": "060720",
+      "name": "KH바텍",
+      "price": 20750,
+      "change_rate": 13.14,
+      "source": "52주 신고가",
+      "resistance": 19960,
+      "market_cap": 4913,
+      "first_seen_at": "2026-12-29T16:03:48+09:00",
+      "last_seen_at": "2026-12-29T16:03:48+09:00"
+    },
+    {
+      "date": "2026-12-29",
+      "ticker": "054950",
+      "name": "제이브이엠",
+      "price": 28500,
+      "change_rate": 1.97,
+      "source": "52주 신고가",
+      "resistance": 28400,
+      "market_cap": 3335,
+      "first_seen_at": "2026-12-29T16:03:48+09:00",
+      "last_seen_at": "2026-12-29T16:03:48+09:00"
+    },
+    {
+      "date": "2026-12-29",
+      "ticker": "138040",
+      "name": "메리츠금융지주",
+      "price": 138700,
+      "change_rate": 3.82,
+      "source": "박스권 돌파",
+      "resistance": null,
+      "market_cap": 232111,
+      "first_seen_at": "2026-12-29T16:03:48+09:00",
+      "last_seen_at": "2026-12-29T16:03:48+09:00"
+    },
+    {
+      "date": "2026-12-29",
+      "ticker": "003480",
+      "name": "한진중공업홀딩스",
+      "price": 4850,
+      "change_rate": 0.41,
+      "source": "박스권 돌파",
+      "resistance": null,
+      "market_cap": 1432,
+      "first_seen_at": "2026-12-29T16:03:48+09:00",
+      "last_seen_at": "2026-12-29T16:03:48+09:00"
+    },
+    {
+      "date": "2026-12-29",
+      "ticker": "178320",
+      "name": "서진시스템",
+      "price": 35150,
+      "change_rate": 31.16,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 22399,
+      "first_seen_at": "2026-12-29T16:03:48+09:00",
+      "last_seen_at": "2026-12-29T16:03:48+09:00"
+    },
+    {
+      "date": "2026-12-29",
+      "ticker": "950200",
+      "name": "소마젠",
+      "price": 6730,
+      "change_rate": 28.68,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 1295,
+      "first_seen_at": "2026-12-29T16:03:48+09:00",
+      "last_seen_at": "2026-12-29T16:03:48+09:00"
+    },
+    {
+      "date": "2026-12-29",
+      "ticker": "322000",
+      "name": "HD현대에너지솔루션",
+      "price": 109200,
+      "change_rate": 28.17,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 12230,
+      "first_seen_at": "2026-12-29T16:03:48+09:00",
+      "last_seen_at": "2026-12-29T16:03:48+09:00"
     }
   ]
 }
