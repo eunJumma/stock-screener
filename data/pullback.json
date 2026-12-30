@@ -1,9 +1,24 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-29T16:01:43.195043",
-    "marketDate": "2026-12-29",
-    "totalCount": 0,
-    "screened_from": 1312
+    "lastUpdated": "2026-12-30T16:21:19.623161",
+    "marketDate": "2026-12-30",
+    "totalCount": 1,
+    "screened_from": 1320
   },
-  "data": []
+  "data": [
+    {
+      "ticker": "267980",
+      "name": "매일유업",
+      "price": 34400,
+      "change_rate": 1.33,
+      "breakout_date": "2026-12-08",
+      "resistance": 35500,
+      "pullback_ratio": 3.1,
+      "volume_decrease": 85,
+      "ma150": 33979,
+      "above_ma150": true,
+      "market_cap": 2602,
+      "updated_at": "2026-12-30T16:21:19.071331"
+    }
+  ]
 }

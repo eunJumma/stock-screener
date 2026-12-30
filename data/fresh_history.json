@@ -1,10 +1,10 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-29T16:03:48+09:00",
+    "lastUpdated": "2026-12-30T16:23:26+09:00",
     "source": "fresh_history",
-    "totalCount": 55,
-    "dateCount": 10,
-    "latestDate": "2026-12-29"
+    "totalCount": 59,
+    "dateCount": 11,
+    "latestDate": "2026-12-30"
   },
   "data": [
     {
@@ -666,6 +666,54 @@
       "market_cap": 12230,
       "first_seen_at": "2026-12-29T16:03:48+09:00",
       "last_seen_at": "2026-12-29T16:03:48+09:00"
+    },
+    {
+      "date": "2026-12-30",
+      "ticker": "003480",
+      "name": "한진중공업홀딩스",
+      "price": 4875,
+      "change_rate": 0.72,
+      "source": "박스권 돌파",
+      "resistance": null,
+      "market_cap": 1440,
+      "first_seen_at": "2026-12-30T16:23:26+09:00",
+      "last_seen_at": "2026-12-30T16:23:26+09:00"
+    },
+    {
+      "date": "2026-12-30",
+      "ticker": "053030",
+      "name": "바이넥스",
+      "price": 11490,
+      "change_rate": 30.72,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 3755,
+      "first_seen_at": "2026-12-30T16:23:26+09:00",
+      "last_seen_at": "2026-12-30T16:23:26+09:00"
+    },
+    {
+      "date": "2026-12-30",
+      "ticker": "950200",
+      "name": "소마젠",
+      "price": 8740,
+      "change_rate": 29.87,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 1681,
+      "first_seen_at": "2026-12-30T16:23:26+09:00",
+      "last_seen_at": "2026-12-30T16:23:26+09:00"
+    },
+    {
+      "date": "2026-12-30",
+      "ticker": "114190",
+      "name": "강원에너지",
+      "price": 10490,
+      "change_rate": 29.67,
+      "source": "거래량 폭발",
+      "resistance": null,
+      "market_cap": 2740,
+      "first_seen_at": "2026-12-30T16:23:26+09:00",
+      "last_seen_at": "2026-12-30T16:23:26+09:00"
     }
   ]
 }
