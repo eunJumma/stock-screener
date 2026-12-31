@@ -1,67 +1,67 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-30T16:21:35.144813",
+    "lastUpdated": "2026-12-31T16:05:15.283492",
     "marketDate": "2026-12-30",
     "totalCount": 3,
-    "screened_from": 1320
+    "screened_from": 1321
   },
   "data": [
     {
       "ticker": "016800",
       "name": "퍼시스",
-      "price": 26700,
-      "change_rate": -2.2,
+      "price": 27000,
+      "change_rate": -1.1,
       "breakout_date": "2026-12-21",
       "days_since_breakout": 6,
       "breakout_price": 25200,
-      "breakout_pct": 5.95,
-      "gain_since_breakout": 3.49,
+      "breakout_pct": 7.14,
+      "gain_since_breakout": 4.65,
       "volume_ratio": 4.7,
-      "ma150": 25832,
+      "ma150": 25834,
       "above_ma150": true,
-      "market_cap": 3071,
+      "market_cap": 3105,
       "success_prob": 25.8,
       "predicted_gain": 17.7,
       "ai_score": 34.0,
-      "updated_at": "2026-12-30T16:21:24.872318"
+      "updated_at": "2026-12-31T16:05:10.576454"
     },
     {
       "ticker": "268280",
       "name": "미원에스씨",
-      "price": 134400,
-      "change_rate": -0.44,
+      "price": 133000,
+      "change_rate": -1.48,
       "breakout_date": "2026-12-23",
       "days_since_breakout": 4,
       "breakout_price": 134300,
-      "breakout_pct": 0.07,
-      "gain_since_breakout": -2.54,
+      "breakout_pct": -0.97,
+      "gain_since_breakout": -3.55,
       "volume_ratio": 3.2,
-      "ma150": 122278,
+      "ma150": 122268,
       "above_ma150": true,
-      "market_cap": 6653,
+      "market_cap": 6584,
       "success_prob": 18.9,
       "predicted_gain": 12.1,
       "ai_score": 24.1,
-      "updated_at": "2026-12-30T16:21:24.278939"
+      "updated_at": "2026-12-31T16:05:10.317036"
     },
     {
       "ticker": "000050",
       "name": "경방",
-      "price": 8190,
-      "change_rate": -1.68,
+      "price": 8240,
+      "change_rate": -1.08,
       "breakout_date": "2026-12-23",
       "days_since_breakout": 4,
       "breakout_price": 8210,
-      "breakout_pct": -0.24,
-      "gain_since_breakout": -3.42,
+      "breakout_pct": 0.37,
+      "gain_since_breakout": -2.83,
       "volume_ratio": 3.0,
-      "ma150": 8094,
+      "ma150": 8095,
       "above_ma150": true,
-      "market_cap": 2245,
+      "market_cap": 2259,
       "success_prob": 18.9,
       "predicted_gain": 11.7,
       "ai_score": 23.8,
-      "updated_at": "2026-12-30T16:21:26.495046"
+      "updated_at": "2026-12-31T16:05:11.024576"
     }
   ]
 }

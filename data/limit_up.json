@@ -1,9 +1,9 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-30T16:21:20.546102",
+    "lastUpdated": "2026-12-31T16:05:06.618415",
     "marketDate": "2026-12-30",
     "totalCount": 4,
-    "screened_from": 1320
+    "screened_from": 1321
   },
   "data": [
     {
@@ -13,7 +13,7 @@
       "prev_close": 8790,
       "limit_price": 11427,
       "change_rate": 30.72,
-      "volume": 2362924,
+      "volume": 2366259,
       "volume_ratio": 17.2,
       "market_cap": 3755.0,
       "per": null,
@@ -43,11 +43,11 @@
       "prev_close": 38600,
       "limit_price": 50180,
       "change_rate": 29.79,
-      "volume": 2183369,
+      "volume": 2189654,
       "volume_ratio": 0.1,
       "market_cap": 6962.0,
-      "per": 471.0,
-      "pbr": 44.95,
+      "per": 611.3,
+      "pbr": 58.35,
       "ma150": null,
       "above_ma150": false
     },
@@ -58,10 +58,10 @@
       "prev_close": 8090,
       "limit_price": 10517,
       "change_rate": 29.67,
-      "volume": 4286181,
+      "volume": 4286968,
       "volume_ratio": 16.2,
       "market_cap": 2740.0,
-      "per": 136.7,
+      "per": 177.7,
       "pbr": 6.06,
       "ma150": 8437,
       "above_ma150": true

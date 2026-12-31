@@ -1,34 +1,34 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-30T16:21:19.841480",
+    "lastUpdated": "2026-12-31T16:05:06.497591",
     "marketDate": "2026-12-30",
-    "totalCount": 13,
-    "screened_from": 1320
+    "totalCount": 14,
+    "screened_from": 1321
   },
   "data": [
     {
       "ticker": "058970",
       "name": "엠로",
-      "price": 21000,
-      "change_rate": 24.56,
-      "volume_ratio": 27.4,
+      "price": 20650,
+      "change_rate": 22.48,
+      "volume_ratio": 28.8,
       "volume_rank": 1,
-      "ma150": 15986,
+      "ma150": 15984,
       "above_ma150": true,
-      "market_cap": 2602,
-      "updated_at": "2026-12-30T16:21:19.762465"
+      "market_cap": 2553,
+      "updated_at": "2026-12-31T16:05:06.322747"
     },
     {
       "ticker": "095500",
       "name": "미래나노텍",
       "price": 7110,
       "change_rate": 17.13,
-      "volume_ratio": 19.4,
+      "volume_ratio": 21.3,
       "volume_rank": 2,
       "ma150": 6630,
       "above_ma150": true,
       "market_cap": 2205,
-      "updated_at": "2026-12-30T16:21:19.773855"
+      "updated_at": "2026-12-31T16:05:06.331590"
     },
     {
       "ticker": "114190",
@@ -40,7 +40,7 @@
       "ma150": 8437,
       "above_ma150": true,
       "market_cap": 2740,
-      "updated_at": "2026-12-30T16:21:19.758932"
+      "updated_at": "2026-12-31T16:05:06.318318"
     },
     {
       "ticker": "053030",
@@ -52,31 +52,31 @@
       "ma150": 7125,
       "above_ma150": true,
       "market_cap": 3755,
-      "updated_at": "2026-12-30T16:21:19.734183"
+      "updated_at": "2026-12-31T16:05:06.301188"
     },
     {
       "ticker": "450080",
       "name": "에코프로머티",
-      "price": 39850,
-      "change_rate": 18.25,
-      "volume_ratio": 10.8,
+      "price": 39700,
+      "change_rate": 17.8,
+      "volume_ratio": 11.2,
       "volume_rank": 5,
-      "ma150": 37104,
+      "ma150": 37103,
       "above_ma150": true,
-      "market_cap": 28219,
-      "updated_at": "2026-12-30T16:21:19.665962"
+      "market_cap": 28113,
+      "updated_at": "2026-12-31T16:05:06.240506"
     },
     {
       "ticker": "0015S0",
       "name": "페스카로",
-      "price": 15890,
-      "change_rate": 23.47,
-      "volume_ratio": 10.5,
+      "price": 15410,
+      "change_rate": 19.74,
+      "volume_ratio": 11.1,
       "volume_rank": 6,
-      "ma150": 7637,
+      "ma150": 7634,
       "above_ma150": true,
-      "market_cap": 1571,
-      "updated_at": "2026-12-30T16:21:19.804763"
+      "market_cap": 1520,
+      "updated_at": "2026-12-31T16:05:06.359770"
     },
     {
       "ticker": "950200",
@@ -88,19 +88,19 @@
       "ma150": 2987,
       "above_ma150": true,
       "market_cap": 1681,
-      "updated_at": "2026-12-30T16:21:19.798953"
+      "updated_at": "2026-12-31T16:05:06.351286"
     },
     {
       "ticker": "0007C0",
       "name": "아크릴",
-      "price": 19520,
-      "change_rate": 15.16,
-      "volume_ratio": 6.6,
+      "price": 19400,
+      "change_rate": 14.45,
+      "volume_ratio": 6.7,
       "volume_rank": 8,
-      "ma150": 16647,
+      "ma150": 16646,
       "above_ma150": true,
-      "market_cap": 1570,
-      "updated_at": "2026-12-30T16:21:19.805096"
+      "market_cap": 1558,
+      "updated_at": "2026-12-31T16:05:06.357793"
     },
     {
       "ticker": "338220",
@@ -112,31 +112,43 @@
       "ma150": 7136,
       "above_ma150": true,
       "market_cap": 1453,
-      "updated_at": "2026-12-30T16:21:19.811067"
+      "updated_at": "2026-12-31T16:05:06.362301"
     },
     {
       "ticker": "054920",
       "name": "한컴위드",
-      "price": 8660,
-      "change_rate": 26.24,
-      "volume_ratio": 3.2,
+      "price": 8480,
+      "change_rate": 23.62,
+      "volume_ratio": 4.1,
       "volume_rank": 10,
-      "ma150": 4297,
+      "ma150": 4296,
       "above_ma150": true,
-      "market_cap": 2415,
-      "updated_at": "2026-12-30T16:21:19.768504"
+      "market_cap": 2393,
+      "updated_at": "2026-12-31T16:05:06.326822"
     },
     {
       "ticker": "002020",
       "name": "코오롱",
-      "price": 28900,
-      "change_rate": 12.45,
+      "price": 28950,
+      "change_rate": 12.65,
       "volume_ratio": 2.8,
       "volume_rank": 11,
-      "ma150": 29692,
+      "ma150": 29693,
       "above_ma150": false,
-      "market_cap": 3730,
-      "updated_at": "2026-12-30T16:21:19.734866"
+      "market_cap": 3737,
+      "updated_at": "2026-12-31T16:05:06.303626"
+    },
+    {
+      "ticker": "476830",
+      "name": "알지노믹스",
+      "price": 37350,
+      "change_rate": 14.05,
+      "volume_ratio": 2.3,
+      "volume_rank": 12,
+      "ma150": 31919,
+      "above_ma150": true,
+      "market_cap": 10527,
+      "updated_at": "2026-12-31T16:05:06.259314"
     },
     {
       "ticker": "389030",
@@ -144,23 +156,23 @@
       "price": 3250,
       "change_rate": 14.44,
       "volume_ratio": 2.3,
-      "volume_rank": 12,
+      "volume_rank": 13,
       "ma150": 2049,
       "above_ma150": true,
       "market_cap": 1280,
-      "updated_at": "2026-12-30T16:21:19.821657"
+      "updated_at": "2026-12-31T16:05:06.372407"
     },
     {
-      "ticker": "476830",
-      "name": "알지노믹스",
-      "price": 37400,
-      "change_rate": 14.2,
-      "volume_ratio": 2.2,
-      "volume_rank": 13,
-      "ma150": 31919,
+      "ticker": "263860",
+      "name": "지니언스",
+      "price": 94300,
+      "change_rate": 21.68,
+      "volume_ratio": 2.1,
+      "volume_rank": 14,
+      "ma150": 25481,
       "above_ma150": true,
-      "market_cap": 10541,
-      "updated_at": "2026-12-30T16:21:19.697336"
+      "market_cap": 8562,
+      "updated_at": "2026-12-31T16:05:06.265344"
     }
   ]
 }

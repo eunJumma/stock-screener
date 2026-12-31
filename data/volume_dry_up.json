@@ -1,16 +1,16 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-30T16:21:22.290616",
+    "lastUpdated": "2026-12-31T16:05:08.674786",
     "marketDate": "2026-12-30",
-    "totalCount": 3,
-    "screened_from": 1320
+    "totalCount": 4,
+    "screened_from": 1321
   },
   "data": [
     {
       "ticker": "005380",
       "name": "현대차",
-      "price": 317500,
-      "change_rate": 0.63,
+      "price": 318500,
+      "change_rate": 0.95,
       "explosion_date": "2026-12-21",
       "explosion_change_rate": 16.6,
       "explosion_volume_ratio": 4.8,
@@ -19,16 +19,34 @@
       "pattern_type": "candle_range",
       "ma20_distance": null,
       "volume_rank": 1,
-      "ma150": 394100,
+      "ma150": 394106,
       "above_ma150": false,
-      "market_cap": 646006,
-      "updated_at": "2026-12-30T16:21:20.560241"
+      "market_cap": 648041,
+      "updated_at": "2026-12-31T16:05:06.655681"
+    },
+    {
+      "ticker": "0162D0",
+      "name": "동원파츠",
+      "price": 20650,
+      "change_rate": -5.49,
+      "explosion_date": "2026-12-16",
+      "explosion_change_rate": 16.3,
+      "explosion_volume_ratio": 3.4,
+      "days_since_detected": 9,
+      "volume_decrease_rate": 83,
+      "pattern_type": "ma20_approach",
+      "ma20_distance": 1.12,
+      "volume_rank": 2,
+      "ma150": null,
+      "above_ma150": false,
+      "market_cap": 1914,
+      "updated_at": "2026-12-31T16:05:08.129468"
     },
     {
       "ticker": "065660",
       "name": "안트로젠",
-      "price": 15500,
-      "change_rate": 4.31,
+      "price": 15180,
+      "change_rate": 2.15,
       "explosion_date": "2026-12-15",
       "explosion_change_rate": 11.9,
       "explosion_volume_ratio": 3.6,
@@ -36,29 +54,29 @@
       "volume_decrease_rate": 89,
       "pattern_type": "ma20_approach",
       "ma20_distance": 0.27,
-      "volume_rank": 2,
+      "volume_rank": 3,
       "ma150": 17086,
       "above_ma150": false,
-      "market_cap": 1551,
-      "updated_at": "2026-12-30T16:21:22.289797"
+      "market_cap": 1519,
+      "updated_at": "2026-12-31T16:05:08.673756"
     },
     {
       "ticker": "002240",
       "name": "고려제강",
-      "price": 14770,
-      "change_rate": -1.07,
+      "price": 14830,
+      "change_rate": -0.67,
       "explosion_date": "2026-12-02",
       "explosion_change_rate": 14.0,
       "explosion_volume_ratio": 67.9,
       "days_since_detected": 19,
       "volume_decrease_rate": 97,
       "pattern_type": "ma20_approach",
-      "ma20_distance": 0.69,
-      "volume_rank": 3,
+      "ma20_distance": 1.08,
+      "volume_rank": 4,
       "ma150": 15057,
       "above_ma150": false,
-      "market_cap": 3988,
-      "updated_at": "2026-12-30T16:21:21.292034"
+      "market_cap": 4004,
+      "updated_at": "2026-12-31T16:05:07.641872"
     }
   ]
 }

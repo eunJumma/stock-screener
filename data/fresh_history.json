@@ -1,8 +1,8 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-30T16:23:26+09:00",
+    "lastUpdated": "2026-12-31T16:06:09+09:00",
     "source": "fresh_history",
-    "totalCount": 59,
+    "totalCount": 60,
     "dateCount": 11,
     "latestDate": "2026-12-30"
   },
@@ -669,15 +669,27 @@
     },
     {
       "date": "2026-12-30",
-      "ticker": "003480",
-      "name": "한진중공업홀딩스",
-      "price": 4875,
-      "change_rate": 0.72,
+      "ticker": "060150",
+      "name": "인선이엔티",
+      "price": 3090,
+      "change_rate": 0.82,
       "source": "박스권 돌파",
       "resistance": null,
-      "market_cap": 1440,
+      "market_cap": 1408,
+      "first_seen_at": "2026-12-31T16:06:09+09:00",
+      "last_seen_at": "2026-12-31T16:06:09+09:00"
+    },
+    {
+      "date": "2026-12-30",
+      "ticker": "003480",
+      "name": "한진중공업홀딩스",
+      "price": 4855,
+      "change_rate": 0.31,
+      "source": "박스권 돌파",
+      "resistance": null,
+      "market_cap": 1434,
       "first_seen_at": "2026-12-30T16:23:26+09:00",
-      "last_seen_at": "2026-12-30T16:23:26+09:00"
+      "last_seen_at": "2026-12-31T16:06:09+09:00"
     },
     {
       "date": "2026-12-30",
@@ -689,7 +701,7 @@
       "resistance": null,
       "market_cap": 3755,
       "first_seen_at": "2026-12-30T16:23:26+09:00",
-      "last_seen_at": "2026-12-30T16:23:26+09:00"
+      "last_seen_at": "2026-12-31T16:06:09+09:00"
     },
     {
       "date": "2026-12-30",
@@ -701,7 +713,7 @@
       "resistance": null,
       "market_cap": 1681,
       "first_seen_at": "2026-12-30T16:23:26+09:00",
-      "last_seen_at": "2026-12-30T16:23:26+09:00"
+      "last_seen_at": "2026-12-31T16:06:09+09:00"
     },
     {
       "date": "2026-12-30",
@@ -713,7 +725,7 @@
       "resistance": null,
       "market_cap": 2740,
       "first_seen_at": "2026-12-30T16:23:26+09:00",
-      "last_seen_at": "2026-12-30T16:23:26+09:00"
+      "last_seen_at": "2026-12-31T16:06:09+09:00"
     }
   ]
 }
