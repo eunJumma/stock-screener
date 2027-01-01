@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-31T16:05:08.674786",
+    "lastUpdated": "2027-01-01T16:01:59.579041",
     "marketDate": "2026-12-30",
     "totalCount": 4,
     "screened_from": 1321
@@ -22,7 +22,7 @@
       "ma150": 394106,
       "above_ma150": false,
       "market_cap": 648041,
-      "updated_at": "2026-12-31T16:05:06.655681"
+      "updated_at": "2027-01-01T16:01:57.497676"
     },
     {
       "ticker": "0162D0",
@@ -40,7 +40,7 @@
       "ma150": null,
       "above_ma150": false,
       "market_cap": 1914,
-      "updated_at": "2026-12-31T16:05:08.129468"
+      "updated_at": "2027-01-01T16:01:59.013832"
     },
     {
       "ticker": "065660",
@@ -58,7 +58,7 @@
       "ma150": 17086,
       "above_ma150": false,
       "market_cap": 1519,
-      "updated_at": "2026-12-31T16:05:08.673756"
+      "updated_at": "2027-01-01T16:01:59.577740"
     },
     {
       "ticker": "002240",
@@ -76,7 +76,7 @@
       "ma150": 15057,
       "above_ma150": false,
       "market_cap": 4004,
-      "updated_at": "2026-12-31T16:05:07.641872"
+      "updated_at": "2027-01-01T16:01:58.573643"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-31T16:05:13.289702",
+    "lastUpdated": "2027-01-01T16:02:04.393571",
     "marketDate": "2026-12-30",
     "totalCount": 8,
     "screened_from": 1321
@@ -21,7 +21,7 @@
       "success_probability": 38.5,
       "ai_score": 41.3,
       "market_cap": 5008,
-      "updated_at": "2026-12-31T16:05:13.284539"
+      "updated_at": "2027-01-01T16:02:04.388462"
     },
     {
       "ticker": "054950",
@@ -38,7 +38,7 @@
       "success_probability": 10.7,
       "ai_score": 15.5,
       "market_cap": 3353,
-      "updated_at": "2026-12-31T16:05:13.285186"
+      "updated_at": "2027-01-01T16:02:04.389095"
     },
     {
       "ticker": "212560",
@@ -55,7 +55,7 @@
       "success_probability": 30.1,
       "ai_score": 37.5,
       "market_cap": 2444,
-      "updated_at": "2026-12-31T16:05:13.285715"
+      "updated_at": "2027-01-01T16:02:04.389733"
     },
     {
       "ticker": "017890",
@@ -72,7 +72,7 @@
       "success_probability": 35.7,
       "ai_score": 36.4,
       "market_cap": 3572,
-      "updated_at": "2026-12-31T16:05:13.286233"
+      "updated_at": "2027-01-01T16:02:04.390271"
     },
     {
       "ticker": "044820",
@@ -89,7 +89,7 @@
       "success_probability": 29.6,
       "ai_score": 34.0,
       "market_cap": 3020,
-      "updated_at": "2026-12-31T16:05:13.286824"
+      "updated_at": "2027-01-01T16:02:04.390776"
     },
     {
       "ticker": "093520",
@@ -106,7 +106,7 @@
       "success_probability": 23.9,
       "ai_score": 28.7,
       "market_cap": 4404,
-      "updated_at": "2026-12-31T16:05:13.287335"
+      "updated_at": "2027-01-01T16:02:04.391957"
     },
     {
       "ticker": "006120",
@@ -123,7 +123,7 @@
       "success_probability": 29.3,
       "ai_score": 34.2,
       "market_cap": 13443,
-      "updated_at": "2026-12-31T16:05:13.287822"
+      "updated_at": "2027-01-01T16:02:04.392502"
     },
     {
       "ticker": "028050",
@@ -140,7 +140,7 @@
       "success_probability": 30.8,
       "ai_score": 34.0,
       "market_cap": 133672,
-      "updated_at": "2026-12-31T16:05:13.288381"
+      "updated_at": "2027-01-01T16:02:04.392985"
     }
   ]
 }
