@@ -3,7 +3,7 @@
     "type": "graham",
     "name": "벤저민 그레이엄 전략",
     "description": "그레이엄 『현명한 투자자』 14장 방어적 투자자 기준 (5년 데이터로 축소)",
-    "lastUpdated": "2026-12-31T03:41:29.215916",
+    "lastUpdated": "2027-01-02T03:59:42.323793",
     "totalCount": 60,
     "conditions": [
       "매출 > 1000억",

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_at": "2026-12-31T03:41:18.151914",
+    "updated_at": "2027-01-02T03:59:31.375411",
     "total_count": 7,
     "conditions": {
       "ma60w_gap": "0.0% ~ 10.0%",
@@ -13,85 +13,85 @@
       "ticker": "207940",
       "name": "삼성바이오로직스",
       "current_price": 1588000,
-      "ma60w": 1469856,
-      "ma60w_gap": 8.04,
+      "ma60w": 1468433,
+      "ma60w_gap": 8.14,
       "op_margin": 43.6,
       "op_growth_3y": 28.1,
       "market_cap": 772604,
       "sector": "기타",
-      "updated_at": "2026-12-31T03:39:29.819195"
+      "updated_at": "2027-01-02T03:58:10.128086"
     },
     {
       "ticker": "010120",
       "name": "LS ELECTRIC",
       "current_price": 157000,
-      "ma60w": 155549,
-      "ma60w_gap": 0.93,
+      "ma60w": 154975,
+      "ma60w_gap": 1.31,
       "op_margin": 10.5,
       "op_growth_3y": 31.5,
       "market_cap": 234900,
       "sector": "기타",
-      "updated_at": "2026-12-31T03:39:39.889907"
+      "updated_at": "2027-01-02T03:58:17.732981"
     },
     {
       "ticker": "443060",
       "name": "HD현대마린솔루션",
       "current_price": 215500,
-      "ma60w": 202163,
-      "ma60w_gap": 6.6,
+      "ma60w": 201408,
+      "ma60w_gap": 7.0,
       "op_margin": 16.2,
       "op_growth_3y": 35.1,
       "market_cap": 96840,
       "sector": "기타",
-      "updated_at": "2026-12-31T03:40:03.309904"
+      "updated_at": "2027-01-02T03:58:34.681637"
     },
     {
       "ticker": "161390",
       "name": "한국타이어앤테크놀로지",
       "current_price": 64100,
-      "ma60w": 59397,
-      "ma60w_gap": 7.92,
+      "ma60w": 59457,
+      "ma60w_gap": 7.81,
       "op_margin": 10.1,
       "op_growth_3y": 37.7,
       "market_cap": 79899,
       "sector": "기타",
-      "updated_at": "2026-12-31T03:40:08.934321"
+      "updated_at": "2027-01-02T03:58:38.646061"
     },
     {
       "ticker": "128940",
       "name": "한미약품",
       "current_price": 451000,
-      "ma60w": 431241,
-      "ma60w_gap": 4.58,
+      "ma60w": 431347,
+      "ma60w_gap": 4.56,
       "op_margin": 18.3,
       "op_growth_3y": 17.7,
       "market_cap": 57456,
       "sector": "기타",
-      "updated_at": "2026-12-31T03:40:15.573689"
+      "updated_at": "2027-01-02T03:58:43.564728"
     },
     {
       "ticker": "004800",
       "name": "효성",
       "current_price": 153800,
-      "ma60w": 142020,
-      "ma60w_gap": 8.29,
+      "ma60w": 141587,
+      "ma60w_gap": 8.63,
       "op_margin": 22.5,
       "op_growth_3y": 82.3,
       "market_cap": 25445,
       "sector": "기타",
-      "updated_at": "2026-12-31T03:40:47.194888"
+      "updated_at": "2027-01-02T03:59:08.714071"
     },
     {
       "ticker": "012630",
       "name": "HDC",
       "current_price": 23900,
-      "ma60w": 21765,
-      "ma60w_gap": 9.81,
+      "ma60w": 21792,
+      "ma60w_gap": 9.67,
       "op_margin": 14.0,
       "op_growth_3y": 60.0,
       "market_cap": 13434,
       "sector": "기타",
-      "updated_at": "2026-12-31T03:41:14.471532"
+      "updated_at": "2027-01-02T03:59:29.128393"
     }
   ]
 }

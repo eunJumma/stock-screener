@@ -3,7 +3,7 @@
     "type": "lynch",
     "name": "피터 린치 전략",
     "description": "PEGY·저부채 기반 합리적 성장주 전략 (AAII Lynch 스크린 기준)",
-    "lastUpdated": "2026-12-31T03:41:29.180360",
+    "lastUpdated": "2027-01-02T03:59:42.287757",
     "totalCount": 68,
     "conditions": [
       "5 <= PER < 25",

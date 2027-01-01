@@ -3,7 +3,7 @@
     "type": "buffett",
     "name": "워렌 버핏 전략",
     "description": "ROE·이익 일관성·저부채·FCF 기반 내재가치 전략 (Validea Patient Investor, 5년 데이터로 축소)",
-    "lastUpdated": "2026-12-31T03:41:29.109181",
+    "lastUpdated": "2027-01-02T03:59:42.217953",
     "totalCount": 47,
     "conditions": [
       "연간 ROE 전부 > 10% & 평균 >= 15% (3년+)",
